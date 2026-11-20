@@ -93,7 +93,7 @@
   ];
   if (sizesList.length) specRows.push(["Pakovanja", sizesList.join(" · ")]);
   p.v.forEach(function (v) {
-    specRows.push(["Cena" + (v.size ? " (" + v.size + ")" : ""), SP.formatPrice(v.price)]);
+    specRows.push(["Cijena" + (v.size ? " (" + v.size + ")" : ""), SP.formatPrice(v.price)]);
   });
 
   root.innerHTML =
@@ -127,7 +127,7 @@
     "</div>" +
     '<div class="perks">' +
     '<div class="perk">' + ICON.pin + "<div><strong>Preuzimanje u radnji</strong>Dalmatinska 186, Tološi, Podgorica</div></div>" +
-    '<div class="perk">' + ICON.clock + "<div><strong>Radno vreme</strong>Pon – Sub 08h – 16h</div></div>" +
+    '<div class="perk">' + ICON.clock + "<div><strong>Radno vrijeme</strong>Pon – Sub 08h – 16h</div></div>" +
     '<div class="perk">' + ICON.box + "<div><strong>Veleprodaja</strong>Posebni uslovi za servise</div></div>" +
     "</div></div></section>" +
     /* opis, specifikacija, tehnički list */
@@ -146,12 +146,12 @@
       .join("") +
     "</tbody></table></div>" +
     '<div class="panel panel--dok">' +
-    '<div class="doc">' + ICON.doc + "<div><strong>Tehnički list (TDS) i bezbednosni list (SDS)</strong>" +
+    '<div class="doc">' + ICON.doc + "<div><strong>Tehnički list (TDS) i bezbjednosni list (SDS)</strong>" +
     "<span>Za ovaj proizvod možete ih dobiti na upit.</span></div></div>" +
     '<a class="btn btn--line" href="' + SP.inquiryUrl(p) + '">Zatraži tehnički list</a>' +
     "</div></section>";
 
-  /* traka sa cenom i upitom na dnu ekrana (telefon) */
+  /* traka sa cijenom i upitom na dnu ekrana (telefon) */
   document.body.insertAdjacentHTML(
     "beforeend",
     '<div class="buybar"><div class="price-block"><span class="price-label" id="bb-label"></span>' +
@@ -160,7 +160,7 @@
   );
   document.body.classList.add("has-buybar");
 
-  /* ažuriranje cene, slike i upita */
+  /* ažuriranje cijene, slike i upita */
   var priceEl = document.getElementById("pd-price");
   var labelEl = document.getElementById("pd-price-label");
   var totalEl = document.getElementById("pd-total");

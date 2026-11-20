@@ -139,8 +139,8 @@
 
     if (state.sort === "naziv") {
       list.sort(function (a, b) { return a.name.localeCompare(b.name, "sr"); });
-    } else if (state.sort === "cena-rastuce" || state.sort === "cena-opadajuce") {
-      var dir = state.sort === "cena-rastuce" ? 1 : -1;
+    } else if (state.sort === "cijena-rastuce" || state.sort === "cijena-opadajuce") {
+      var dir = state.sort === "cijena-rastuce" ? 1 : -1;
       list.sort(function (a, b) {
         var pa = minPrice(a);
         var pb = minPrice(b);

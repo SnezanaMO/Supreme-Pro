@@ -33,7 +33,7 @@
   }
 
   function priceLabel(v) {
-    return hasPrice(v) ? "Maloprodajna cena" : "Cena";
+    return hasPrice(v) ? "Maloprodajna cijena" : "Cijena";
   }
 
   function brandLabel(key) {
@@ -116,7 +116,7 @@
     );
   }
 
-  /* promena pakovanja na karticama */
+  /* promjena pakovanja na karticama */
   function bindCards(container) {
     if (!container || container.dataset.bound) return;
     container.dataset.bound = "1";
@@ -216,11 +216,11 @@
     el.textContent = new Date().getFullYear();
   });
 
-  /* ukupan broj artikala (zaokruženo na desetice) */
+  /* ukupan broj artikala (zaokruženo na stotine: 211 -> "200+") */
   var total = window.SP_TOTAL_ITEMS;
   if (total) {
     document.querySelectorAll("[data-total-items]").forEach(function (el) {
-      el.textContent = Math.floor(total / 10) * 10;
+      el.textContent = total >= 100 ? Math.floor(total / 100) * 100 : total;
     });
   }
 
