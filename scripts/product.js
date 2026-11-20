@@ -126,7 +126,7 @@
     '<a class="btn btn--line btn--block" href="tel:+38267725776">' + ICON.phone + "Pozovite nas: +382 67 725 776</a>" +
     "</div>" +
     '<div class="perks">' +
-    '<div class="perk">' + ICON.pin + "<div><strong>Preuzimanje u radnji</strong>Nova Dalmatinska, Tološi</div></div>" +
+    '<div class="perk">' + ICON.pin + "<div><strong>Preuzimanje u radnji</strong>Dalmatinska 186, Tološi, Podgorica</div></div>" +
     '<div class="perk">' + ICON.clock + "<div><strong>Radno vreme</strong>Pon – Sub 08h – 16h</div></div>" +
     '<div class="perk">' + ICON.box + "<div><strong>Veleprodaja</strong>Posebni uslovi za servise</div></div>" +
     "</div></div></section>" +
