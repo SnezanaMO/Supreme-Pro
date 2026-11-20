@@ -134,7 +134,7 @@
     '<section class="container pd-details">' +
     '<div class="panel panel--opis"><h2 class="title-md">O <em>proizvodu</em></h2>' +
     "<p>" + esc(p.desc || "Za više informacija o ovom proizvodu pošaljite nam upit ili nas pozovite.") + "</p>" +
-    '<div class="callout">' + ICON.chat + "<div><strong>Imate pitanje?</strong> Pomoći ćemo vam oko izbora hertera, razređivača i ostalog materijala. " +
+    '<div class="callout">' + ICON.chat + "<div><strong>Imate pitanje?</strong> Pomoći ćemo vam oko izbora hertera, razrjeđivača i ostalog materijala. " +
     '<a href="tel:+38267725776">Pozovite nas</a> ili <a href="' + SP.inquiryUrl(p) + '">pošaljite upit</a>.</div></div>' +
     "</div>" +
     '<div class="panel panel--spec"><h2 class="title-md">Specifikacija</h2>' +

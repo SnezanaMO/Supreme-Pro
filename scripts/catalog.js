@@ -122,7 +122,9 @@
       .replace(/č|ć/g, "c")
       .replace(/š/g, "s")
       .replace(/ž/g, "z")
-      .replace(/đ/g, "dj");
+      .replace(/đ/g, "dj")
+      .replace(/ije/g, "e")
+      .replace(/je/g, "e"); /* da pretraga radi i na ekavici i na ijekavici */
   }
 
   function filtered() {
