@@ -109,7 +109,7 @@
       (p.desc ? '<p class="card__desc">' + esc(p.desc) + "</p>" : "") +
       sizes +
       '<div class="card__foot"><div class="price-block">' +
-      '<span class="price-label">' + priceLabel(v0) + "</span>" +
+      '<span class="price-label">Cijena</span>' +
       '<span class="price' + (hasPrice(v0) ? "" : " is-ask") + '">' + formatPrice(v0.price) + "</span></div>" +
       '<a class="btn-upit" href="' + inquiryUrl(p, v0) + '" aria-label="Pošalji upit za ' + esc(p.name) + '">Upit' + ICON_ARROW + "</a>" +
       "</div></div></article>"
@@ -142,7 +142,6 @@
       var priceEl = card.querySelector(".price");
       priceEl.textContent = formatPrice(v.price);
       priceEl.classList.toggle("is-ask", !hasPrice(v));
-      card.querySelector(".price-label").textContent = priceLabel(v);
       card.querySelector(".btn-upit").href = inquiryUrl(p, v);
     });
   }
@@ -223,6 +222,36 @@
       el.textContent = total >= 100 ? Math.floor(total / 100) * 100 : total;
     });
   }
+
+  /* broj proizvoda po kategoriji (data-count="lak" ili "prajmer,filer") */
+  document.querySelectorAll("[data-count]").forEach(function (el) {
+    var keys = el.getAttribute("data-count").split(",");
+    var n = products.filter(function (p) {
+      return keys.indexOf(p.cat) !== -1;
+    }).length;
+    el.textContent = n + " " + plural(n, "proizvod", "proizvoda", "proizvoda");
+  });
+
+  /* proizvođač bez proizvoda u katalogu ostaje bez linka */
+  document.querySelectorAll("[data-brand-link]").forEach(function (el) {
+    var key = el.getAttribute("data-brand-link");
+    var has = products.some(function (p) {
+      return p.brand === key;
+    });
+    if (!has && products.length) {
+      var span = document.createElement("span");
+      span.className = el.className;
+      span.textContent = el.textContent;
+      el.replaceWith(span);
+    }
+  });
+
+  /* radno vrijeme: označen današnji dan */
+  var today = new Date().getDay();
+  document.querySelectorAll('.hours tr[data-day="' + today + '"]').forEach(function (row) {
+    row.classList.add("is-today");
+    row.querySelector("th").insertAdjacentHTML("beforeend", '<span class="today-tag">danas</span>');
+  });
 
   /* kontakt forma: popunjavanje iz linka (?proizvod=..., ?tema=...) */
   var params = new URLSearchParams(window.location.search);

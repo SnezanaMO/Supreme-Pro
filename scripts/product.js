@@ -16,10 +16,10 @@
     arrow: '<svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
     minus: svg('<path d="M5 12h14"/>', 18, 2),
     plus: svg('<path d="M5 12h14"/><path d="M12 5v14"/>', 18, 2),
-    phone: svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>', 18),
-    pin: svg('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', 22),
-    clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 22),
-    box: svg('<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/>', 22),
+    phone: svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>', 20),
+    pin: svg('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', 20),
+    clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 20),
+    box: svg('<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/>', 20),
     doc: svg('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/>', 26),
     chat: svg('<path d="M4 5h16v11H9l-5 4z"/>', 22)
   };
@@ -38,7 +38,6 @@
   }
 
   var brand = SP.brandLabel(p.brand);
-  var catPlural = SP.catLabel(p.cat);
   var catSingular = SP.catLabel(p.cat, true);
   var catUrl = "proizvodi.html?kategorija=" + encodeURIComponent(p.cat);
   var multi = p.v.length > 1;
@@ -48,12 +47,6 @@
   document.title = p.name + ", " + brand + " | Supreme & Pro";
   var metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc && p.desc) metaDesc.setAttribute("content", p.desc);
-
-  /* putanja */
-  document.getElementById("breadcrumb").insertAdjacentHTML(
-    "beforeend",
-    '<li><a href="' + catUrl + '">' + esc(catPlural) + '</a></li><li><span aria-current="page">' + esc(p.name) + "</span></li>"
-  );
 
   var firstImg = SP.variantImage(p, 0);
   var sizesList = p.v.map(function (v) { return v.size; }).filter(Boolean);
@@ -107,7 +100,7 @@
     "</div>" + thumbs + "</div>" +
     /* podaci i upit */
     '<div class="pd__info">' +
-    '<div class="stack" style="gap: 18px">' +
+    '<div class="stack" style="gap: 12px">' +
     '<div class="pd__meta"><span class="pd__brand">' + esc(brand) + '</span><a class="tag" href="' + catUrl + '">' + esc(catSingular) + "</a></div>" +
     '<h1 class="pd__title">' + esc(p.name) + "</h1>" +
     (p.desc ? '<p class="pd__desc">' + esc(p.desc) + "</p>" : "") +
@@ -122,12 +115,13 @@
     '<div class="qty"><button type="button" id="qty-dec" aria-label="Smanji količinu">' + ICON.minus + "</button>" +
     '<output id="qty" aria-live="polite">1</output>' +
     '<button type="button" id="qty-inc" aria-label="Povećaj količinu">' + ICON.plus + "</button></div></div>" +
-    '<a class="btn btn--red btn--block" id="pd-inquiry" href="#">Pošalji upit' + ICON.arrow + "</a></div>" +
-    '<a class="btn btn--line btn--block" href="tel:+38267725776">' + ICON.phone + "Pozovite nas: +382 67 725 776</a>" +
+    '<a class="btn btn--red btn--block" id="pd-inquiry" href="#">Pošalji upit' + ICON.arrow + "</a>" +
+    '<a class="buy__call" href="tel:+38267725776" aria-label="Pozovite nas: +382 67 725 776">' + ICON.phone + "</a></div>" +
+    '<p class="buy__note">Ili nas pozovite: <a href="tel:+38267725776">+382 67 725 776</a></p>' +
     "</div>" +
     '<div class="perks">' +
     '<div class="perk">' + ICON.pin + "<div><strong>Preuzimanje u radnji</strong>Dalmatinska 186, Tološi, Podgorica</div></div>" +
-    '<div class="perk">' + ICON.clock + "<div><strong>Radno vrijeme</strong>Pon – Sub 08h – 16h</div></div>" +
+    '<div class="perk">' + ICON.clock + "<div><strong>Radno vrijeme</strong>Pon – Sub, 08:00 – 16:00</div></div>" +
     '<div class="perk">' + ICON.box + "<div><strong>Veleprodaja</strong>Posebni uslovi za servise</div></div>" +
     "</div></div></section>" +
     /* opis, specifikacija, tehnički list */

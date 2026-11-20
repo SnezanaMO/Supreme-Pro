@@ -24,15 +24,6 @@
     return n + " " + SP.plural(n, "proizvod", "proizvoda", "proizvoda");
   }
 
-  /* broj proizvoda po kategoriji */
-  document.querySelectorAll("[data-count]").forEach(function (el) {
-    var keys = el.getAttribute("data-count").split(",");
-    var n = SP.products.filter(function (p) {
-      return keys.indexOf(p.cat) !== -1;
-    }).length;
-    el.textContent = countLabel(n);
-  });
-
   /* broj proizvoda po proizvođaču; proizvođač bez proizvoda u katalogu nema link */
   document.querySelectorAll("[data-brand-count]").forEach(function (el) {
     var key = el.getAttribute("data-brand-count");
