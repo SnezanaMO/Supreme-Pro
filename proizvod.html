@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="sr-ME">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="geo.region" content="ME" />
+    <meta name="geo.placename" content="Podgorica" />
+
+    <title>Proizvod | Supreme &amp; Pro</title>
+
+    <meta
+      name="description"
+      content="Auto boje, lakovi i prateći materijal poznatih proizvođača. Supreme &amp; Pro, Tološi, Podgorica."
+    />
+    <meta property="og:type" content="product" />
+    <meta property="og:image" content="./images/Supreme&amp;pro.png" />
+    <meta name="author" content="Supreme &amp; Pro" />
+    <meta name="theme-color" content="#0d0d0f" />
+
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css?v=20261120f" />
+    <script src="scripts/products.js?v=20261003c" defer></script>
+    <script src="scripts/main.js?v=20261003c" defer></script>
+    <script src="scripts/product.js?v=20261003e" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="logo" href="index.html" aria-label="Supreme &amp; Pro — početna">
+          <img src="images/Supreme&amp;pro.png" alt="Supreme &amp; Pro — auto boje i lakovi" width="228" height="38" />
+        </a>
+        <nav class="nav" id="glavni-meni" aria-label="Glavna navigacija">
+          <a href="index.html">Početna</a>
+          <a href="proizvodi.html" aria-current="page">Proizvodi</a>
+          <a href="boja-po-uzorku.html">Boja po uzorku</a>
+          <a href="o-nama.html">O nama</a>
+          <a href="kontakt.html">Kontakt</a>
+        </nav>
+        <div class="header-actions">
+          <a class="header-phone" href="tel:+38267725776">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+            +382 67 725 776
+          </a>
+          <a class="btn btn--primary btn--sm" href="kontakt.html">Pošalji upit</a>
+          <button class="nav-toggle" type="button" aria-controls="glavni-meni" aria-expanded="false" aria-label="Otvori meni">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="subbar">
+        <div class="container subbar__inner">
+          <ol class="breadcrumb" id="breadcrumb">
+            <li><a href="index.html">Početna</a></li>
+            <li><a href="proizvodi.html">Proizvodi</a></li>
+          </ol>
+          <a class="back-link" href="proizvodi.html">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>
+            Nazad na katalog
+          </a>
+        </div>
+      </div>
+
+      <!-- Sadržaj proizvoda se popunjava iz scripts/products.js -->
+      <div id="product-root"></div>
+
+      <section class="section section--alt" id="related-section" hidden>
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__text">
+              <p class="eyebrow">Iz iste kategorije</p>
+              <h2 class="h2">Slični proizvodi</h2>
+            </div>
+            <a class="link-arrow" href="proizvodi.html" id="related-link">
+              Pogledaj sve
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+            </a>
+          </div>
+          <div class="product-grid" id="related-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="images/Supreme&amp;pro.png" alt="Supreme &amp; Pro" width="204" height="34" />
+            <p>Prodaja auto boja, lakova i pratećeg materijala. Pravljenje boja po uzorku za sve marke i modele vozila.</p>
+          </div>
+          <nav class="footer-col" aria-label="Podnožje">
+            <h2 class="footer-title">Navigacija</h2>
+            <a href="index.html">Početna</a>
+            <a href="proizvodi.html">Katalog proizvoda</a>
+            <a href="boja-po-uzorku.html">Boja po uzorku</a>
+            <a href="o-nama.html">O nama</a>
+            <a href="kontakt.html">Kontakt</a>
+          </nav>
+          <div class="footer-col">
+            <h2 class="footer-title">Kontakt</h2>
+            <a href="mailto:info@supremeandpro.me">info@supremeandpro.me</a>
+            <a href="tel:+38267725776">+382 67 725 776</a>
+            <a href="https://maps.app.goo.gl/op6v86jpzHxA8kWA8" target="_blank" rel="noopener">Nova Dalmatinska, Tološi</a>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-title">Radno vrijeme</h2>
+            <div class="footer-hours">Pon - Sub<strong>08h - 16h</strong></div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Supreme &amp; Pro. Sva prava zadržana.</span>
+          <span>Nova Dalmatinska, Tološi, Podgorica</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

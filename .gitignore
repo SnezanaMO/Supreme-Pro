@@ -1,0 +1,7 @@
+# lokalna podešavanja Claude Code-a (dozvole na ovom računaru)
+.claude/settings.local.json
+
+# sistemski fajlovi
+Thumbs.db
+desktop.ini
+.DS_Store
