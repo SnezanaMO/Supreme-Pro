@@ -1,7 +1,7 @@
 /* =========================================================
    Supreme & Pro — stil sajta
    Svetla tema: belo i svetlo siva, bordo crvena iz logoa.
-   Fontovi: Instrument Serif (naslovi), Geist (tekst), Geist Mono (oznake).
+   Fontovi: Barlow Condensed (naslovi), Barlow (tekst), Barlow Semi Condensed (oznake).
    ========================================================= */
 
 :root {
@@ -21,9 +21,9 @@
   --stage: radial-gradient(115% 90% at 50% 26%, #ffffff 0%, #f6f7f8 48%, #e8eaed 100%);
 
   /* fontovi */
-  --font-serif: "Instrument Serif", "Times New Roman", Georgia, serif;
-  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-sans: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-label: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
 
   /* mere */
   --container: 1320px;
@@ -177,9 +177,9 @@ legend {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
+  font-family: var(--font-label);
+  font-size: 13.5px;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--red);
@@ -201,38 +201,39 @@ legend {
 .title-xl,
 .title-lg,
 .title-md {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
   color: var(--ink);
   text-wrap: balance;
 }
 
 .display {
-  font-size: clamp(46px, 6.2vw, 92px);
-  line-height: 0.98;
+  font-size: clamp(44px, 6vw, 88px);
+  line-height: 0.94;
 }
 
 .title-xl {
-  font-size: clamp(42px, 5.4vw, 80px);
-  line-height: 1;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.95;
 }
 
 .title-lg {
-  font-size: clamp(36px, 4vw, 58px);
-  line-height: 1.02;
+  font-size: clamp(34px, 3.8vw, 54px);
+  line-height: 0.98;
 }
 
 .title-md {
-  font-size: clamp(30px, 2.8vw, 40px);
-  line-height: 1.08;
+  font-size: clamp(28px, 2.6vw, 36px);
+  line-height: 1.02;
 }
 
 .display em,
 .title-xl em,
 .title-lg em,
 .title-md em {
-  font-style: italic;
+  font-style: normal;
   color: var(--red);
 }
 
@@ -251,7 +252,8 @@ legend {
 }
 
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 600;
 }
 
 .stack {
@@ -606,8 +608,9 @@ legend {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -683,8 +686,8 @@ legend {
 }
 
 .stat-pill strong {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 40px;
   line-height: 1;
 }
@@ -762,8 +765,9 @@ legend {
 
 .quick-links__label {
   margin-right: 4px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -851,8 +855,8 @@ legend {
 }
 
 .float-card--count strong {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 44px;
   line-height: 1;
 }
@@ -894,8 +898,8 @@ legend {
 }
 
 .fact strong {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: clamp(34px, 3.4vw, 48px);
   line-height: 1;
   letter-spacing: -0.01em;
@@ -942,8 +946,9 @@ legend {
 }
 
 .brand-cell__count {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13.5px;
   color: var(--muted);
 }
 
@@ -989,8 +994,9 @@ a.brand-cell--all:hover .brand-cell__name {
 
 .cat-row__num {
   grid-area: num;
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 14.5px;
   color: var(--muted);
 }
 
@@ -1003,7 +1009,8 @@ a.brand-cell--all:hover .brand-cell__name {
 }
 
 .cat-row__name {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: clamp(30px, 3.2vw, 46px);
   line-height: 1.05;
   letter-spacing: -0.01em;
@@ -1035,8 +1042,9 @@ a.brand-cell--all:hover .brand-cell__name {
 
 .cat-row__count {
   grid-area: count;
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 14.5px;
   color: var(--muted);
   text-align: right;
 }
@@ -1069,7 +1077,6 @@ a.brand-cell--all:hover .brand-cell__name {
 }
 
 .cat-row--all .cat-row__name {
-  font-style: italic;
 }
 
 /* boja po uzorku — trake sa bojama */
@@ -1122,8 +1129,9 @@ a.brand-cell--all:hover .brand-cell__name {
   padding: 10px 0;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-2);
@@ -1167,8 +1175,9 @@ a.brand-cell--all:hover .brand-cell__name {
   border-radius: 50%;
   border: 1px solid var(--red-100);
   background: #fff;
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 14.5px;
   color: var(--red);
 }
 
@@ -1209,8 +1218,8 @@ a.brand-cell--all:hover .brand-cell__name {
 }
 
 .point__num {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 40px;
   line-height: 1;
   color: var(--red);
@@ -1367,8 +1376,9 @@ a.brand-cell--all:hover .brand-cell__name {
   border-radius: var(--pill);
   background: #fff;
   border: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-2);
@@ -1389,8 +1399,9 @@ a.brand-cell--all:hover .brand-cell__name {
 }
 
 .card__brand {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--red);
@@ -1427,8 +1438,9 @@ a.brand-cell--all:hover .brand-cell__name {
 
 .card__sizes-label {
   margin-right: 2px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1483,8 +1495,9 @@ a.brand-cell--all:hover .brand-cell__name {
 }
 
 .price-label {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1529,8 +1542,9 @@ a.brand-cell--all:hover .brand-cell__name {
   align-items: center;
   gap: 10px;
   color: #9aa0a8;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1626,8 +1640,9 @@ a.brand-cell--all:hover .brand-cell__name {
   width: 100%;
   display: block;
   margin-bottom: 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1690,8 +1705,9 @@ a.brand-cell--all:hover .brand-cell__name {
   padding: 1px 8px;
   border-radius: var(--pill);
   background: var(--soft);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -1882,8 +1898,9 @@ a.brand-cell--all:hover .brand-cell__name {
 }
 
 .results-note {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13.5px;
 }
 
 .load-more {
@@ -1915,8 +1932,9 @@ a.brand-cell--all:hover .brand-cell__name {
 }
 
 .load-more__label {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13.5px;
   color: var(--muted);
 }
 
@@ -2039,8 +2057,9 @@ a.brand-cell--all:hover .brand-cell__name {
   border-radius: var(--pill);
   background: var(--ink);
   color: #fff;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13.5px;
   letter-spacing: 0.04em;
 }
 
@@ -2080,8 +2099,9 @@ a.brand-cell--all:hover .brand-cell__name {
   left: 0;
   right: 0;
   text-align: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12.5px;
   color: var(--ink-2);
 }
 
@@ -2105,8 +2125,9 @@ a.brand-cell--all:hover .brand-cell__name {
 }
 
 .pd__brand {
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 14.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--red);
@@ -2117,8 +2138,8 @@ a.brand-cell--all:hover .brand-cell__name {
 }
 
 .pd__title {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: clamp(40px, 4.6vw, 68px);
   line-height: 1;
   letter-spacing: -0.015em;
@@ -2167,8 +2188,9 @@ a.brand-cell--all:hover .brand-cell__name {
 .field-title {
   display: block;
   margin-bottom: 10px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -2199,8 +2221,9 @@ a.brand-cell--all:hover .brand-cell__name {
 }
 
 .variant-btn span {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -2362,9 +2385,9 @@ a.brand-cell--all:hover .brand-cell__name {
 .spec-table th {
   width: 44%;
   padding-right: 16px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 400;
+  font-family: var(--font-label);
+  font-size: 13.5px;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -2474,8 +2497,8 @@ a.brand-cell--all:hover .brand-cell__name {
 }
 
 .process__num {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 44px;
   line-height: 1;
   color: var(--line-2);
@@ -2505,7 +2528,8 @@ a.brand-cell--all:hover .brand-cell__name {
   background: #fff;
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 600;
 }
 
 .plate__title {
@@ -2583,8 +2607,9 @@ a.brand-cell--all:hover .brand-cell__name {
 }
 
 .where__num {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13.5px;
   color: var(--red);
 }
 
@@ -2677,9 +2702,9 @@ a.brand-cell--all:hover .brand-cell__name {
   border-radius: 50%;
   background: var(--ink);
   color: #fff;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
+  font-family: var(--font-label);
+  font-size: 13.5px;
+  font-weight: 600;
 }
 
 .form-grid {
@@ -2946,8 +2971,9 @@ a.feature:hover {
 }
 
 .info-list span {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -3014,8 +3040,9 @@ a.contact-card:hover {
 }
 
 .contact-card__label {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -3071,8 +3098,8 @@ a.contact-card:hover .contact-card__go {
 
 .hours-card strong {
   display: block;
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 46px;
   line-height: 1;
 }
@@ -3198,8 +3225,8 @@ a.contact-card:hover .contact-card__go {
 }
 
 .footer__hours strong {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 40px;
   line-height: 1.05;
 }
@@ -3237,9 +3264,9 @@ a.contact-card:hover .contact-card__go {
 
 .footer__title {
   margin-bottom: 6px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
+  font-family: var(--font-label);
+  font-size: 13.5px;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -3378,9 +3405,9 @@ a.contact-card:hover .contact-card__go {
     padding: 16px 0;
     border-radius: 0;
     border-bottom: 1px solid var(--line);
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-size: 38px;
-    font-weight: 400;
+    font-weight: 700;
     line-height: 1.1;
     color: var(--ink);
   }
@@ -3392,7 +3419,6 @@ a.contact-card:hover .contact-card__go {
 
   .menu__link[aria-current="page"] {
     font-weight: 400;
-    font-style: italic;
     color: var(--red);
   }
 
@@ -3539,8 +3565,8 @@ a.contact-card:hover .contact-card__go {
   }
 
   .filters__head h2 {
-    font-family: var(--font-serif);
-    font-weight: 400;
+    font-family: var(--font-display);
+    font-weight: 700;
     font-size: 32px;
   }
 
