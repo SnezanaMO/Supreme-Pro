@@ -2,10 +2,10 @@
 (function () {
   "use strict";
 
-  var ICON_ARROW_UR =
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+  var ICON_ARROW =
+    '<svg class="i-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
   var ICON_CAN =
-    '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h12v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M6 6c0-1.7 2.7-3 6-3s6 1.3 6 3"/><path d="M9 11h6"/></svg>';
+    '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h12v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M6 6c0-1.7 2.7-3 6-3s6 1.3 6 3"/><path d="M9 11h6"/></svg>';
 
   var products = window.SP_PRODUCTS || [];
   var brands = window.SP_BRANDS || {};
@@ -24,8 +24,16 @@
       .replace(/'/g, "&#39;");
   }
 
+  function hasPrice(v) {
+    return typeof v.price === "number" && v.price > 0;
+  }
+
   function formatPrice(n) {
     return typeof n === "number" && n > 0 ? n.toFixed(2).replace(".", ",") + " €" : "Na upit";
+  }
+
+  function priceLabel(v) {
+    return hasPrice(v) ? "Maloprodajna cena" : "Cena";
   }
 
   function brandLabel(key) {
@@ -63,18 +71,19 @@
     return '<span class="no-image">' + ICON_CAN + "<span>Slika uskoro</span></span>";
   }
 
+  /* kartica proizvoda (katalog, naslovna, slični proizvodi) */
   function cardHTML(p) {
     var v0 = p.v[0];
     var img = variantImage(p, 0);
     var url = productUrl(p);
     var media = img
-      ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy">'
+      ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">'
       : noImageHTML();
 
     var sizes = "";
     if (p.v.length > 1) {
       sizes =
-        '<div class="sizes"><span class="sizes__label">Pakovanje</span>' +
+        '<div class="card__sizes" role="group" aria-label="Pakovanje"><span class="card__sizes-label">Pakovanje</span>' +
         p.v
           .map(function (v, i) {
             return (
@@ -85,35 +94,36 @@
           .join("") +
         "</div>";
     } else if (v0.size) {
-      sizes = '<div class="sizes"><span class="sizes__label">Pakovanje</span><span class="size-static">' + esc(v0.size) + "</span></div>";
+      sizes =
+        '<div class="card__sizes"><span class="card__sizes-label">Pakovanje</span><span class="size-static">' +
+        esc(v0.size) + "</span></div>";
     }
 
-    var hasPrice = typeof v0.price === "number" && v0.price > 0;
     return (
-      '<article class="product-card" data-id="' + esc(p.id) + '">' +
-      '<a class="product-card__media" href="' + url + '" tabindex="-1" aria-hidden="true">' + media +
-      '<span class="badge">' + esc(catLabel(p.cat, true)) + "</span></a>" +
-      '<div class="product-card__body">' +
-      '<span class="product-card__brand">' + esc(brandLabel(p.brand)) + "</span>" +
-      '<h3 class="product-card__name"><a href="' + url + '">' + esc(p.name) + "</a></h3>" +
-      (p.desc ? '<p class="product-card__desc">' + esc(p.desc) + "</p>" : "") +
+      '<article class="card" data-id="' + esc(p.id) + '">' +
+      '<a class="card__media" href="' + url + '" tabindex="-1" aria-hidden="true">' + media +
+      '<span class="tag">' + esc(catLabel(p.cat, true)) + "</span></a>" +
+      '<div class="card__body">' +
+      '<span class="card__brand">' + esc(brandLabel(p.brand)) + "</span>" +
+      '<h3 class="card__name"><a href="' + url + '">' + esc(p.name) + "</a></h3>" +
+      (p.desc ? '<p class="card__desc">' + esc(p.desc) + "</p>" : "") +
       sizes +
-      '<div class="product-card__foot"><div class="price-block">' +
-      '<span class="price-label">' + (hasPrice ? "Maloprodajna cijena" : "Cijena") + "</span>" +
-      '<span class="price' + (hasPrice ? "" : " is-ask") + '">' + formatPrice(v0.price) + "</span></div>" +
-      '<a class="btn-upit" href="' + inquiryUrl(p, v0) + '">Upit' + ICON_ARROW_UR + "</a>" +
+      '<div class="card__foot"><div class="price-block">' +
+      '<span class="price-label">' + priceLabel(v0) + "</span>" +
+      '<span class="price' + (hasPrice(v0) ? "" : " is-ask") + '">' + formatPrice(v0.price) + "</span></div>" +
+      '<a class="btn-upit" href="' + inquiryUrl(p, v0) + '" aria-label="Pošalji upit za ' + esc(p.name) + '">Upit' + ICON_ARROW + "</a>" +
       "</div></div></article>"
     );
   }
 
-  /* promjena pakovanja na karticama (event delegation) */
+  /* promena pakovanja na karticama */
   function bindCards(container) {
     if (!container || container.dataset.bound) return;
     container.dataset.bound = "1";
     container.addEventListener("click", function (e) {
       var btn = e.target.closest(".size-btn");
       if (!btn || !container.contains(btn)) return;
-      var card = btn.closest(".product-card");
+      var card = btn.closest(".card");
       var p = byId[card.dataset.id];
       if (!p) return;
       var i = Number(btn.dataset.idx);
@@ -125,15 +135,14 @@
         b.setAttribute("aria-pressed", on);
       });
 
-      var imgEl = card.querySelector(".product-card__media img");
+      var imgEl = card.querySelector(".card__media img");
       var src = variantImage(p, i);
       if (imgEl && src) imgEl.src = src;
 
-      var hasPrice = typeof v.price === "number" && v.price > 0;
       var priceEl = card.querySelector(".price");
       priceEl.textContent = formatPrice(v.price);
-      priceEl.classList.toggle("is-ask", !hasPrice);
-      card.querySelector(".price-label").textContent = hasPrice ? "Maloprodajna cijena" : "Cijena";
+      priceEl.classList.toggle("is-ask", !hasPrice(v));
+      card.querySelector(".price-label").textContent = priceLabel(v);
       card.querySelector(".btn-upit").href = inquiryUrl(p, v);
     });
   }
@@ -150,7 +159,9 @@
     products: products,
     byId: byId,
     esc: esc,
+    hasPrice: hasPrice,
     formatPrice: formatPrice,
+    priceLabel: priceLabel,
     brandLabel: brandLabel,
     catLabel: catLabel,
     productUrl: productUrl,
@@ -162,14 +173,41 @@
     plural: plural
   };
 
+  /* zaglavlje: senka pri skrolovanju */
+  var header = document.querySelector(".header");
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle("is-scrolled", window.scrollY > 40);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   /* mobilni meni */
-  var header = document.querySelector(".site-header");
-  var toggle = document.querySelector(".nav-toggle");
+  var toggle = document.querySelector(".burger");
+  function setMenu(open) {
+    header.classList.toggle("is-open", open);
+    document.body.classList.toggle("is-locked", open);
+    toggle.setAttribute("aria-expanded", open);
+    toggle.setAttribute("aria-label", open ? "Zatvori meni" : "Otvori meni");
+  }
   if (header && toggle) {
     toggle.addEventListener("click", function () {
-      var open = header.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", open);
-      toggle.setAttribute("aria-label", open ? "Zatvori meni" : "Otvori meni");
+      setMenu(!header.classList.contains("is-open"));
+    });
+    header.querySelectorAll(".menu a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        setMenu(false);
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && header.classList.contains("is-open")) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 1024 && header.classList.contains("is-open")) setMenu(false);
     });
   }
 
@@ -177,6 +215,14 @@
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
+
+  /* ukupan broj artikala (zaokruženo na desetice) */
+  var total = window.SP_TOTAL_ITEMS;
+  if (total) {
+    document.querySelectorAll("[data-total-items]").forEach(function (el) {
+      el.textContent = Math.floor(total / 10) * 10;
+    });
+  }
 
   /* kontakt forma: popunjavanje iz linka (?proizvod=..., ?tema=...) */
   var params = new URLSearchParams(window.location.search);
@@ -188,5 +234,26 @@
   if (topic) {
     var radio = document.querySelector('input[name="tema"][value="' + topic.replace(/[^a-z]/g, "") + '"]');
     if (radio) radio.checked = true;
+  }
+
+  /* blago pojavljivanje sekcija pri skrolovanju */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealEls = document.querySelectorAll("[data-reveal]");
+  if (!reduce && "IntersectionObserver" in window && revealEls.length) {
+    document.documentElement.classList.add("js-reveal");
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+    revealEls.forEach(function (el) {
+      io.observe(el);
+    });
   }
 })();

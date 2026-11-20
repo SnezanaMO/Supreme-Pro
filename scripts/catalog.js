@@ -5,27 +5,36 @@
   if (!SP) return;
 
   var PAGE = 24;
+  var DESKTOP = 1024;
   var products = SP.products;
   var categories = window.SP_CATEGORIES || {};
   var esc = SP.esc;
   var ICON_X =
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 
-  var grid = document.getElementById("product-grid");
-  var sortSel = document.getElementById("sortiranje");
-  var searchEl = document.getElementById("pretraga");
-  var resultsEl = document.getElementById("rezultati");
-  var loadMore = document.getElementById("load-more");
-  var loadBtn = document.getElementById("ucitaj-jos");
-  var shownEl = document.getElementById("prikazano");
-  var bar = document.getElementById("progress-bar");
-  var empty = document.getElementById("prazno");
-  var activeEl = document.getElementById("aktivni-filteri");
-  var badge = document.getElementById("broj-filtera");
-  var drawer = document.getElementById("filteri");
-  var catBox = document.getElementById("filter-kategorije");
-  var brandBox = document.getElementById("filter-proizvodjaci");
-  var applyBtn = document.getElementById("primijeni-filtere");
+  var $ = function (id) {
+    return document.getElementById(id);
+  };
+  var grid = $("product-grid");
+  var sortSel = $("sortiranje");
+  var searchEl = $("pretraga");
+  var resultsEl = $("rezultati");
+  var loadMore = $("load-more");
+  var loadBtn = $("ucitaj-jos");
+  var shownEl = $("prikazano");
+  var bar = $("progress-bar");
+  var empty = $("prazno");
+  var activeEl = $("aktivni-filteri");
+  var badge = $("broj-filtera");
+  var panel = $("filteri");
+  var scrim = $("scrim");
+  var openBtn = $("otvori-filtere");
+  var closeBtn = $("zatvori-filtere");
+  var catBox = $("filter-kategorije");
+  var brandBox = $("filter-proizvodjaci");
+  var applyBtn = $("primeni-filtere");
+  var chipsBox = $("brze-kategorije");
+  var viewBtns = document.querySelectorAll(".view-toggle button");
 
   /* broj proizvoda po kategoriji i proizvođaču */
   var catCount = {};
@@ -35,24 +44,34 @@
     brandCount[p.brand] = (brandCount[p.brand] || 0) + 1;
   });
 
+  var params = new URLSearchParams(window.location.search);
   function listParam(name, valid) {
-    return (new URLSearchParams(window.location.search).get(name) || "")
+    return (params.get(name) || "")
       .split(",")
       .map(function (s) { return s.trim(); })
       .filter(function (k) { return valid[k]; });
+  }
+
+  function savedView() {
+    try {
+      return window.localStorage.getItem("sp-prikaz") === "list" ? "list" : "grid";
+    } catch (e) {
+      return "grid";
+    }
   }
 
   /* početno stanje iz linka (?kategorija=lak,herter&proizvodjac=sprint&q=...) */
   var state = {
     cats: listParam("kategorija", catCount),
     brands: listParam("proizvodjac", brandCount),
-    q: new URLSearchParams(window.location.search).get("q") || "",
+    q: params.get("q") || "",
     sort: "preporuceno",
-    shown: PAGE
+    shown: PAGE,
+    view: savedView()
   };
   searchEl.value = state.q;
 
-  /* liste u panelu sa filterima */
+  /* liste filtera */
   var catKeys = Object.keys(categories).filter(function (k) { return catCount[k]; });
   var brandKeys = Object.keys(brandCount).sort(function (a, b) {
     if (a === "ostalo") return 1;
@@ -62,16 +81,27 @@
 
   function checkRow(name, key, label, n) {
     return (
-      '<label class="check-row"><input type="checkbox" name="' + name + '" value="' + esc(key) + '">' +
-      "<span>" + esc(label) + '</span><span class="count">' + n + "</span></label>"
+      '<label class="check"><input type="checkbox" name="' + name + '" value="' + esc(key) + '">' +
+      "<span>" + esc(label) + '</span><span class="check__count">' + n + "</span></label>"
     );
   }
   catBox.innerHTML = catKeys.map(function (k) { return checkRow("kategorija", k, SP.catLabel(k), catCount[k]); }).join("");
   brandBox.innerHTML = brandKeys.map(function (k) { return checkRow("proizvodjac", k, SP.brandLabel(k), brandCount[k]); }).join("");
 
+  /* brzi izbor kategorije (telefon) */
+  chipsBox.innerHTML =
+    '<button type="button" class="cat-chip" data-key="">Sve</button>' +
+    catKeys.map(function (k) {
+      return '<button type="button" class="cat-chip" data-key="' + esc(k) + '">' + esc(SP.catLabel(k)) + "</button>";
+    }).join("");
+
   function syncChecks() {
     catBox.querySelectorAll("input").forEach(function (i) { i.checked = state.cats.indexOf(i.value) !== -1; });
     brandBox.querySelectorAll("input").forEach(function (i) { i.checked = state.brands.indexOf(i.value) !== -1; });
+    chipsBox.querySelectorAll(".cat-chip").forEach(function (c) {
+      var k = c.dataset.key;
+      c.setAttribute("aria-pressed", k ? state.cats.indexOf(k) !== -1 : state.cats.length === 0);
+    });
   }
 
   function readChecks() {
@@ -109,8 +139,8 @@
 
     if (state.sort === "naziv") {
       list.sort(function (a, b) { return a.name.localeCompare(b.name, "sr"); });
-    } else if (state.sort === "cijena-rastuce" || state.sort === "cijena-opadajuce") {
-      var dir = state.sort === "cijena-rastuce" ? 1 : -1;
+    } else if (state.sort === "cena-rastuce" || state.sort === "cena-opadajuce") {
+      var dir = state.sort === "cena-rastuce" ? 1 : -1;
       list.sort(function (a, b) {
         var pa = minPrice(a);
         var pb = minPrice(b);
@@ -149,6 +179,13 @@
     badge.textContent = n;
   }
 
+  function renderView() {
+    grid.classList.toggle("is-list", state.view === "list");
+    viewBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.view === state.view);
+    });
+  }
+
   function render() {
     var list = filtered();
     var n = list.length;
@@ -166,6 +203,7 @@
     shownEl.textContent = "Prikazano " + visible.length + " od " + n;
     bar.style.width = (n ? Math.max(2, Math.round((visible.length / n) * 100)) : 0) + "%";
 
+    syncChecks();
     renderActive();
     updateUrl();
   }
@@ -174,39 +212,59 @@
     state.cats = [];
     state.brands = [];
     state.shown = PAGE;
-    syncChecks();
     render();
   }
 
-  /* otvaranje i zatvaranje panela */
-  function openDrawer() {
-    syncChecks();
-    if (typeof drawer.showModal === "function") drawer.showModal();
-    else drawer.setAttribute("open", "");
-    document.body.classList.add("has-drawer");
+  /* panel sa filterima na telefonu */
+  function isOpen() {
+    return panel.classList.contains("is-open");
   }
 
-  function closeDrawer() {
-    if (typeof drawer.close === "function" && drawer.open) drawer.close();
-    else drawer.removeAttribute("open");
-    document.body.classList.remove("has-drawer");
+  function openPanel() {
+    panel.classList.add("is-open");
+    scrim.classList.add("is-on");
+    document.body.classList.add("is-locked");
+    openBtn.setAttribute("aria-expanded", "true");
+    closeBtn.focus();
   }
 
-  document.getElementById("otvori-filtere").addEventListener("click", openDrawer);
-  document.getElementById("zatvori-filtere").addEventListener("click", closeDrawer);
+  function closePanel(returnFocus) {
+    if (!isOpen()) return;
+    panel.classList.remove("is-open");
+    scrim.classList.remove("is-on");
+    document.body.classList.remove("is-locked");
+    openBtn.setAttribute("aria-expanded", "false");
+    if (returnFocus) openBtn.focus();
+  }
+
+  openBtn.addEventListener("click", openPanel);
+  closeBtn.addEventListener("click", function () { closePanel(true); });
+  scrim.addEventListener("click", function () { closePanel(true); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && isOpen()) closePanel(true);
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= DESKTOP) closePanel(false);
+  });
   applyBtn.addEventListener("click", function () {
-    closeDrawer();
-    grid.scrollIntoView({ block: "start", behavior: "smooth" });
+    closePanel(false);
+    resultsEl.scrollIntoView({ block: "start", behavior: "smooth" });
   });
-  document.getElementById("ponisti-filtere").addEventListener("click", resetFilters);
-  drawer.addEventListener("close", function () {
-    document.body.classList.remove("has-drawer");
-  });
-  drawer.addEventListener("click", function (e) {
-    if (e.target === drawer) closeDrawer();
-  });
-  drawer.addEventListener("change", function () {
+  $("ponisti-filtere").addEventListener("click", resetFilters);
+
+  panel.addEventListener("change", function () {
     readChecks();
+    state.shown = PAGE;
+    render();
+  });
+
+  chipsBox.addEventListener("click", function (e) {
+    var chip = e.target.closest(".cat-chip");
+    if (!chip) return;
+    var k = chip.dataset.key;
+    if (!k) state.cats = [];
+    else if (state.cats.indexOf(k) === -1) state.cats = state.cats.concat(k);
+    else state.cats = state.cats.filter(function (x) { return x !== k; });
     state.shown = PAGE;
     render();
   });
@@ -221,13 +279,24 @@
     if (type === "cat") state.cats = state.cats.filter(function (k) { return k !== key; });
     if (type === "brand") state.brands = state.brands.filter(function (k) { return k !== key; });
     state.shown = PAGE;
-    syncChecks();
     render();
   });
 
   sortSel.addEventListener("change", function () {
     state.sort = sortSel.value;
     render();
+  });
+
+  viewBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.view = b.dataset.view;
+      try {
+        window.localStorage.setItem("sp-prikaz", state.view);
+      } catch (e) {
+        /* bez pamćenja izbora */
+      }
+      renderView();
+    });
   });
 
   var timer;
@@ -245,20 +314,18 @@
     render();
   });
 
-  document.getElementById("ponisti").addEventListener("click", function () {
+  $("ponisti").addEventListener("click", function () {
     state.q = "";
     searchEl.value = "";
     resetFilters();
   });
 
-  var total = window.SP_TOTAL_ITEMS;
-  if (total) {
-    document.querySelectorAll("[data-total-items]").forEach(function (el) {
-      el.textContent = Math.floor(total / 10) * 10 + "+";
-    });
+  /* link iz zaglavlja (lupa) vodi pravo na pretragu */
+  if (window.location.hash === "#pretraga") {
+    searchEl.focus();
   }
 
   SP.bindCards(grid);
-  syncChecks();
+  renderView();
   render();
 })();

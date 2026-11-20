@@ -19,137 +19,143 @@
     <meta property="og:url" content="https://supremeandpro.me/o-nama.html" />
     <meta property="og:image" content="./images/Supreme&amp;pro.png" />
     <meta name="author" content="Supreme &amp; Pro" />
-    <meta name="theme-color" content="#0d0d0f" />
+    <meta name="theme-color" content="#ffffff" />
 
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles/main.css?v=20261120f" />
-    <script src="scripts/main.js?v=20261003c" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/main.css?v=20261120r" />
+    <script src="scripts/products.js?v=20261120r" defer></script>
+    <script src="scripts/main.js?v=20261120r" defer></script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="container site-header__inner">
-        <a class="logo" href="index.html" aria-label="Supreme &amp; Pro — početna">
-          <img src="images/Supreme&amp;pro.png" alt="Supreme &amp; Pro — auto boje i lakovi" width="228" height="38" />
+    <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
+
+    <div class="topbar">
+      <div class="container topbar__in">
+        <span class="topbar__item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Nova Dalmatinska, Tološi<span class="hide-sm">, Podgorica</span></span></span>
+        <span class="topbar__item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pon – Sub, 08h – 16h</span>
+        <div class="topbar__right">
+          <a class="topbar__item" href="tel:+38267725776"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+382 67 725 776</a>
+          <a class="topbar__item" href="mailto:info@supremeandpro.me"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@supremeandpro.me</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="header">
+      <div class="container header__in">
+        <a class="brand" href="index.html" aria-label="Supreme &amp; Pro, početna">
+          <img src="images/Supreme&amp;Pro-logo.png" alt="Supreme &amp; Pro, auto boje i lakovi" width="196" height="33" />
         </a>
-        <nav class="nav" id="glavni-meni" aria-label="Glavna navigacija">
-          <a href="index.html">Početna</a>
-          <a href="proizvodi.html">Proizvodi</a>
-          <a href="boja-po-uzorku.html">Boja po uzorku</a>
-          <a href="o-nama.html" aria-current="page">O nama</a>
-          <a href="kontakt.html">Kontakt</a>
+        <nav class="menu" id="glavni-meni" aria-label="Glavna navigacija">
+          <a class="menu__link" href="index.html">Početna</a>
+          <a class="menu__link" href="proizvodi.html">Proizvodi</a>
+          <a class="menu__link" href="boja-po-uzorku.html">Boja po uzorku</a>
+          <a class="menu__link" href="o-nama.html" aria-current="page">O nama</a>
+          <a class="menu__link" href="kontakt.html">Kontakt</a>
+          <div class="menu__extra">
+            <a href="tel:+38267725776">+382 67 725 776</a>
+            <span>Pon – Sub, 08h – 16h</span>
+            <span>Nova Dalmatinska, Tološi, Podgorica</span>
+            <a class="btn btn--red btn--block" href="kontakt.html">Pošalji upit<svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          </div>
         </nav>
-        <div class="header-actions">
-          <a class="header-phone" href="tel:+38267725776">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
-            +382 67 725 776
-          </a>
-          <a class="btn btn--primary btn--sm" href="kontakt.html">Pošalji upit</a>
-          <button class="nav-toggle" type="button" aria-controls="glavni-meni" aria-expanded="false" aria-label="Otvori meni">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <div class="header__actions">
+          <a class="icon-btn" href="proizvodi.html#pretraga" aria-label="Pretraži katalog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+          <a class="btn btn--red btn--sm" href="kontakt.html">Pošalji upit</a>
+          <button class="burger" type="button" aria-controls="glavni-meni" aria-expanded="false" aria-label="Otvori meni">
+            <span></span><span></span>
           </button>
         </div>
       </div>
     </header>
 
-    <main>
+    <main id="sadrzaj">
       <!-- UVOD -->
-      <section class="section" style="padding-top: 56px; padding-bottom: 88px">
-        <div class="container split">
-          <div class="stack" style="gap: 26px">
+      <section class="page-head page-head--center">
+        <div class="container">
+          <div class="page-head__text">
             <ol class="breadcrumb">
               <li><a href="index.html">Početna</a></li>
               <li><span aria-current="page">O nama</span></li>
             </ol>
-            <h1 class="display">O nama</h1>
+            <h1 class="display">O <em>nama</em></h1>
             <p class="lead">
               Supreme &amp; Pro je prodavnica auto boja i lakova u Tološima, u Podgorici. Prodajemo boje, lakove i prateći materijal poznatih proizvođača i pravimo boje po uzorku za sve tipove automobila.
             </p>
             <div class="btn-row">
-              <a class="btn btn--primary" href="proizvodi.html">
-                Pogledaj proizvode
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-              </a>
-              <a class="btn btn--ghost" href="kontakt.html">Kako do nas</a>
+              <a class="btn btn--red" href="proizvodi.html">Pogledaj proizvode<svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+              <a class="btn btn--line" href="kontakt.html">Kako do nas</a>
             </div>
-          </div>
-          <div class="photo-panel">
-            <img src="images/background.png" alt="Limenke auto boje i crveno lakirano vozilo" />
-            <span class="photo-panel__tag">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-              Nova Dalmatinska, Tološi
-            </span>
           </div>
         </div>
       </section>
 
-      <!-- BROJKE -->
       <section>
         <div class="container">
-          <div class="stats">
-            <div class="stat"><strong data-total-items>200+</strong><span>artikala u katalogu</span></div>
-            <div class="stat"><strong>17</strong><span>proizvođača</span></div>
-            <div class="stat"><strong>Pon - Sub</strong><span>od 08h do 16h</span></div>
-            <div class="stat"><strong class="accent">Po uzorku</strong><span>boje za sve marke i modele</span></div>
+          <div class="wide-photo">
+            <img src="images/background.png" alt="Limenke auto boje i crveno lakirano vozilo" width="1344" height="768" />
+            <span class="photo-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Nova Dalmatinska, Tološi</span>
+          </div>
+          <div class="facts">
+            <div class="fact"><strong><span data-total-items>200</span>+</strong><span>artikala u katalogu</span></div>
+            <div class="fact"><strong>17</strong><span>proizvođača</span></div>
+            <div class="fact"><strong>Pon – Sub</strong><span>od 08h do 16h</span></div>
+            <div class="fact"><strong>Po uzorku</strong><span>boje za sve marke i modele</span></div>
           </div>
         </div>
       </section>
 
       <!-- KO SMO MI -->
       <section class="section">
-        <div class="container split" style="align-items: flex-start">
-          <div class="stack" style="gap: 20px">
+        <div class="container split split--top" data-reveal>
+          <div class="stack">
             <p class="eyebrow">Ko smo mi</p>
-            <h2 class="h2">Šta radimo</h2>
+            <h2 class="title-lg">Šta <em>radimo</em></h2>
           </div>
           <div class="prose">
             <p>Kod nas ćete pronaći širok izbor auto boja i pratećih materijala poznatih proizvođača, uz stručnu podršku i povoljne uslove.</p>
-            <p>
-              Sarađujemo sa lakirnicama i servisima, ali radimo i sa pojedincima kojima treba boja za manju popravku. Pored gotovih proizvoda pravimo i boje po uzorku, po kodu boje ili po delu vozila.
-            </p>
-            <!-- Ovdje možete dodati kratku priču o radnji: godina otvaranja, ko stoji iza radnje i šta vas izdvaja. -->
+            <p>Sarađujemo sa lakirnicama i servisima, ali radimo i sa pojedincima kojima treba boja za manju popravku. Pored gotovih proizvoda pravimo i boje po uzorku, po kodu boje ili po delu vozila.</p>
+            <!-- Ovde možete dodati kratku priču o radnji: godina otvaranja, ko stoji iza radnje i šta vas izdvaja. -->
           </div>
         </div>
       </section>
 
       <!-- ZAŠTO MI -->
-      <section class="section section--alt">
+      <section class="section section--soft">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head" data-reveal>
             <div class="section-head__text">
               <p class="eyebrow">Zašto mi</p>
-              <h2 class="h2">Zašto kupovati kod nas</h2>
+              <h2 class="title-lg">Zašto kupovati <em>kod nas</em></h2>
             </div>
+            
           </div>
-          <div class="card-grid">
-            <div class="info-card">
-              <span class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6" /><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7" /></svg></span>
-              <h3 class="h3">Poznati proizvođači</h3>
-              <p class="info-card__text" style="margin: 0">Standox, PPG, Nexa Autocolor, Nason, ICR Sprint, Mirka, 3M i drugi.</p>
+          <div class="feature-grid" data-reveal>
+            <div class="feature">
+              <span class="feature__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span>
+              <h3>Poznati proizvođači</h3>
+              <p>Standox, PPG, Nexa Autocolor, Nason, ICR Sprint, Mirka, 3M i drugi.</p>
+              
             </div>
-            <div class="info-card">
-              <span class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg></span>
-              <h3 class="h3">Stručna pomoć</h3>
-              <p class="info-card__text" style="margin: 0">Pomoći ćemo vam da izaberete pravi prajmer, boju, lak, herter i razređivač.</p>
+            <div class="feature">
+              <span class="feature__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+              <h3>Stručna pomoć</h3>
+              <p>Pomoći ćemo vam da izaberete pravi prajmer, boju, lak, herter i razređivač.</p>
+              
             </div>
-            <a class="info-card" href="boja-po-uzorku.html">
-              <span class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" /></svg></span>
-              <h3 class="h3">Boja po uzorku</h3>
-              <p class="info-card__text" style="margin: 0">Pravimo boje za sve marke i modele vozila, po kodu ili po uzorku.</p>
-              <span style="display: inline-flex; align-items: center; gap: 8px; margin-top: auto; font-size: 14px; font-weight: 600">
-                Više o usluzi
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-              </span>
+            <a class="feature" href="boja-po-uzorku.html">
+              <span class="feature__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>
+              <h3>Boja po uzorku</h3>
+              <p>Pravimo boje za sve marke i modele vozila, po kodu ili po uzorku.</p>
+              <span class="feature__more">Više o usluzi<svg class="i-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
             </a>
-            <div class="info-card">
-              <span class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z" /><path d="M8 7V4h8v3" /></svg></span>
-              <h3 class="h3">Maloprodaja i veleprodaja</h3>
-              <p class="info-card__text" style="margin: 0">Prodajemo pojedincima, a za lakirnice i servise imamo posebne uslove.</p>
+            <div class="feature">
+              <span class="feature__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/></svg></span>
+              <h3>Maloprodaja i veleprodaja</h3>
+              <p>Prodajemo pojedincima, a za lakirnice i servise imamo posebne uslove.</p>
+              
             </div>
           </div>
         </div>
@@ -158,95 +164,126 @@
       <!-- RADNJA -->
       <section class="section">
         <div class="container split">
-          <!-- Ovdje možete zamijeniti kolaž pravom fotografijom radnje ili tima -->
-          <div class="collage" aria-hidden="true">
-            <div class="collage__item"><img src="images/proizvodi/h59-5l.png" alt="" loading="lazy" /></div>
-            <div class="collage__item"><img src="images/proizvodi/sagola-4600.png" alt="" loading="lazy" /></div>
-            <div class="collage__item"><img src="images/proizvodi/farecla-G3-Premium-1-kg.png" alt="" loading="lazy" /></div>
-            <div class="collage__item"><img src="images/proizvodi/Nason-n-4100.png" alt="" loading="lazy" /></div>
-          </div>
-          <div class="stack" style="gap: 22px">
+          <div class="stack" data-reveal>
             <p class="eyebrow">Radnja</p>
-            <h2 class="h2">Kako do nas</h2>
+            <h2 class="title-lg">Kako do <em>nas</em></h2>
             <p class="text">Svratite do nas u Tološe. Ako vam treba boja po uzorku, ponesite deo vozila ili kod boje.</p>
-            <div class="info-rows">
+            <div class="info-list">
               <div><span>Adresa</span><strong>Nova Dalmatinska, Tološi</strong></div>
-              <div><span>Radno vrijeme</span><strong>Pon - Sub 08h - 16h</strong></div>
+              <div><span>Radno vreme</span><strong>Pon – Sub 08h – 16h</strong></div>
               <div><span>Telefon</span><a href="tel:+38267725776">+382 67 725 776</a></div>
               <div><span>E-mail</span><a href="mailto:info@supremeandpro.me">info@supremeandpro.me</a></div>
             </div>
             <div class="btn-row">
-              <a class="btn btn--primary" href="https://maps.app.goo.gl/op6v86jpzHxA8kWA8" target="_blank" rel="noopener" style="height: 52px; padding: 0 24px; font-size: 15px">
-                Otvori mapu
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
-              </a>
-              <a class="btn btn--ghost" href="kontakt.html" style="height: 52px; padding: 0 24px; font-size: 15px">Kontakt forma</a>
+              <a class="btn btn--red" href="https://maps.app.goo.gl/op6v86jpzHxA8kWA8" target="_blank" rel="noopener">Otvori mapu<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+              <a class="btn btn--line" href="kontakt.html">Kontakt forma</a>
             </div>
+          </div>
+          <div data-reveal>
+          <a class="map-card" href="https://maps.app.goo.gl/op6v86jpzHxA8kWA8" target="_blank" rel="noopener" aria-label="Otvori lokaciju Supreme &amp; Pro u Google Maps">
+            <span class="map-card__map">
+              <svg class="map-art" viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="400" height="280" fill="#eceef1" />
+                <g fill="#e1e4e8">
+                  <rect x="18" y="16" width="86" height="58" rx="8" />
+                  <rect x="18" y="92" width="64" height="48" rx="8" />
+                  <rect x="196" y="12" width="82" height="64" rx="8" />
+                  <rect x="300" y="168" width="84" height="58" rx="8" />
+                  <rect x="40" y="214" width="96" height="52" rx="8" />
+                  <rect x="196" y="196" width="62" height="70" rx="8" />
+                </g>
+                <rect x="300" y="18" width="86" height="96" rx="12" fill="#dde6d9" />
+                <g fill="none" stroke="#ffffff" stroke-linecap="round">
+                  <path id="glavni-put" d="M-20 176 C 90 164 250 152 420 98" stroke-width="16" />
+                  <path d="M150 -10 L 176 290" stroke-width="9" />
+                  <path d="M-10 84 L 410 58" stroke-width="7" />
+                  <path d="M286 -10 L 272 290" stroke-width="7" />
+                  <path d="M-10 250 L 410 232" stroke-width="5" />
+                </g>
+                <text font-family="Geist Mono, monospace" font-size="9" letter-spacing="1.5" fill="#8e949c">
+                  <textPath href="#glavni-put" startOffset="58%">NOVA DALMATINSKA</textPath>
+                </text>
+              </svg>
+              <span class="map-pulse"></span>
+              <svg class="map-pin" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7.5-6.5-7.5-11.5a7.5 7.5 0 0 1 15 0C19.5 15.5 12 22 12 22z" fill="currentColor" /><circle cx="12" cy="10.5" r="2.8" fill="#ffffff" /></svg>
+            </span>
+            <span class="map-card__bar">
+              <span><strong>Supreme &amp; Pro</strong><small>Nova Dalmatinska, Tološi, Podgorica</small></span>
+              <span class="map-card__open">Otvori u Google Maps<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+            </span>
+          </a>
           </div>
         </div>
       </section>
 
-      <!-- CTA -->
-      <section class="section section--flush section--end">
+      <!-- POZIV -->
+      <section class="section section--top0">
         <div class="container">
-          <div class="cta-panel cta-panel--simple">
-            <div class="cta-panel__body">
-              <h2 class="h2">Imate pitanje?</h2>
-              <p class="text">Pozovite nas ili pošaljite upit, rado ćemo vam pomoći.</p>
-            </div>
+          <div class="cta-band" data-reveal>
+            <h2 class="title-xl">Imate <em>pitanje</em>?</h2>
+            <p class="text">Pozovite nas ili pošaljite upit, rado ćemo vam pomoći.</p>
             <div class="btn-row">
-              <a class="btn btn--primary" href="kontakt.html">
-                Pošalji upit
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-              </a>
-              <a class="btn btn--ghost btn--mono" href="tel:+38267725776">+382 67 725 776</a>
+              <a class="btn btn--red" href="kontakt.html">Pošalji upit<svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+              <a class="btn btn--line" href="tel:+38267725776"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+382 67 725 776</a>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="footer">
       <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <img src="images/Supreme&amp;pro.png" alt="Supreme &amp; Pro" width="204" height="34" />
+        <div class="footer__top">
+          <div class="stack">
+            <h2 class="title-xl">Svratite do nas u <em>Tološe</em></h2>
+            <p class="text">Ako vam treba boja po uzorku, ponesite deo vozila ili kod boje.</p>
+            <div class="btn-row">
+              <a class="btn btn--red" href="https://maps.app.goo.gl/op6v86jpzHxA8kWA8" target="_blank" rel="noopener">Otvori mapu<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+              <a class="btn btn--line" href="tel:+38267725776"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+382 67 725 776</a>
+            </div>
+          </div>
+          <div class="footer__hours">
+            <span class="field-title">Radno vreme</span>
+            <strong>Pon – Sub<br />08h – 16h</strong>
+            <span>Nova Dalmatinska, Tološi, Podgorica</span>
+          </div>
+        </div>
+
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <img src="images/Supreme&amp;Pro-logo.png" alt="Supreme &amp; Pro" width="196" height="33" loading="lazy" />
             <p>Prodaja auto boja, lakova i pratećeg materijala. Pravljenje boja po uzorku za sve marke i modele vozila.</p>
           </div>
-          <nav class="footer-col" aria-label="Podnožje">
-            <h2 class="footer-title">Navigacija</h2>
+          <nav class="footer__col" aria-label="Podnožje">
+            <h2 class="footer__title">Navigacija</h2>
             <a href="index.html">Početna</a>
             <a href="proizvodi.html">Katalog proizvoda</a>
             <a href="boja-po-uzorku.html">Boja po uzorku</a>
             <a href="o-nama.html">O nama</a>
             <a href="kontakt.html">Kontakt</a>
           </nav>
-          <div class="footer-col">
-            <h2 class="footer-title">Kontakt</h2>
+          <div class="footer__col">
+            <h2 class="footer__title">Katalog</h2>
+            <a href="proizvodi.html?kategorija=lak">Lakovi</a>
+            <a href="proizvodi.html?kategorija=herter">Herteri</a>
+            <a href="proizvodi.html?kategorija=prajmer,filer">Prajmeri i fileri</a>
+            <a href="proizvodi.html?kategorija=brus%20papir">Brusni papir</a>
+            <a href="proizvodi.html?kategorija=polir%20pasta">Polir paste</a>
+            <a href="proizvodi.html?kategorija=alat,dodatna%20oprema">Alati i oprema</a>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__title">Kontakt</h2>
             <a href="mailto:info@supremeandpro.me">info@supremeandpro.me</a>
             <a href="tel:+38267725776">+382 67 725 776</a>
             <a href="https://maps.app.goo.gl/op6v86jpzHxA8kWA8" target="_blank" rel="noopener">Nova Dalmatinska, Tološi</a>
           </div>
-          <div class="footer-col">
-            <h2 class="footer-title">Radno vrijeme</h2>
-            <div class="footer-hours">Pon - Sub<strong>08h - 16h</strong></div>
-          </div>
         </div>
-        <div class="footer-bottom">
+
+        <div class="footer__bottom">
           <span>© <span data-year>2026</span> Supreme &amp; Pro. Sva prava zadržana.</span>
           <span>Nova Dalmatinska, Tološi, Podgorica</span>
         </div>
       </div>
     </footer>
-    <script src="scripts/products.js?v=20261003c"></script>
-    <script>
-      (function () {
-        var total = window.SP_TOTAL_ITEMS;
-        if (!total) return;
-        document.querySelectorAll("[data-total-items]").forEach(function (el) {
-          el.textContent = Math.floor(total / 10) * 10 + "+";
-        });
-      })();
-    </script>
   </body>
 </html>

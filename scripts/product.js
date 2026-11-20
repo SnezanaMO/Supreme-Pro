@@ -5,15 +5,23 @@
   if (!SP) return;
   var esc = SP.esc;
 
+  function svg(paths, size, sw) {
+    return (
+      '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' +
+      (sw || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>"
+    );
+  }
+
   var ICON = {
-    arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
-    minus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>',
-    plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
-    phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
-    pin: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-    clock: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-    box: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/></svg>',
-    doc: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg>'
+    arrow: '<svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
+    minus: svg('<path d="M5 12h14"/>', 18, 2),
+    plus: svg('<path d="M5 12h14"/><path d="M12 5v14"/>', 18, 2),
+    phone: svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>', 18),
+    pin: svg('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', 22),
+    clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 22),
+    box: svg('<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/>', 22),
+    doc: svg('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/>', 26),
+    chat: svg('<path d="M4 5h16v11H9l-5 4z"/>', 22)
   };
 
   var root = document.getElementById("product-root");
@@ -22,10 +30,10 @@
 
   if (!p) {
     root.innerHTML =
-      '<section class="not-found"><div class="container stack" style="align-items: center">' +
-      '<p class="eyebrow">Greška</p><h1 class="h2">Proizvod nije pronađen</h1>' +
+      '<section class="not-found"><div class="container stack">' +
+      '<p class="eyebrow">Greška</p><h1 class="title-lg">Proizvod nije <em>pronađen</em></h1>' +
       '<p class="text">Proizvod koji tražite ne postoji ili je uklonjen iz kataloga.</p>' +
-      '<a class="btn btn--primary" href="proizvodi.html">Nazad na katalog' + ICON.arrow + "</a></div></section>";
+      '<a class="btn btn--red" href="proizvodi.html">Nazad na katalog' + ICON.arrow + "</a></div></section>";
     return;
   }
 
@@ -51,7 +59,7 @@
   var sizesList = p.v.map(function (v) { return v.size; }).filter(Boolean);
 
   var thumbs = multi
-    ? '<div class="pd-thumbs" aria-label="Pakovanja">' +
+    ? '<div class="pd__thumbs" role="group" aria-label="Pakovanja">' +
       p.v
         .map(function (v, i) {
           var img = SP.variantImage(p, i);
@@ -66,7 +74,7 @@
     : "";
 
   var variants = multi
-    ? '<div><span class="field-title">Pakovanje</span><div class="sizes">' +
+    ? '<div><span class="field-title">Izaberite pakovanje</span><div class="variants">' +
       p.v
         .map(function (v, i) {
           return (
@@ -85,58 +93,51 @@
   ];
   if (sizesList.length) specRows.push(["Pakovanja", sizesList.join(" · ")]);
   p.v.forEach(function (v) {
-    specRows.push(["Cijena" + (v.size ? " (" + v.size + ")" : ""), SP.formatPrice(v.price)]);
+    specRows.push(["Cena" + (v.size ? " (" + v.size + ")" : ""), SP.formatPrice(v.price)]);
   });
 
   root.innerHTML =
     '<section class="container pd">' +
-    /* galerija */
-    '<div class="pd-gallery">' +
-    '<div class="pd-image">' +
+    /* slika */
+    '<div class="pd__gallery">' +
+    '<div class="pd__stage">' +
     (firstImg ? '<img id="pd-img" src="' + esc(firstImg) + '" alt="' + esc(p.name) + '">' : SP.noImageHTML()) +
-    '<span class="badge">' + esc(catSingular) + "</span>" +
-    (sizesList.length ? '<span class="pd-size-tag" id="pd-size-tag"></span>' : "") +
+    '<span class="tag">' + esc(catSingular) + "</span>" +
+    (sizesList.length ? '<span class="pd__size-tag" id="pd-size-tag"></span>' : "") +
     "</div>" + thumbs + "</div>" +
-    /* informacije */
-    '<div class="pd-info">' +
-    '<div class="stack" style="gap: 14px">' +
-    '<div class="pd-meta"><span class="brand">' + esc(brand) + "</span><span aria-hidden=\"true\">|</span><span>" + esc(catSingular) + "</span></div>" +
-    '<h1 class="pd-title">' + esc(p.name) + "</h1>" +
-    (p.desc ? '<p class="text">' + esc(p.desc) + "</p>" : "") +
+    /* podaci i upit */
+    '<div class="pd__info">' +
+    '<div class="stack" style="gap: 18px">' +
+    '<div class="pd__meta"><span class="pd__brand">' + esc(brand) + '</span><a class="tag" href="' + catUrl + '">' + esc(catSingular) + "</a></div>" +
+    '<h1 class="pd__title">' + esc(p.name) + "</h1>" +
+    (p.desc ? '<p class="pd__desc">' + esc(p.desc) + "</p>" : "") +
     "</div>" +
-    '<div class="buy-box">' +
-    '<div class="buy-box__price"><div class="price-block">' +
+    '<div class="buy">' +
+    '<div class="buy__price"><div class="price-block">' +
     '<span class="price-label" id="pd-price-label"></span>' +
     '<span class="price" id="pd-price"></span></div>' +
-    '<span class="buy-box__total" id="pd-total"></span></div>' +
+    '<span class="buy__total" id="pd-total"></span></div>' +
     variants +
-    '<div class="buy-row"><div><span class="field-title">Količina</span>' +
+    '<div class="buy__row"><div><span class="field-title">Količina</span>' +
     '<div class="qty"><button type="button" id="qty-dec" aria-label="Smanji količinu">' + ICON.minus + "</button>" +
     '<output id="qty" aria-live="polite">1</output>' +
     '<button type="button" id="qty-inc" aria-label="Povećaj količinu">' + ICON.plus + "</button></div></div>" +
-    '<a class="btn btn--primary" id="pd-inquiry" href="#">Pošalji upit' + ICON.arrow + "</a></div>" +
-    '<a class="btn btn--ghost" href="tel:+38267725776" style="height: 52px">' + ICON.phone + "Pozovite nas</a>" +
+    '<a class="btn btn--red btn--block" id="pd-inquiry" href="#">Pošalji upit' + ICON.arrow + "</a></div>" +
+    '<a class="btn btn--line btn--block" href="tel:+38267725776">' + ICON.phone + "Pozovite nas: +382 67 725 776</a>" +
     "</div>" +
     '<div class="perks">' +
-    '<div class="perk">' + ICON.pin + "<div><strong>Preuzimanje u radnji</strong><span>Nova Dalmatinska, Tološi</span></div></div>" +
-    '<div class="perk">' + ICON.clock + "<div><strong>Radno vrijeme</strong><span>Pon - Sub 08h - 16h</span></div></div>" +
-    '<div class="perk">' + ICON.box + "<div><strong>Veleprodaja</strong><span>Posebni uslovi za servise</span></div></div>" +
+    '<div class="perk">' + ICON.pin + "<div><strong>Preuzimanje u radnji</strong>Nova Dalmatinska, Tološi</div></div>" +
+    '<div class="perk">' + ICON.clock + "<div><strong>Radno vreme</strong>Pon – Sub 08h – 16h</div></div>" +
+    '<div class="perk">' + ICON.box + "<div><strong>Veleprodaja</strong>Posebni uslovi za servise</div></div>" +
     "</div></div></section>" +
-    /* tabovi */
-    '<section class="container" style="padding-bottom: 104px">' +
-    '<div class="tabs" role="tablist" aria-label="Detalji proizvoda">' +
-    '<button class="tab" role="tab" id="tab-opis" aria-controls="panel-opis" aria-selected="true">Opis</button>' +
-    '<button class="tab" role="tab" id="tab-spec" aria-controls="panel-spec" aria-selected="false" tabindex="-1">Specifikacija</button>' +
-    '<button class="tab" role="tab" id="tab-dok" aria-controls="panel-dok" aria-selected="false" tabindex="-1">Tehnički list</button>' +
-    "</div>" +
-    '<div class="tab-panel" role="tabpanel" id="panel-opis" aria-labelledby="tab-opis">' +
-    '<div class="split" style="align-items: flex-start">' +
-    '<div class="prose"><h2 class="h3" style="font-size: 28px; font-weight: 700">O proizvodu</h2>' +
-    "<p>" + esc(p.desc || "Za više informacija o ovom proizvodu pošaljite nam upit ili nas pozovite.") + "</p></div>" +
-    '<div class="callout">' + ICON.doc + "<div><strong>Imate pitanje?</strong> Pomoći ćemo vam oko izbora hertera, razređivača i ostalog materijala.  " +
+    /* opis, specifikacija, tehnički list */
+    '<section class="container pd-details">' +
+    '<div class="panel panel--opis"><h2 class="title-md">O <em>proizvodu</em></h2>' +
+    "<p>" + esc(p.desc || "Za više informacija o ovom proizvodu pošaljite nam upit ili nas pozovite.") + "</p>" +
+    '<div class="callout">' + ICON.chat + "<div><strong>Imate pitanje?</strong> Pomoći ćemo vam oko izbora hertera, razređivača i ostalog materijala. " +
     '<a href="tel:+38267725776">Pozovite nas</a> ili <a href="' + SP.inquiryUrl(p) + '">pošaljite upit</a>.</div></div>' +
-    "</div></div>" +
-    '<div class="tab-panel" role="tabpanel" id="panel-spec" aria-labelledby="tab-spec" hidden>' +
+    "</div>" +
+    '<div class="panel panel--spec"><h2 class="title-md">Specifikacija</h2>' +
     '<table class="spec-table"><tbody>' +
     specRows
       .map(function (r) {
@@ -144,13 +145,22 @@
       })
       .join("") +
     "</tbody></table></div>" +
-    '<div class="tab-panel" role="tabpanel" id="panel-dok" aria-labelledby="tab-dok" hidden>' +
-    '<div class="callout" style="max-width: 860px">' + ICON.doc +
-    "<div><strong>Tehnički list (TDS) i bezbednosni list (SDS)</strong> za ovaj proizvod možete dobiti na upit.</div></div>" +
-    '<a class="btn btn--ghost" style="margin-top: 20px" href="' + SP.inquiryUrl(p) + '">Zatraži tehnički list</a>' +
+    '<div class="panel panel--dok">' +
+    '<div class="doc">' + ICON.doc + "<div><strong>Tehnički list (TDS) i bezbednosni list (SDS)</strong>" +
+    "<span>Za ovaj proizvod možete ih dobiti na upit.</span></div></div>" +
+    '<a class="btn btn--line" href="' + SP.inquiryUrl(p) + '">Zatraži tehnički list</a>' +
     "</div></section>";
 
-  /* ažuriranje cijene, slike i upita */
+  /* traka sa cenom i upitom na dnu ekrana (telefon) */
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    '<div class="buybar"><div class="price-block"><span class="price-label" id="bb-label"></span>' +
+    '<span class="price" id="bb-price"></span></div>' +
+    '<a class="btn btn--red" id="bb-inquiry" href="#">Pošalji upit' + ICON.arrow + "</a></div>"
+  );
+  document.body.classList.add("has-buybar");
+
+  /* ažuriranje cene, slike i upita */
   var priceEl = document.getElementById("pd-price");
   var labelEl = document.getElementById("pd-price-label");
   var totalEl = document.getElementById("pd-total");
@@ -158,14 +168,18 @@
   var imgEl = document.getElementById("pd-img");
   var sizeTag = document.getElementById("pd-size-tag");
   var inquiry = document.getElementById("pd-inquiry");
+  var bbPrice = document.getElementById("bb-price");
+  var bbLabel = document.getElementById("bb-label");
+  var bbInquiry = document.getElementById("bb-inquiry");
 
   function update() {
     var v = p.v[state.sel];
-    var hasPrice = typeof v.price === "number" && v.price > 0;
+    var has = SP.hasPrice(v);
+    var label = SP.priceLabel(v) + (v.size ? " · " + v.size : "");
     priceEl.textContent = SP.formatPrice(v.price);
-    priceEl.classList.toggle("is-ask", !hasPrice);
-    labelEl.textContent = (hasPrice ? "Maloprodajna cijena" : "Cijena") + (v.size ? " · " + v.size : "");
-    totalEl.textContent = hasPrice && state.qty > 1
+    priceEl.classList.toggle("is-ask", !has);
+    labelEl.textContent = label;
+    totalEl.textContent = has && state.qty > 1
       ? "Ukupno " + state.qty + " × " + (v.size || "kom") + " = " + SP.formatPrice(v.price * state.qty)
       : "";
     qtyEl.textContent = state.qty;
@@ -175,7 +189,12 @@
       imgEl.alt = p.name + (v.size ? ", pakovanje " + v.size : "");
     }
     if (sizeTag) sizeTag.textContent = v.size ? "Pakovanje " + v.size : "";
-    inquiry.href = SP.inquiryUrl(p, v, state.qty);
+    var url = SP.inquiryUrl(p, v, state.qty);
+    inquiry.href = url;
+    bbInquiry.href = url;
+    bbPrice.textContent = SP.formatPrice(v.price);
+    bbPrice.classList.toggle("is-ask", !has);
+    bbLabel.textContent = label;
 
     root.querySelectorAll(".variant-btn, .pd-thumb").forEach(function (b) {
       var on = Number(b.dataset.idx) === state.sel;
@@ -198,26 +217,6 @@
       state.qty = Math.max(1, state.qty - 1);
       update();
     }
-  });
-
-  /* tabovi */
-  var tabs = Array.prototype.slice.call(root.querySelectorAll(".tab"));
-  function selectTab(tab) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute("aria-selected", on);
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    });
-  }
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener("click", function () { selectTab(tab); });
-    tab.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-      selectTab(next);
-      next.focus();
-    });
   });
 
   update();

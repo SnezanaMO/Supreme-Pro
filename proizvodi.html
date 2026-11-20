@@ -22,117 +22,157 @@
     <meta property="og:url" content="https://supremeandpro.me/proizvodi.html" />
     <meta property="og:image" content="./images/Supreme&amp;pro.png" />
     <meta name="author" content="Supreme &amp; Pro" />
-    <meta name="theme-color" content="#0d0d0f" />
+    <meta name="theme-color" content="#ffffff" />
 
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles/main.css?v=20261120f" />
-    <script src="scripts/products.js?v=20261003c" defer></script>
-    <script src="scripts/main.js?v=20261003c" defer></script>
-    <script src="scripts/catalog.js?v=20261003c" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/main.css?v=20261120r" />
+    <script src="scripts/products.js?v=20261120r" defer></script>
+    <script src="scripts/main.js?v=20261120r" defer></script>
+    <script src="scripts/catalog.js?v=20261120r" defer></script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="container site-header__inner">
-        <a class="logo" href="index.html" aria-label="Supreme &amp; Pro — početna">
-          <img src="images/Supreme&amp;pro.png" alt="Supreme &amp; Pro — auto boje i lakovi" width="228" height="38" />
+    <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
+
+    <div class="topbar">
+      <div class="container topbar__in">
+        <span class="topbar__item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Nova Dalmatinska, Tološi<span class="hide-sm">, Podgorica</span></span></span>
+        <span class="topbar__item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pon – Sub, 08h – 16h</span>
+        <div class="topbar__right">
+          <a class="topbar__item" href="tel:+38267725776"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+382 67 725 776</a>
+          <a class="topbar__item" href="mailto:info@supremeandpro.me"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@supremeandpro.me</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="header">
+      <div class="container header__in">
+        <a class="brand" href="index.html" aria-label="Supreme &amp; Pro, početna">
+          <img src="images/Supreme&amp;Pro-logo.png" alt="Supreme &amp; Pro, auto boje i lakovi" width="196" height="33" />
         </a>
-        <nav class="nav" id="glavni-meni" aria-label="Glavna navigacija">
-          <a href="index.html">Početna</a>
-          <a href="proizvodi.html" aria-current="page">Proizvodi</a>
-          <a href="boja-po-uzorku.html">Boja po uzorku</a>
-          <a href="o-nama.html">O nama</a>
-          <a href="kontakt.html">Kontakt</a>
+        <nav class="menu" id="glavni-meni" aria-label="Glavna navigacija">
+          <a class="menu__link" href="index.html">Početna</a>
+          <a class="menu__link" href="proizvodi.html" aria-current="page">Proizvodi</a>
+          <a class="menu__link" href="boja-po-uzorku.html">Boja po uzorku</a>
+          <a class="menu__link" href="o-nama.html">O nama</a>
+          <a class="menu__link" href="kontakt.html">Kontakt</a>
+          <div class="menu__extra">
+            <a href="tel:+38267725776">+382 67 725 776</a>
+            <span>Pon – Sub, 08h – 16h</span>
+            <span>Nova Dalmatinska, Tološi, Podgorica</span>
+            <a class="btn btn--red btn--block" href="kontakt.html">Pošalji upit<svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          </div>
         </nav>
-        <div class="header-actions">
-          <a class="header-phone" href="tel:+38267725776">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
-            +382 67 725 776
-          </a>
-          <a class="btn btn--primary btn--sm" href="kontakt.html">Pošalji upit</a>
-          <button class="nav-toggle" type="button" aria-controls="glavni-meni" aria-expanded="false" aria-label="Otvori meni">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <div class="header__actions">
+          <a class="icon-btn" href="proizvodi.html#pretraga" aria-label="Pretraži katalog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+          <a class="btn btn--red btn--sm" href="kontakt.html">Pošalji upit</a>
+          <button class="burger" type="button" aria-controls="glavni-meni" aria-expanded="false" aria-label="Otvori meni">
+            <span></span><span></span>
           </button>
         </div>
       </div>
     </header>
 
-    <main>
-      <section class="page-hero">
-        <img class="page-hero__bg" src="images/background.png" alt="" />
-        <div class="page-hero__shade"></div>
-        <div class="container page-hero__inner">
-          <div class="page-hero__text">
+    <main id="sadrzaj">
+      <section class="page-head">
+        <div class="container page-head__grid">
+          <div class="page-head__text">
             <ol class="breadcrumb">
               <li><a href="index.html">Početna</a></li>
               <li><span aria-current="page">Proizvodi</span></li>
             </ol>
-            <h1 class="display display--sm">Online katalog proizvoda</h1>
-            <p class="text">
+            <h1 class="display">Online katalog <em>proizvoda</em></h1>
+            <p class="lead">
               Nudimo veliki izbor auto boja, lakova i pratećeg materijala – prajmeri, kitovi, šmirgle, razređivači i oprema. Sve što vam treba da boja vašeg automobila bude postojana i kvalitetna.
             </p>
           </div>
-          <div class="page-hero__stats">
-            <div class="mini-stat"><strong data-total-items>200+</strong><span>artikala</span></div>
-            <div class="mini-stat"><strong>17</strong><span>proizvođača</span></div>
+          <div class="page-head__aside">
+            <div class="stat-pill"><strong><span data-total-items>200</span>+</strong><span>artikala</span></div>
+            <div class="stat-pill"><strong>17</strong><span>proizvođača</span></div>
           </div>
         </div>
       </section>
 
-      <section class="section" style="padding-top: 40px">
-        <div class="container">
+      <div class="container catalog">
+        <!-- Filteri: na računaru stoje levo, na telefonu se otvaraju sa strane -->
+        <aside class="filters" id="filteri" aria-label="Filteri">
+          <div class="filters__head">
+            <h2>Filteri</h2>
+            <button class="icon-btn" type="button" id="zatvori-filtere" aria-label="Zatvori filtere"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          </div>
+          <div class="filters__body">
+            <fieldset class="filters__group">
+              <legend class="filters__title">Kategorija</legend>
+              <div id="filter-kategorije"></div>
+            </fieldset>
+            <fieldset class="filters__group">
+              <legend class="filters__title">Proizvođač</legend>
+              <div id="filter-proizvodjaci"></div>
+            </fieldset>
+            <div class="filters__help">
+              <strong>Ne nalazite proizvod?</strong>
+              Pošaljite nam upit ili nas pozovite, pa ćemo proveriti.
+              <br /><a href="kontakt.html">Pošalji upit →</a>
+            </div>
+          </div>
+          <div class="filters__foot">
+            <button class="btn btn--line" type="button" id="ponisti-filtere">Poništi</button>
+            <button class="btn btn--red" type="button" id="primeni-filtere">Prikaži proizvode</button>
+          </div>
+        </aside>
+
+        <div class="catalog__main">
           <div class="toolbar">
             <div class="search">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
               <label class="sr-only" for="pretraga">Pretraga proizvoda</label>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-              <input class="input" type="search" id="pretraga" placeholder="Pretraži proizvode" autocomplete="off" />
+              <input class="input" type="search" id="pretraga" placeholder="Pretražite po nazivu, proizvođaču ili opisu" autocomplete="off" />
             </div>
-            <button class="filter-btn" type="button" id="otvori-filtere" aria-haspopup="dialog" aria-controls="filteri">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16" /><path d="M7 12h10" /><path d="M10 18h4" /></svg>
-              Filteri
-              <span class="filter-btn__count" id="broj-filtera" hidden></span>
+            <button class="btn btn--line filter-toggle" type="button" id="otvori-filtere" aria-controls="filteri" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Filteri
+              <span class="filter-toggle__count" id="broj-filtera" hidden></span>
             </button>
-            <div class="select-wrap select-wrap--sort">
+            <div class="select-wrap">
               <label class="sr-only" for="sortiranje">Sortiranje</label>
               <select class="select" id="sortiranje">
                 <option value="preporuceno">Preporučeno</option>
-                <option value="cijena-rastuce">Najniža cijena</option>
-                <option value="cijena-opadajuce">Najviša cijena</option>
+                <option value="cena-rastuce">Najniža cena</option>
+                <option value="cena-opadajuce">Najviša cena</option>
                 <option value="naziv">Naziv A–Ž</option>
               </select>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Način prikaza">
+              <button type="button" data-view="grid" aria-pressed="true" aria-label="Prikaz u mreži"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+              <button type="button" data-view="list" aria-pressed="false" aria-label="Prikaz u listi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="5" height="5" rx="1.2"/><rect x="4" y="14" width="5" height="5" rx="1.2"/><path d="M12 7.5h8M12 16.5h8"/></svg></button>
             </div>
           </div>
 
+          <div class="cat-chips" id="brze-kategorije" role="group" aria-label="Brz izbor kategorije"></div>
           <div class="active-filters" id="aktivni-filteri" aria-label="Aktivni filteri" hidden></div>
 
           <div class="results-bar">
             <span id="rezultati" aria-live="polite"></span>
-            <span class="results-note">Cijene su maloprodajne, u eurima</span>
+            <span class="results-note">Cene su maloprodajne, u evrima</span>
           </div>
 
-          <div class="product-grid" id="product-grid"></div>
+          <div class="grid" id="product-grid"></div>
 
           <div class="load-more" id="load-more" hidden>
             <div class="progress"><span id="progress-bar"></span></div>
-            <span class="label" id="prikazano"></span>
-            <button class="btn btn--ghost" type="button" id="ucitaj-jos">Prikaži još proizvoda</button>
+            <span class="load-more__label" id="prikazano"></span>
+            <button class="btn btn--line" type="button" id="ucitaj-jos">Prikaži još proizvoda</button>
           </div>
 
           <div class="empty-state" id="prazno" hidden>
-            <span class="round-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-            </span>
-            <h2 class="h3" style="font-size: 24px">Nema proizvoda za izabrane filtere</h2>
+            <span class="round-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+            <h2 class="title-md">Nema proizvoda za izabrane filtere</h2>
             <p>Probajte drugu kategoriju ili proizvođača. Ako ne nađete ono što tražite, pošaljite nam upit.</p>
             <div class="btn-row" style="justify-content: center">
-              <button class="btn btn--ghost" type="button" id="ponisti">Poništi filtere</button>
-              <a class="btn btn--primary" href="kontakt.html">Pošalji upit</a>
+              <button class="btn btn--line" type="button" id="ponisti">Poništi filtere</button>
+              <a class="btn btn--red" href="kontakt.html">Pošalji upit</a>
             </div>
           </div>
 
@@ -140,60 +180,59 @@
             <p class="text">Za prikaz kataloga potrebno je uključiti JavaScript u pregledaču. Možete nas kontaktirati na +382 67 725 776.</p>
           </noscript>
         </div>
-      </section>
-
-      <!-- Panel sa filterima (tamni, otvara se preko stranice) -->
-      <dialog class="drawer" id="filteri" aria-labelledby="filteri-naslov">
-        <div class="drawer__head">
-          <h2 class="drawer__title" id="filteri-naslov">Filteri</h2>
-          <button class="icon-btn" type="button" id="zatvori-filtere" aria-label="Zatvori filtere">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-          </button>
-        </div>
-        <div class="drawer__body">
-          <fieldset class="drawer__group">
-            <legend>Kategorija</legend>
-            <div class="check-grid" id="filter-kategorije"></div>
-          </fieldset>
-          <fieldset class="drawer__group">
-            <legend>Proizvođač</legend>
-            <div class="check-grid" id="filter-proizvodjaci"></div>
-          </fieldset>
-        </div>
-        <div class="drawer__foot">
-          <button class="btn btn--ghost" type="button" id="ponisti-filtere">Poništi</button>
-          <button class="btn btn--primary" type="button" id="primijeni-filtere">Prikaži proizvode</button>
-        </div>
-      </dialog>
+      </div>
+      <div class="scrim" id="scrim"></div>
     </main>
 
-    <footer class="site-footer">
+    <footer class="footer">
       <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <img src="images/Supreme&amp;pro.png" alt="Supreme &amp; Pro" width="204" height="34" />
+        <div class="footer__top">
+          <div class="stack">
+            <h2 class="title-xl">Svratite do nas u <em>Tološe</em></h2>
+            <p class="text">Ako vam treba boja po uzorku, ponesite deo vozila ili kod boje.</p>
+            <div class="btn-row">
+              <a class="btn btn--red" href="https://maps.app.goo.gl/op6v86jpzHxA8kWA8" target="_blank" rel="noopener">Otvori mapu<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+              <a class="btn btn--line" href="tel:+38267725776"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+382 67 725 776</a>
+            </div>
+          </div>
+          <div class="footer__hours">
+            <span class="field-title">Radno vreme</span>
+            <strong>Pon – Sub<br />08h – 16h</strong>
+            <span>Nova Dalmatinska, Tološi, Podgorica</span>
+          </div>
+        </div>
+
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <img src="images/Supreme&amp;Pro-logo.png" alt="Supreme &amp; Pro" width="196" height="33" loading="lazy" />
             <p>Prodaja auto boja, lakova i pratećeg materijala. Pravljenje boja po uzorku za sve marke i modele vozila.</p>
           </div>
-          <nav class="footer-col" aria-label="Podnožje">
-            <h2 class="footer-title">Navigacija</h2>
+          <nav class="footer__col" aria-label="Podnožje">
+            <h2 class="footer__title">Navigacija</h2>
             <a href="index.html">Početna</a>
             <a href="proizvodi.html">Katalog proizvoda</a>
             <a href="boja-po-uzorku.html">Boja po uzorku</a>
             <a href="o-nama.html">O nama</a>
             <a href="kontakt.html">Kontakt</a>
           </nav>
-          <div class="footer-col">
-            <h2 class="footer-title">Kontakt</h2>
+          <div class="footer__col">
+            <h2 class="footer__title">Katalog</h2>
+            <a href="proizvodi.html?kategorija=lak">Lakovi</a>
+            <a href="proizvodi.html?kategorija=herter">Herteri</a>
+            <a href="proizvodi.html?kategorija=prajmer,filer">Prajmeri i fileri</a>
+            <a href="proizvodi.html?kategorija=brus%20papir">Brusni papir</a>
+            <a href="proizvodi.html?kategorija=polir%20pasta">Polir paste</a>
+            <a href="proizvodi.html?kategorija=alat,dodatna%20oprema">Alati i oprema</a>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__title">Kontakt</h2>
             <a href="mailto:info@supremeandpro.me">info@supremeandpro.me</a>
             <a href="tel:+38267725776">+382 67 725 776</a>
             <a href="https://maps.app.goo.gl/op6v86jpzHxA8kWA8" target="_blank" rel="noopener">Nova Dalmatinska, Tološi</a>
           </div>
-          <div class="footer-col">
-            <h2 class="footer-title">Radno vrijeme</h2>
-            <div class="footer-hours">Pon - Sub<strong>08h - 16h</strong></div>
-          </div>
         </div>
-        <div class="footer-bottom">
+
+        <div class="footer__bottom">
           <span>© <span data-year>2026</span> Supreme &amp; Pro. Sva prava zadržana.</span>
           <span>Nova Dalmatinska, Tološi, Podgorica</span>
         </div>
