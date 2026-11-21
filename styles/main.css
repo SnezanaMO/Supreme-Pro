@@ -3632,6 +3632,10 @@ a.contact-card:hover .contact-card__go {
     display: block;
   }
 
+  .header__actions {
+    margin-left: auto;
+  }
+
   .header__actions .btn {
     display: none;
   }
