@@ -2780,6 +2780,12 @@ input[type="search"]::-webkit-search-cancel-button {
   color: var(--red);
 }
 
+.field-note {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .field-hint {
   font-size: 13px;
   font-weight: 600;
