@@ -966,105 +966,96 @@ a.brand-name:hover {
 }
 
 /* kategorije — spisak u redovima */
-.cat-index {
-  border-bottom: 1px solid var(--line);
-}
-
-.cat-row {
+.cat-grid {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) 128px 132px 48px;
-  grid-template-areas: "num main thumb count arrow";
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cat-grid > li {
+  display: flex;
+}
+
+.cat-tile {
+  flex: 1;
+  display: flex;
   align-items: center;
-  gap: 28px;
-  padding: 20px 0;
-  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 150px;
+  padding: 20px 16px 20px 22px;
+  border-radius: var(--r-lg);
+  background: var(--soft);
+  transition: background-color 0.25s, box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
 }
 
-.cat-row__num {
-  grid-area: num;
-  font-family: var(--font-label);
-  font-weight: 700;
-  font-size: 13px;
-  color: var(--muted);
+.cat-tile:hover {
+  background: #fff;
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
 }
 
-.cat-row__main {
-  grid-area: main;
+.cat-tile__text {
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
 }
 
-.cat-row__name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(22px, 2.3vw, 32px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  transition: color 0.25s, transform 0.35s var(--ease);
+.cat-tile__name {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  transition: color 0.2s;
 }
 
-.cat-row__desc {
-  font-size: 15px;
+.cat-tile__count {
+  font-size: 13.5px;
   color: var(--muted);
 }
 
-.cat-row__thumb {
-  grid-area: thumb;
-  display: grid;
-  place-items: center;
-  height: 92px;
-  border-radius: var(--r);
-  background: var(--stage);
-  overflow: hidden;
+.cat-tile__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--red);
 }
 
-.cat-row__thumb img {
-  width: 76%;
-  height: 80%;
+.cat-tile__go svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.cat-tile__img {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+}
+
+.cat-tile__img img {
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 8px 10px rgba(20, 22, 26, 0.14));
+  filter: drop-shadow(0 10px 10px rgba(20, 22, 26, 0.16));
   transition: transform 0.4s var(--ease);
 }
 
-.cat-row__count {
-  grid-area: count;
-  font-family: var(--font-label);
-  font-weight: 700;
-  font-size: 13px;
-  color: var(--muted);
-  text-align: right;
-}
-
-.cat-row__arrow {
-  grid-area: arrow;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid var(--line-2);
-  transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.35s var(--ease);
-}
-
-.cat-row:hover .cat-row__name {
+.cat-tile:hover .cat-tile__name {
   color: var(--red);
-  transform: translateX(8px);
 }
 
-.cat-row:hover .cat-row__thumb img {
-  transform: scale(1.1) rotate(-4deg);
+.cat-tile:hover .cat-tile__go svg {
+  transform: translateX(3px);
 }
 
-.cat-row:hover .cat-row__arrow {
-  background: var(--red);
-  border-color: var(--red);
-  color: #fff;
-  transform: rotate(-45deg);
-}
-
-.cat-row--all .cat-row__name {
+.cat-tile:hover .cat-tile__img img {
+  transform: scale(1.08) rotate(-3deg);
 }
 
 /* boja po uzorku — trake sa bojama */
@@ -3621,6 +3612,19 @@ a.contact-card:hover .contact-card__go {
    PRILAGOĐAVANJE EKRANU
    ========================================================= */
 @media (max-width: 1180px) {
+  .cat-tile {
+    padding: 18px 12px 18px 18px;
+  }
+
+  .cat-tile__img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .cat-tile__name {
+    font-size: 16.5px;
+  }
+
   .menu__link {
     padding: 10px 12px;
   }
@@ -3657,6 +3661,15 @@ a.contact-card:hover .contact-card__go {
 }
 
 @media (max-width: 1023px) {
+  .cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cat-tile__img {
+    width: 96px;
+    height: 96px;
+  }
+
   :root {
     --header-h: 68px;
   }
@@ -4013,39 +4026,42 @@ a.contact-card:hover .contact-card__go {
     display: none;
   }
 
-  .cat-row {
-    grid-template-columns: 84px minmax(0, 1fr) 40px;
-    grid-template-areas:
-      "thumb main arrow"
-      "thumb count arrow";
-    gap: 4px 16px;
-    padding: 16px 0;
+  .cat-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
   }
 
-  .cat-row__num {
-    display: none;
+  .cat-tile {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 14px;
+    min-height: 0;
+    padding: 10px 14px 10px 10px;
+    border-radius: var(--r);
   }
 
-  .cat-row__thumb {
-    height: 72px;
-    border-radius: 14px;
-  }
-
-  .cat-row__desc {
-    display: none;
-  }
-
-  .cat-row__count {
-    text-align: left;
-  }
-
-  .cat-row__arrow {
-    width: 40px;
-    height: 40px;
-  }
-
-  .cat-row:hover .cat-row__name {
+  .cat-tile:hover {
     transform: none;
+  }
+
+  .cat-tile__img {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .cat-tile__img img {
+    max-width: 78%;
+    max-height: 78%;
+  }
+
+  .cat-tile__name {
+    font-size: 16.5px;
+  }
+
+  .cat-tile__go {
+    display: none;
   }
 
   .chip__name {
