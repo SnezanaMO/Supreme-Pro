@@ -1118,6 +1118,24 @@ a.brand-name:hover {
   align-items: start;
 }
 
+.about--photo {
+  align-items: center;
+}
+
+.about__photo {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.about__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .points {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2873,7 +2891,7 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 .about-hero__photo {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   border-radius: var(--r-xl);
   overflow: hidden;
   background: var(--soft);
@@ -3115,6 +3133,44 @@ a.feature:hover {
 
 .cta-band .btn-row {
   justify-content: center;
+}
+
+.contact-hero {
+  padding-block: clamp(28px, 4vw, 48px) clamp(32px, 4vw, 56px);
+}
+
+.contact-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 32px clamp(32px, 5vw, 72px);
+}
+
+.contact-hero__adr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.contact-hero__adr svg {
+  flex: none;
+  color: var(--red);
+}
+
+.contact-hero__photo {
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.contact-hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .contact-cards {
@@ -3797,7 +3853,8 @@ a.contact-card:hover .contact-card__go {
   }
 
   .about-hero__grid,
-  .about-split {
+  .about-split,
+  .contact-hero__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
