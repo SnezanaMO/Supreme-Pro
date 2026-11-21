@@ -5,3 +5,6 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# privremeni fajlovi koje Python pravi sam
+__pycache__/
