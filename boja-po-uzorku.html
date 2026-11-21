@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles/main.css?v=20261121l" />
+    <link rel="stylesheet" href="styles/main.css?v=20261121m" />
     <script src="scripts/main.js?v=20261121j" defer></script>
   </head>
   <body>
@@ -262,12 +262,17 @@
                 <input class="input" id="ime" name="ime" type="text" required minlength="2" maxlength="60" data-guard="name" autocomplete="name" placeholder="Vaše ime i prezime" />
               </div>
               <div class="field">
-                <label for="kontakt">Telefon ili email <span class="req">*</span></label>
-                <input class="input" id="kontakt" name="kontakt" type="text" required minlength="5" maxlength="100" data-guard="contact" placeholder="Kako da vas kontaktiramo" />
+                <label for="telefon">Telefon <span class="req">*</span></label>
+                <input class="input" id="telefon" name="telefon" type="tel" required maxlength="16" pattern="[+]?[0-9]{6,15}" title="Samo cifre i znak + na početku, npr. +38267123456" data-guard="phone" inputmode="tel" autocomplete="tel" placeholder="npr. +38267123456" />
+              </div>
+              <div class="field">
+                <label for="email">Email adresa <span class="opt">(opciono)</span></label>
+                <input class="input" id="email" name="email" type="email" maxlength="100" data-guard="email" inputmode="email" autocomplete="email" placeholder="Vaša email adresa" aria-describedby="email-napomena" />
+                <p class="field-note" id="email-napomena">Odgovore na upite uglavnom šaljemo na e-mail, pa vam preporučujemo da ostavite i svoju adresu.</p>
               </div>
             </div>
             <div class="field">
-              <label for="napomena">Napomena</label>
+              <label for="napomena">Napomena <span class="opt">(opciono)</span></label>
               <textarea class="textarea" id="napomena" name="napomena" rows="4" maxlength="500" data-guard="text" placeholder="npr. metalik, sedef, sprej ili limenka"></textarea>
             </div>
             <div class="form-foot">

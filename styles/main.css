@@ -75,6 +75,11 @@ img {
   height: auto;
 }
 
+/* <picture> sa tri verzije fotografije: ne utiče na raspored, slika se ponaša kao da je direktno u okviru */
+picture.pic {
+  display: contents;
+}
+
 a {
   color: inherit;
   text-decoration: none;
