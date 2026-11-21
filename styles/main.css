@@ -616,73 +616,10 @@ legend {
   letter-spacing: -0.015em;
 }
 
-.page-head--compact {
-  padding-block: clamp(24px, 3vw, 40px) clamp(20px, 2.5vw, 32px);
-}
-
-.page-head--compact .lead {
-  font-size: 17px;
-  max-width: 70ch;
-}
-
-.page-head--compact .stat-pill {
-  padding: 12px 18px;
-}
-
-.page-head__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  align-items: end;
-  gap: 32px 64px;
-}
-
 .page-head__text {
   display: flex;
   flex-direction: column;
   gap: 22px;
-}
-
-.page-head--center .page-head__text {
-  align-items: center;
-  text-align: center;
-  margin-inline: auto;
-  max-width: 900px;
-}
-
-.page-head--center .lead {
-  margin-inline: auto;
-}
-
-.page-head--center .btn-row {
-  justify-content: center;
-}
-
-.page-head__aside {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-}
-
-.stat-pill {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 132px;
-  padding: 16px 22px;
-  border-radius: var(--r);
-  background: var(--soft);
-}
-
-.stat-pill strong {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 32px;
-  line-height: 1.1;
-}
-
-.stat-pill > span {
-  font-size: 13px;
-  color: var(--muted);
 }
 
 /* =========================================================
@@ -1589,10 +1526,19 @@ a.brand-name:hover {
    ========================================================= */
 .catalog {
   display: grid;
-  grid-template-columns: 272px minmax(0, 1fr);
-  gap: 48px;
+  grid-template-columns: 252px minmax(0, 1fr);
+  gap: 40px;
   align-items: start;
+  padding-top: clamp(20px, 2.5vw, 32px);
   padding-bottom: clamp(80px, 9vw, 128px);
+}
+
+.catalog__title {
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .filters {
@@ -3761,13 +3707,8 @@ a.contact-card:hover .contact-card__go {
   .code-help,
   .form-layout,
   .split,
-  .page-head__grid,
   .contact-layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .page-head__aside {
-    justify-content: flex-start;
   }
 
   .hero__visual {
