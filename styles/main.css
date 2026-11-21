@@ -690,7 +690,7 @@ legend {
    ========================================================= */
 .hero {
   padding-top: clamp(28px, 4vw, 56px);
-  padding-bottom: clamp(56px, 7vw, 96px);
+  padding-bottom: clamp(32px, 4vw, 52px);
 }
 
 .hero__grid {
@@ -898,71 +898,71 @@ legend {
   color: var(--muted);
 }
 
-/* proizvođači */
-.brand-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-}
-
-.brand-grid > li {
-  display: flex;
-}
-
-.brand-cell {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-  min-height: 116px;
-  padding: 20px 22px;
+/* proizvođači — tanka traka kao kod partnera */
+.brands {
+  border-block: 1px solid var(--line);
   background: #fff;
-  transition: background-color 0.2s;
 }
 
-.brand-cell__name {
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-  transition: color 0.2s;
+.brands__in {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-block: 18px;
 }
 
-.brand-cell__count {
+.brands__label {
+  flex: none;
+  max-width: 150px;
   font-family: var(--font-label);
+  font-size: 11.5px;
   font-weight: 700;
-  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
-a.brand-cell:hover {
-  background: var(--soft);
+.brands__marquee {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 
-a.brand-cell:hover .brand-cell__name {
+.brands__track {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 44px;
+  padding-right: 44px;
+  animation: brands-slide 45s linear infinite;
+}
+
+.brands__marquee:hover .brands__track,
+.brands__marquee:focus-within .brands__track {
+  animation-play-state: paused;
+}
+
+@keyframes brands-slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+a.brand-name:hover {
   color: var(--red);
-}
-
-.brand-cell--all {
-  background: var(--ink);
-  color: #fff;
-}
-
-.brand-cell--all .brand-cell__count {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-a.brand-cell--all:hover {
-  background: var(--red);
-}
-
-a.brand-cell--all:hover .brand-cell__name {
-  color: #fff;
 }
 
 /* kategorije — spisak u redovima */
@@ -3040,31 +3040,6 @@ input[type="search"]::-webkit-search-cancel-button {
   transform: translateX(3px);
 }
 
-.brand-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.brand-chip {
-  display: inline-flex;
-  align-items: center;
-  height: 52px;
-  padding: 0 24px;
-  border-radius: var(--pill);
-  border: 1px solid var(--line-2);
-  background: #fff;
-  font-size: 16px;
-  font-weight: 700;
-  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
-}
-
-a.brand-chip:hover {
-  border-color: var(--red);
-  background: var(--red-50);
-  color: var(--red);
-}
-
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -3624,6 +3599,22 @@ a.contact-card:hover .contact-card__go {
     opacity: 1;
     transform: none;
   }
+
+  .brands__marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .brands__track {
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    padding-right: 0;
+  }
+
+  .brands__track[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 /* =========================================================
@@ -3638,13 +3629,7 @@ a.contact-card:hover .contact-card__go {
     display: none;
   }
 
-  .brand-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 
-  .brand-grid__all {
-    grid-column: span 3;
-  }
 
   .mini-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3966,6 +3951,25 @@ a.contact-card:hover .contact-card__go {
     display: none;
   }
 
+  .brands__in {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-block: 14px;
+  }
+
+  .brands__label {
+    max-width: none;
+  }
+
+  .brands__marquee {
+    width: 100%;
+  }
+
+  .brand-name {
+    font-size: 15.5px;
+  }
+
   .section-head {
     flex-direction: column;
     align-items: flex-start;
@@ -4003,25 +4007,10 @@ a.contact-card:hover .contact-card__go {
     font-size: 34px;
   }
 
-  .brand-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
-  .brand-grid__all {
-    grid-column: span 1;
-  }
 
   .hide-sm {
     display: none;
-  }
-
-  .brand-cell {
-    min-height: 96px;
-    padding: 16px;
-  }
-
-  .brand-cell__name {
-    font-size: 17px;
   }
 
   .cat-row {
@@ -4224,12 +4213,6 @@ a.contact-card:hover .contact-card__go {
 
   .info-card {
     padding: 22px;
-  }
-
-  .brand-chip {
-    height: 44px;
-    padding: 0 18px;
-    font-size: 15px;
   }
 
   .pd-thumb {

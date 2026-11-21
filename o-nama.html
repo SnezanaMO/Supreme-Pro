@@ -25,9 +25,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles/main.css?v=20261121a" />
-    <script src="scripts/products.js?v=20261120w" defer></script>
-    <script src="scripts/main.js?v=20261120w" defer></script>
+    <link rel="stylesheet" href="styles/main.css?v=20261121b" />
+    <script src="scripts/products.js?v=20261121b" defer></script>
+    <script src="scripts/main.js?v=20261121b" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
@@ -171,39 +171,54 @@
       </section>
 
       <!-- PROIZVOĐAČI -->
-      <section class="section">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div class="section-head__text">
-              <p class="eyebrow">Proizvođači</p>
-              <h2 class="title-lg">Proizvođači sa kojima <em>radimo</em></h2>
-            </div>
-            <a class="link-arrow" href="proizvodi.html">Svi proizvodi<span class="circle"><svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+      <section class="brands" aria-labelledby="naslov-proizvodjaci">
+        <div class="container brands__in">
+          <h2 class="brands__label" id="naslov-proizvodjaci">Proizvođači sa kojima radimo</h2>
+          <div class="brands__marquee">
+            <ul class="brands__track">
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=standox" data-brand-link="standox">Standox</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=ppg" data-brand-link="ppg">PPG Selemix</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=nexa" data-brand-link="nexa">Nexa Autocolor</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=nason" data-brand-link="nason">Nason</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=sprint" data-brand-link="sprint">ICR Sprint</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=4cr" data-brand-link="4cr">4CR</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=sagola" data-brand-link="sagola">Sagola</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=rupes" data-brand-link="rupes">Rupes</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=mirka" data-brand-link="mirka">Mirka</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=3m" data-brand-link="3m">3M</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=farecla" data-brand-link="farecla">Farecla</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=smirdex" data-brand-link="smirdex">Smirdex</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=crs" data-brand-link="crs">CRS</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=master" data-brand-link="master">Master</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=fidea" data-brand-link="fidea">Fidea</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=atlas" data-brand-link="atlas">Atlas</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=ranal" data-brand-link="ranal">Ranal</a></li>
+            </ul>
+            <ul class="brands__track" aria-hidden="true">
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=standox" data-brand-link="standox" tabindex="-1">Standox</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=ppg" data-brand-link="ppg" tabindex="-1">PPG Selemix</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=nexa" data-brand-link="nexa" tabindex="-1">Nexa Autocolor</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=nason" data-brand-link="nason" tabindex="-1">Nason</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=sprint" data-brand-link="sprint" tabindex="-1">ICR Sprint</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=4cr" data-brand-link="4cr" tabindex="-1">4CR</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=sagola" data-brand-link="sagola" tabindex="-1">Sagola</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=rupes" data-brand-link="rupes" tabindex="-1">Rupes</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=mirka" data-brand-link="mirka" tabindex="-1">Mirka</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=3m" data-brand-link="3m" tabindex="-1">3M</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=farecla" data-brand-link="farecla" tabindex="-1">Farecla</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=smirdex" data-brand-link="smirdex" tabindex="-1">Smirdex</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=crs" data-brand-link="crs" tabindex="-1">CRS</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=master" data-brand-link="master" tabindex="-1">Master</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=fidea" data-brand-link="fidea" tabindex="-1">Fidea</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=atlas" data-brand-link="atlas" tabindex="-1">Atlas</a></li>
+              <li><a class="brand-name" href="proizvodi.html?proizvodjac=ranal" data-brand-link="ranal" tabindex="-1">Ranal</a></li>
+            </ul>
           </div>
-          <ul class="brand-chips" data-reveal>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=standox" data-brand-link="standox">Standox</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=ppg" data-brand-link="ppg">PPG Selemix</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=nexa" data-brand-link="nexa">Nexa Autocolor</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=nason" data-brand-link="nason">Nason</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=sprint" data-brand-link="sprint">ICR Sprint</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=4cr" data-brand-link="4cr">4CR</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=sagola" data-brand-link="sagola">Sagola</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=rupes" data-brand-link="rupes">Rupes</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=mirka" data-brand-link="mirka">Mirka</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=3m" data-brand-link="3m">3M</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=farecla" data-brand-link="farecla">Farecla</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=smirdex" data-brand-link="smirdex">Smirdex</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=crs" data-brand-link="crs">CRS</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=master" data-brand-link="master">Master</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=fidea" data-brand-link="fidea">Fidea</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=atlas" data-brand-link="atlas">Atlas</a></li>
-            <li><a class="brand-chip" href="proizvodi.html?proizvodjac=ranal" data-brand-link="ranal">Ranal</a></li>
-          </ul>
         </div>
       </section>
 
       <!-- POZIV -->
-      <section class="section section--top0">
+      <section class="section">
         <div class="container">
           <div class="cta-band" data-reveal>
             <h2 class="title-xl">Imate <em>pitanje</em>?</h2>

@@ -20,26 +20,4 @@
     SP.bindCards(grid);
   }
 
-  function countLabel(n) {
-    return n + " " + SP.plural(n, "proizvod", "proizvoda", "proizvoda");
-  }
-
-  /* broj proizvoda po proizvođaču; proizvođač bez proizvoda u katalogu nema link */
-  document.querySelectorAll("[data-brand-count]").forEach(function (el) {
-    var key = el.getAttribute("data-brand-count");
-    var n = SP.products.filter(function (p) {
-      return p.brand === key;
-    }).length;
-    if (n) {
-      el.textContent = countLabel(n);
-      return;
-    }
-    var link = el.closest("a.brand-cell");
-    if (link) {
-      var cell = document.createElement("div");
-      cell.className = "brand-cell";
-      cell.innerHTML = link.innerHTML;
-      link.replaceWith(cell);
-    }
-  });
 })();
