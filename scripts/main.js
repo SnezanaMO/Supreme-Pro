@@ -154,6 +154,41 @@
     return many;
   }
 
+  /* ---------- zaštita polja: dozvoljeni znakovi ---------- */
+  /* Za svako polje navedeno je šta NIJE dozvoljeno; ti znakovi se uklanjaju čim se ukucaju ili nalepe. */
+  var LETTERS;
+  try {
+    new RegExp("\\p{L}", "u");
+    LETTERS = "\\p{L}\\p{M}";
+  } catch (e) {
+    LETTERS = "A-Za-z\\u00C0-\\u017E"; /* stariji pregledači */
+  }
+  var RX_FLAGS = LETTERS.charAt(1) === "p" ? "gu" : "g";
+  function rx(src) {
+    return new RegExp(src, RX_FLAGS);
+  }
+  var GUARDS = {
+    name: rx("[^" + LETTERS + "\\s.\\-]"),                       /* ime i prezime: slova, razmak, tačka, crtica */
+    email: rx("[^A-Za-z0-9@._+\\-]"),                            /* e-mail adresa */
+    phone: rx("[^0-9+\\s()\\/\\-]"),                             /* telefon: cifre, +, razmak, zagrade, crtica */
+    company: rx("[^" + LETTERS + "0-9\\s.,&()\\/+\\-]"),         /* firma / servis */
+    vehicle: rx("[^" + LETTERS + "0-9\\s.,()\\/+\\-]"),          /* marka i model vozila */
+    year: rx("[^0-9]"),                                          /* godište: samo cifre */
+    code: rx("[^A-Za-z0-9\\s.\\/\\-]"),                          /* kod boje */
+    qty: rx("[^" + LETTERS + "0-9\\s.,\\/]"),                    /* količina, npr. 1L ili 0,5 kg */
+    contact: rx("[^" + LETTERS + "0-9\\s@._+()\\/\\-]"),         /* telefon ili e-mail */
+    text: /[<>{}\[\]\\`^|~$=;]/g,                                /* poruka i napomena: bez znakova za kod */
+    search: /[<>{}\[\]\\`^|~$=;"']/g                             /* pretraga */
+  };
+  var CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+
+  function clean(type, value, max) {
+    var out = String(value == null ? "" : value).replace(CONTROL, "");
+    if (GUARDS[type]) out = out.replace(GUARDS[type], "");
+    if (type !== "text") out = out.replace(/[\r\n]+/g, " ");
+    return max > 0 ? out.slice(0, max) : out;
+  }
+
   window.SP = {
     products: products,
     byId: byId,
@@ -169,7 +204,8 @@
     noImageHTML: noImageHTML,
     cardHTML: cardHTML,
     bindCards: bindCards,
-    plural: plural
+    plural: plural,
+    clean: clean
   };
 
   /* zaglavlje: senka pri skrolovanju */
@@ -257,13 +293,84 @@
   var params = new URLSearchParams(window.location.search);
   var message = document.getElementById("poruka");
   if (message && params.get("proizvod")) {
-    message.value = "Poštovani, zanima me proizvod: " + params.get("proizvod") + ".\n\n";
+    message.value = "Poštovani, zanima me proizvod: " + clean("text", params.get("proizvod"), 200) + ".\n\n";
   }
   var topic = params.get("tema") || (params.get("proizvod") ? "maloprodaja" : "");
   if (topic) {
     var radio = document.querySelector('input[name="tema"][value="' + topic.replace(/[^a-z]/g, "") + '"]');
     if (radio) radio.checked = true;
   }
+
+  /* polja: uklanjanje nedozvoljenih znakova dok se kuca ili lepi */
+  function showHint(el) {
+    var field = el.closest(".field");
+    if (!field) return;
+    var hint = field.querySelector(".field-hint");
+    if (!hint) {
+      hint = document.createElement("span");
+      hint.className = "field-hint";
+      hint.setAttribute("role", "status");
+      hint.textContent = "Taj znak nije dozvoljen u ovom polju.";
+      field.appendChild(hint);
+    }
+    hint.hidden = false;
+    clearTimeout(hint._t);
+    hint._t = setTimeout(function () {
+      hint.hidden = true;
+    }, 2500);
+  }
+
+  document.querySelectorAll("[data-guard]").forEach(function (el) {
+    var type = el.getAttribute("data-guard");
+    var max = el.maxLength > 0 ? el.maxLength : 0;
+    if (el.value) el.value = clean(type, el.value, max);
+    el.addEventListener("input", function () {
+      var before = el.value;
+      var after = clean(type, before, max);
+      if (after === before) return;
+      var pos = null;
+      try {
+        pos = el.selectionStart - (before.length - after.length);
+      } catch (e) {
+        pos = null;
+      }
+      el.value = after;
+      if (pos !== null && pos >= 0) {
+        try {
+          el.setSelectionRange(pos, pos);
+        } catch (e) {
+          /* polje ne podržava pomeranje kursora (npr. e-mail) */
+        }
+      }
+      showHint(el);
+    });
+  });
+
+  /* forme za upit: podaci ne idu u adresu strane; poruka posetiocu umesto slanja */
+  document.querySelectorAll('form[data-form="upit"]').forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      form.querySelectorAll("[data-guard]").forEach(function (el) {
+        el.value = clean(el.getAttribute("data-guard"), el.value.trim(), el.maxLength > 0 ? el.maxLength : 0);
+      });
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      var note = form.querySelector(".form-note");
+      if (!note) {
+        note = document.createElement("p");
+        note.className = "form-note";
+        note.setAttribute("role", "status");
+        note.innerHTML =
+          "Hvala! Slanje poruka preko sajta trenutno nije dostupno. Pozovite nas na " +
+          '<a href="tel:+38267725776">+382 67 725 776</a> ili pišite na ' +
+          '<a href="mailto:info@supremeandpro.me">info@supremeandpro.me</a>.';
+        form.querySelector(".form-foot").insertAdjacentElement("beforebegin", note);
+      }
+      note.hidden = false;
+    });
+  });
 
   /* blago pojavljivanje sekcija pri skrolovanju */
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

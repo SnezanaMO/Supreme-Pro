@@ -29,12 +29,14 @@
     <meta name="author" content="Supreme &amp; Pro" />
     <meta name="theme-color" content="#ffffff" />
 
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles/main.css?v=20261121h" />
-    <script src="scripts/main.js?v=20261121f" defer></script>
+    <link rel="stylesheet" href="styles/main.css?v=20261121i" />
+    <script src="scripts/main.js?v=20261121i" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
@@ -125,7 +127,7 @@
       <section class="section">
         <div class="container contact-layout">
           <!-- Napomena: forma još nije povezana sa slanjem e-maila (isto kao i na staroj verziji sajta) -->
-          <form class="form-card" id="forma" action="">
+          <form class="form-card" id="forma" action="" data-form="upit">
             <div class="stack" style="gap: 10px">
               <h2 class="title-md">Kontakt forma</h2>
               <p class="text">Ukoliko želite detalje o proizvodima, maloprodajnim cijenama ili uslovima veleprodajne saradnje, možete nas kontaktirati i putem forme.</p>
@@ -144,25 +146,25 @@
             <div class="form-grid">
               <div class="field">
                 <label for="ime">Ime i prezime <span class="req">*</span></label>
-                <input class="input" id="ime" name="ime" type="text" required autocomplete="name" placeholder="Vaše ime" />
+                <input class="input" id="ime" name="ime" type="text" required minlength="2" maxlength="60" data-guard="name" autocomplete="name" placeholder="Vaše ime" />
               </div>
               <div class="field">
                 <label for="email">Email adresa <span class="req">*</span></label>
-                <input class="input" id="email" name="email" type="email" required autocomplete="email" placeholder="Vaša email adresa" />
+                <input class="input" id="email" name="email" type="email" required maxlength="100" data-guard="email" inputmode="email" autocomplete="email" placeholder="Vaša email adresa" />
               </div>
               <div class="field">
                 <label for="telefon">Telefon <span class="opt">(opciono)</span></label>
-                <input class="input" id="telefon" name="telefon" type="tel" autocomplete="tel" placeholder="+382 6x xxx xxx" />
+                <input class="input" id="telefon" name="telefon" type="tel" maxlength="20" data-guard="phone" inputmode="tel" autocomplete="tel" placeholder="+382 6x xxx xxx" />
               </div>
               <div class="field">
                 <label for="firma">Firma / servis <span class="opt">(opciono)</span></label>
-                <input class="input" id="firma" name="firma" type="text" autocomplete="organization" placeholder="Naziv lakirnice ili servisa" />
+                <input class="input" id="firma" name="firma" type="text" maxlength="80" data-guard="company" autocomplete="organization" placeholder="Naziv lakirnice ili servisa" />
               </div>
             </div>
 
             <div class="field">
               <label for="poruka">Poruka <span class="req">*</span></label>
-              <textarea class="textarea" id="poruka" name="pitanje" required rows="6" placeholder="Vaša poruka ili pitanje"></textarea>
+              <textarea class="textarea" id="poruka" name="pitanje" required minlength="5" maxlength="1000" data-guard="text" rows="6" placeholder="Vaša poruka ili pitanje"></textarea>
             </div>
 
             <div class="form-foot">

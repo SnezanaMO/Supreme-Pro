@@ -2762,6 +2762,26 @@ input[type="search"]::-webkit-search-cancel-button {
   color: var(--red);
 }
 
+.field-hint {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--red);
+}
+
+.form-note {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--red-50);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.form-note a {
+  font-weight: 700;
+  color: var(--red);
+  white-space: nowrap;
+}
+
 .form-foot {
   display: flex;
   flex-wrap: wrap;

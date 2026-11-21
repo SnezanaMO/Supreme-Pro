@@ -63,7 +63,7 @@
   var state = {
     cats: listParam("kategorija", catCount),
     brands: listParam("proizvodjac", brandCount),
-    q: params.get("q") || "",
+    q: SP.clean("search", params.get("q") || "", 60),
     sort: "preporuceno",
     shown: PAGE,
     view: savedView()

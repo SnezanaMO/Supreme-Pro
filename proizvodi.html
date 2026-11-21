@@ -29,14 +29,16 @@
     <meta name="author" content="Supreme &amp; Pro" />
     <meta name="theme-color" content="#ffffff" />
 
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles/main.css?v=20261121h" />
-    <script src="scripts/products.js?v=20261121f" defer></script>
-    <script src="scripts/main.js?v=20261121f" defer></script>
-    <script src="scripts/catalog.js?v=20261121f" defer></script>
+    <link rel="stylesheet" href="styles/main.css?v=20261121i" />
+    <script src="scripts/products.js?v=20261121i" defer></script>
+    <script src="scripts/main.js?v=20261121i" defer></script>
+    <script src="scripts/catalog.js?v=20261121i" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
@@ -115,7 +117,7 @@
             <div class="search">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
               <label class="sr-only" for="pretraga">Pretraga proizvoda</label>
-              <input class="input" type="search" id="pretraga" placeholder="Pretražite po nazivu, proizvođaču ili opisu" autocomplete="off" />
+              <input class="input" type="search" id="pretraga" maxlength="60" data-guard="search" placeholder="Pretražite po nazivu, proizvođaču ili opisu" autocomplete="off" />
             </div>
             <button class="btn btn--line filter-toggle" type="button" id="otvori-filtere" aria-controls="filteri" aria-expanded="false">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Filteri
