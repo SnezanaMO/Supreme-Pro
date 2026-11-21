@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles/main.css?v=20261120w" />
+    <link rel="stylesheet" href="styles/main.css?v=20261121a" />
     <script src="scripts/products.js?v=20261120w" defer></script>
     <script src="scripts/main.js?v=20261120w" defer></script>
     <script src="scripts/catalog.js?v=20261120w" defer></script>
@@ -182,27 +182,7 @@
 
     <footer class="footer">
       <div class="container">
-        <div class="footer__info">
-          <div class="info-card">
-            <span class="info-card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <h2 class="info-card__title">Adresa</h2>
-            <p class="info-card__main">Dalmatinska 186<br />Tološi, Podgorica</p>
-            <a class="info-card__link" href="https://maps.app.goo.gl/op6v86jpzHxA8kWA8" target="_blank" rel="noopener">Otvori mapu<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-          </div>
-          <div class="info-card">
-            <span class="info-card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
-            <h2 class="info-card__title">Telefon i e-mail</h2>
-            <p class="info-card__main"><a href="tel:+38267725776">+382 67 725 776</a><br /><a class="info-card__mail" href="mailto:info@supremeandpro.me">info@supremeandpro.me</a></p>
-            <a class="info-card__link" href="kontakt.html">Pošalji upit<svg class="i-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-          </div>
-          <div class="info-card info-card--hours">
-            <span class="info-card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <h2 class="info-card__title">Radno vrijeme</h2>
-            <table class="hours"><caption class="sr-only">Radno vrijeme po danima</caption><tbody><tr data-day="1"><th scope="row">Ponedjeljak</th><td>08:00 – 16:00</td></tr><tr data-day="2"><th scope="row">Utorak</th><td>08:00 – 16:00</td></tr><tr data-day="3"><th scope="row">Srijeda</th><td>08:00 – 16:00</td></tr><tr data-day="4"><th scope="row">Četvrtak</th><td>08:00 – 16:00</td></tr><tr data-day="5"><th scope="row">Petak</th><td>08:00 – 16:00</td></tr><tr data-day="6"><th scope="row">Subota</th><td>08:00 – 16:00</td></tr><tr data-day="0" class="is-closed"><th scope="row">Nedjelja</th><td>Ne radimo</td></tr></tbody></table>
-          </div>
-        </div>
-
-        <div class="footer__grid">
+        <div class="footer__main">
           <div class="footer__brand">
             <img src="images/Supreme&amp;Pro-logo.png" alt="Supreme &amp; Pro" width="196" height="33" loading="lazy" />
             <p>Prodaja auto boja, lakova i pratećeg materijala. Pravljenje boja po uzorku za sve marke i modele vozila.</p>
@@ -224,10 +204,25 @@
             <a href="proizvodi.html?kategorija=polir%20pasta">Polir paste</a>
             <a href="proizvodi.html?kategorija=alat,dodatna%20oprema">Alati i oprema</a>
           </div>
+          <div class="footer__col">
+            <h2 class="footer__title">Kontakt</h2>
+            <span class="footer__text">Dalmatinska 186<br />Tološi, Podgorica</span>
+            <a class="footer__strong" href="tel:+38267725776">+382 67 725 776</a>
+            <a class="footer__mail" href="mailto:info@supremeandpro.me">info@supremeandpro.me</a>
+            <a class="footer__more" href="https://maps.app.goo.gl/op6v86jpzHxA8kWA8" target="_blank" rel="noopener">Otvori mapu<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__title">Radno vrijeme</h2>
+            <dl class="footer-hours">
+              <div><dt>Ponedjeljak – Subota</dt><dd>08:00 – 16:00</dd></div>
+              <div class="is-closed"><dt>Nedjelja</dt><dd>Ne radimo</dd></div>
+            </dl>
+          </div>
         </div>
 
         <div class="footer__bottom">
           <span>© <span data-year>2026</span> Supreme &amp; Pro. Sva prava zadržana.</span>
+          <span>Auto boje i lakovi · Podgorica</span>
         </div>
       </div>
     </footer>
