@@ -170,7 +170,7 @@
   var GUARDS = {
     name: rx("[^" + LETTERS + "\\s.\\-]"),                       /* ime i prezime: slova, razmak, tačka, crtica */
     email: rx("[^A-Za-z0-9@._+\\-]"),                            /* e-mail adresa */
-    phone: rx("[^0-9+\\s()\\/\\-]"),                             /* telefon: cifre, +, razmak, zagrade, crtica */
+    phone: /[^0-9+]/g,                                           /* telefon: samo cifre i + (+ samo na početku) */
     company: rx("[^" + LETTERS + "0-9\\s.,&()\\/+\\-]"),         /* firma / servis */
     vehicle: rx("[^" + LETTERS + "0-9\\s.,()\\/+\\-]"),          /* marka i model vozila */
     year: rx("[^0-9]"),                                          /* godište: samo cifre */
@@ -186,6 +186,7 @@
     var out = String(value == null ? "" : value).replace(CONTROL, "");
     if (GUARDS[type]) out = out.replace(GUARDS[type], "");
     if (type !== "text") out = out.replace(/[\r\n]+/g, " ");
+    if (type === "phone") out = out.replace(/(?!^)\+/g, "");
     return max > 0 ? out.slice(0, max) : out;
   }
 
