@@ -33,7 +33,6 @@
   var catBox = $("filter-kategorije");
   var brandBox = $("filter-proizvodjaci");
   var applyBtn = $("primeni-filtere");
-  var chipsBox = $("brze-kategorije");
   var viewBtns = document.querySelectorAll(".view-toggle button");
 
   /* broj proizvoda po kategoriji i proizvođaču */
@@ -88,20 +87,9 @@
   catBox.innerHTML = catKeys.map(function (k) { return checkRow("kategorija", k, SP.catLabel(k), catCount[k]); }).join("");
   brandBox.innerHTML = brandKeys.map(function (k) { return checkRow("proizvodjac", k, SP.brandLabel(k), brandCount[k]); }).join("");
 
-  /* brzi izbor kategorije (telefon) */
-  chipsBox.innerHTML =
-    '<button type="button" class="cat-chip" data-key="">Sve</button>' +
-    catKeys.map(function (k) {
-      return '<button type="button" class="cat-chip" data-key="' + esc(k) + '">' + esc(SP.catLabel(k)) + "</button>";
-    }).join("");
-
   function syncChecks() {
     catBox.querySelectorAll("input").forEach(function (i) { i.checked = state.cats.indexOf(i.value) !== -1; });
     brandBox.querySelectorAll("input").forEach(function (i) { i.checked = state.brands.indexOf(i.value) !== -1; });
-    chipsBox.querySelectorAll(".cat-chip").forEach(function (c) {
-      var k = c.dataset.key;
-      c.setAttribute("aria-pressed", k ? state.cats.indexOf(k) !== -1 : state.cats.length === 0);
-    });
   }
 
   function readChecks() {
@@ -256,17 +244,6 @@
 
   panel.addEventListener("change", function () {
     readChecks();
-    state.shown = PAGE;
-    render();
-  });
-
-  chipsBox.addEventListener("click", function (e) {
-    var chip = e.target.closest(".cat-chip");
-    if (!chip) return;
-    var k = chip.dataset.key;
-    if (!k) state.cats = [];
-    else if (state.cats.indexOf(k) === -1) state.cats = state.cats.concat(k);
-    else state.cats = state.cats.filter(function (x) { return x !== k; });
     state.shown = PAGE;
     render();
   });

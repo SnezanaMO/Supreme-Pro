@@ -1759,10 +1759,6 @@ a.brand-name:hover {
   box-shadow: var(--shadow-sm);
 }
 
-.cat-chips {
-  display: none;
-}
-
 .active-filters {
   display: flex;
   flex-wrap: wrap;
@@ -3869,37 +3865,6 @@ a.contact-card:hover .contact-card__go {
 
   .filter-toggle {
     display: inline-flex;
-  }
-
-  .cat-chips {
-    display: flex;
-    gap: 8px;
-    margin: 14px calc(var(--gutter) * -1) 0;
-    padding: 2px var(--gutter);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .cat-chips::-webkit-scrollbar {
-    display: none;
-  }
-
-  .cat-chip {
-    flex: none;
-    height: 38px;
-    padding: 0 16px;
-    border-radius: var(--pill);
-    border: 1px solid var(--line-2);
-    background: #fff;
-    font-size: 14px;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .cat-chip[aria-pressed="true"] {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
   }
 
 }
