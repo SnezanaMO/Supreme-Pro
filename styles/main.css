@@ -4133,8 +4133,33 @@ a.contact-card:hover .contact-card__go {
     gap: 14px;
   }
 
+  /* uže polje za količinu, da dugme "Pošalji upit" ima mesta */
+  .qty {
+    height: 48px;
+  }
+
   .qty button {
-    width: 40px;
+    width: 32px;
+  }
+
+  .qty output {
+    min-width: 24px;
+  }
+
+  .buy__row {
+    gap: 8px;
+  }
+
+  .buy__row .btn {
+    height: 48px;
+    gap: 6px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .buy__call {
+    width: 48px;
+    height: 48px;
   }
 
   .info-card {
@@ -4222,6 +4247,10 @@ a.contact-card:hover .contact-card__go {
 }
 
 @media (max-width: 400px) {
+  .buy__row .btn svg {
+    display: none;
+  }
+
   .brand img {
     width: 150px;
   }
