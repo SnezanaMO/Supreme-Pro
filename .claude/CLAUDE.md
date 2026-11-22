@@ -39,9 +39,10 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
   - krep narandžasta `traka-krep-narandzasta.webp` (Mirka)
   - CRS traka za linije zelena `traka-linije-zelena-6mm.webp` (artikal ostaje CRS, ne menjati)
   - dupla traka `traka-dupla-9mm.webp` na 4CR 5185 i obe CRS duple (6 i 9 mm), po želji korisnice
+- 4185/4190: JEDNA kartica `4185-filler-4cr` sa bojama Siva (4185) i Crna (4190) i pakovanjima 1L i 4L (izbor i na kartici i na stranici). Stari id `4185-filler-4cr-2` je alias. Crna ima iste cene kao siva (korisnica nije dala posebne). Korisnica NE želi izmene koda za ovo; ne dodavati posebne kartice po pakovanju.
 - 4CR čeka šablone:
-  - limenka 1 L: `4185-filler-4cr` (1L), `4215-2k-hs-filer-4-1-bijeli-4cr`, `4330-1k-prajmer-za-plastiku-4cr`
-  - limenka 4 L: `4185-filler-4cr-2` (4L), `4200-hs-2k-filer-4-1-svijetlo-sivi-4cr`, `4205-2k-hs-filer-4-1-tamno-sivi-4cr` (3,5L)
+  - limenka 1 L: `4185-filler-4cr` (1L, siva i crna), `4215-2k-hs-filer-4-1-bijeli-4cr`, `4330-1k-prajmer-za-plastiku-4cr`
+  - limenka 4 L: `4185-filler-4cr` (4L, siva i crna), `4200-hs-2k-filer-4-1-svijetlo-sivi-4cr`, `4205-2k-hs-filer-4-1-tamno-sivi-4cr` (3,5L)
 - Posle 4CR: ostali proizvođači (Master, Sprint, Mirka, 3M, Ranal, CRS, Farecla, Standox...).
 
 ## Otvoreno
