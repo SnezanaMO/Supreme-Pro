@@ -33,13 +33,12 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 - 4CR gotovo: kitovi, sprejevi, flaše 1000 ml (5400 Plastobit u 3 boje, 5300), kartuša 5625 (63 g, šablon `sablon-4cr-kartusa.webp`).
 - Napomena: 4330 nije u limenci sa poklopcem kao 4185/4215, nego u limenci sa izlivnikom (oblik kao herter 1 L).
 - Korisnica sama bira artikal i šalje šablon. NE pravi šablone sam i ne piši promptove dok ne kaže za koji artikal.
-- Trake: korisnica dobila promptove po širini i boji (krep žuta 25/36/48, zelena 25/36, narandžasta Mirka, linije 6 mm, dupla 6/9 mm). Duck Tape ostaje.
-  - Gotovo: krep žuta `traka-krep-25mm/36mm/48mm.webp` (Smirdex, Atlas, 3M, 4CR uska=25, široka=48).
-  - Gotovo: krep zelena `traka-krep-zelena-25mm/36mm.webp` (Atlas).
-  - Gotovo: CRS traka za linije zelena `traka-linije-zelena-6mm.webp` (artikal ostaje CRS, ne menjati).
-  - Gotovo: dupla traka `traka-dupla-9mm.webp` (crna pena, crvena folija) na 4CR 5185 i obe CRS duple (6 i 9 mm), po želji korisnice.
-  - Čeka sliku: samo Mirka narandžasta (širina nepoznata).
-  - `atlas-traka.png` više nije u upotrebi, ali je referenca u promptu za Mirka traku: obrisati kad i ona bude gotova.
+- Trake: SVE GOTOVE (Duck Tape ostaje sa starom slikom, po dogovoru).
+  - krep žuta `traka-krep-25mm/36mm/48mm.webp` (Smirdex, Atlas, 3M, 4CR uska=25, široka=48)
+  - krep zelena `traka-krep-zelena-25mm/36mm.webp` (Atlas)
+  - krep narandžasta `traka-krep-narandzasta.webp` (Mirka)
+  - CRS traka za linije zelena `traka-linije-zelena-6mm.webp` (artikal ostaje CRS, ne menjati)
+  - dupla traka `traka-dupla-9mm.webp` na 4CR 5185 i obe CRS duple (6 i 9 mm), po želji korisnice
 - 4CR čeka šablone:
   - limenka 1 L: `4185-filler-4cr` (1L), `4215-2k-hs-filer-4-1-bijeli-4cr`, `4330-1k-prajmer-za-plastiku-4cr`
   - limenka 4 L: `4185-filler-4cr-2` (4L), `4200-hs-2k-filer-4-1-svijetlo-sivi-4cr`, `4205-2k-hs-filer-4-1-tamno-sivi-4cr` (3,5L)
