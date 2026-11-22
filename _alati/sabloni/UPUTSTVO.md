@@ -39,6 +39,19 @@ Prazan šablon (pravi ga ChatGPT: isti ugao i svetlo, samo logo proizvođača) +
 - engleski: R 21, [180,180,180], y 898, max 300
 - pakovanje: B 46, [240,240,240], y 1086
 
+**sablon-4cr-limenka-1l-srebrna.webp** (srebrna limenka 1 L sa crvenim čepom: herteri 0407, 0610) — band [760, 1130], x 627
+- broj: B 126, [24,24,24], y 645, max 460 (odmah ispod loga, kao na pravoj limenci)
+- naziv: B 50, [240,240,240], y 812, max 460
+- podnaslov: R 34, [222,222,222], y 860
+- engleski: R 26, [180,180,180], y 904 (bez podnaslova: engleski R 34, [210,210,210], y 860)
+- pakovanje: B 54, [240,240,240], y 1078 („1 Liter“)
+
+**sablon-4cr-limenka-250ml-srebrna.webp** (srebrna limenka 250 ml sa belim čepom) — band [905, 1100], x 627
+- broj: B 94, [24,24,24], y 802, max 420
+- naziv: B 44, y 948 · podnaslov: R 30, y 991 · engleski: R 23, [180,180,180], y 1027
+- pakovanje: B 48, y 1126 („250 ml“)
+- Gornja ivica crne trake je zakrivljena (na sredini y 888, sa strane ~855)
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.

@@ -31,6 +31,9 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 
 ## Stanje
 - 4CR gotovo: kitovi, sprejevi, flaše 1000 ml (5400 Plastobit u 3 boje, 5300), kartuša 5625 (63 g, šablon `sablon-4cr-kartusa.webp`).
+- 4CR herteri i 0610: svaka slika ima SVOJ broj (korisnica traži broj na svakoj slici, nikad „univerzalnu“ sliku bez broja):
+  - 1 L: `4cr-herter-0407-1-1l.webp` (extra kurz), `-0407-2-1l` (kurz), `-0407-3-1l` (standard); 250 ml: `4cr-herter-0407-2-250ml.webp`, `-0407-3-250ml`; `4cr-0610-1l.webp` (Silikonentferner).
+  - Šabloni: `sablon-4cr-limenka-1l-srebrna.webp`, `sablon-4cr-limenka-250ml-srebrna.webp`.
 - Napomena: 4330 nije u limenci sa poklopcem kao 4185/4215, nego u limenci sa izlivnikom (oblik kao herter 1 L).
 - Korisnica sama bira artikal i šalje šablon. NE pravi šablone sam i ne piši promptove dok ne kaže za koji artikal.
 - Trake: SVE GOTOVE (Duck Tape ostaje sa starom slikom, po dogovoru).

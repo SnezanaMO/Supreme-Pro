@@ -682,7 +682,7 @@ SYSTEM = [
     ("lak", "Lak", "images/proizvodi/h59-1l.png"),
     ("herter", "Herter", "images/proizvodi/sprint-hardener-2.5l.webp"),
     ("razredjivac", "Razređivač", "images/proizvodi/sprint-razredjivac-1l.webp"),
-    ("antisilikon", "Antisilikon", "images/proizvodi/4cr-0610.png"),
+    ("antisilikon", "Antisilikon", "images/proizvodi/4cr-0610-1l.webp"),
     ("brus%20papir", "Brusni papir", "images/proizvodi/Mirka-Abralon.png"),
 ]
 
