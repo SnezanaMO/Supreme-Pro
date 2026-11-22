@@ -76,7 +76,7 @@
         .map(function (v, i) {
           return (
             '<button type="button" class="variant-btn" data-idx="' + i + '"><strong>' + esc(v.size || "—") + "</strong><span>" +
-            SP.formatPrice(v.price) + "</span></button>"
+            SP.formatPrice(SP.priceOf(p, i, state.color)) + "</span></button>"
           );
         })
         .join("") +
@@ -90,7 +90,13 @@
   ];
   if (sizesList.length) specRows.push(["Pakovanja", sizesList.join(" · ")]);
   if (colored) specRows.push(["Boje", p.colors.map(function (c) { return c.n; }).join(" · ")]);
-  p.v.forEach(function (v) {
+  p.v.forEach(function (v, si) {
+    if (SP.colorHasOwnPrice(p)) {
+      p.colors.forEach(function (c, ci) {
+        specRows.push(["Cijena (" + (v.size ? v.size + ", " : "") + c.n + ")", SP.formatPrice(SP.priceOf(p, si, ci))]);
+      });
+      return;
+    }
     specRows.push(["Cijena" + (v.size ? " (" + v.size + ")" : ""), SP.formatPrice(v.price)]);
   });
 
@@ -176,7 +182,10 @@
   var bbInquiry = document.getElementById("bb-inquiry");
 
   function update() {
-    var v = p.v[state.sel];
+    var v = SP.variantOf(p, state.sel, state.color);
+    root.querySelectorAll(".variant-btn").forEach(function (b) {
+      b.querySelector("span").textContent = SP.formatPrice(SP.priceOf(p, Number(b.dataset.idx), state.color));
+    });
     var has = SP.hasPrice(v);
     var label = SP.priceLabel(v) + (v.size ? " · " + v.size : "");
     priceEl.textContent = SP.formatPrice(v.price);

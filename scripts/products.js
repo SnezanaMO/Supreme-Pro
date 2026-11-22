@@ -9,6 +9,8 @@
     desc  – kratki opis
     v     – pakovanja: size (npr. "1L"), price (broj u eurima ili null = "Na upit"), img (putanja do slike ili "")
     colors – (nije obavezno) boje istog proizvoda: n (naziv boje), c (boja kružića, npr. "#1c1d1f"), img (slika te boje, nije obavezno)
+             price (cijena te boje, nije obavezno; ako je nema, važi cijena pakovanja)
+             prices (ako proizvod ima više pakovanja: cijene te boje po pakovanjima, istim redom kao v)
 */
 window.SP_BRANDS = {
   standox: "Standox", ppg: "PPG Selemix", nexa: "Nexa Autocolor", nason: "Nason", sprint: "ICR Sprint",

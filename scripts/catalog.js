@@ -98,9 +98,15 @@
   }
 
   function minPrice(p) {
-    var prices = p.v
-      .map(function (v) { return v.price; })
-      .filter(function (x) { return typeof x === "number" && x > 0; });
+    var prices = [];
+    p.v.forEach(function (v, si) {
+      if (SP.hasColors(p)) {
+        p.colors.forEach(function (c, ci) { prices.push(SP.priceOf(p, si, ci)); });
+      } else {
+        prices.push(v.price);
+      }
+    });
+    prices = prices.filter(function (x) { return typeof x === "number" && x > 0; });
     return prices.length ? Math.min.apply(null, prices) : null;
   }
 

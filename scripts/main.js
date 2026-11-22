@@ -82,6 +82,28 @@
     return hasColors(p) && p.colors[ci] ? p.colors[ci].n : "";
   }
 
+  /* cijena: ako boja ima svoju cijenu, ona ima prednost
+     (c.price = jedna cijena za tu boju; c.prices = cijene po pakovanjima, istim redom kao v) */
+  function priceOf(p, si, ci) {
+    var v = p.v[si || 0];
+    var c = hasColors(p) ? p.colors[ci || 0] : null;
+    if (c && Array.isArray(c.prices) && c.prices[si || 0] !== undefined) return c.prices[si || 0];
+    if (c && Object.prototype.hasOwnProperty.call(c, "price")) return c.price;
+    return v.price;
+  }
+
+  /* pakovanje sa cijenom za izabranu boju */
+  function variantOf(p, si, ci) {
+    var v = p.v[si || 0];
+    return { size: v.size, price: priceOf(p, si, ci), img: v.img };
+  }
+
+  function colorHasOwnPrice(p) {
+    return hasColors(p) && p.colors.some(function (c) {
+      return Array.isArray(c.prices) || Object.prototype.hasOwnProperty.call(c, "price");
+    });
+  }
+
   /* slika: ako boja ima svoju sliku, ona ima prednost */
   function productImage(p, si, ci) {
     var c = hasColors(p) ? p.colors[ci || 0] : null;
@@ -113,7 +135,7 @@
   }
 
   function cardHTML(p) {
-    var v0 = p.v[0];
+    var v0 = variantOf(p, 0, 0);
     var img = productImage(p, 0, 0);
     var url = productUrl(p);
     var media = img
@@ -177,7 +199,7 @@
       else card.dataset.s = btn.dataset.idx;
       var si = Number(card.dataset.s) || 0;
       var ci = Number(card.dataset.c) || 0;
-      var v = p.v[si];
+      var v = variantOf(p, si, ci);
 
       card.querySelectorAll(isColor ? ".swatch" : ".size-btn").forEach(function (b) {
         var on = b === btn;
@@ -270,6 +292,9 @@
     colorName: colorName,
     colorsHTML: colorsHTML,
     productImage: productImage,
+    priceOf: priceOf,
+    variantOf: variantOf,
+    colorHasOwnPrice: colorHasOwnPrice,
     resolve: resolve,
     bindCards: bindCards,
     plural: plural,
