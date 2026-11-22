@@ -42,17 +42,20 @@
   var catSingular = SP.catLabel(p.cat, true);
   var catUrl = "proizvodi.html?kategorija=" + encodeURIComponent(p.cat);
   var multi = p.v.length > 1;
-  var state = { sel: 0, qty: 1, color: found.c || 0 };
+  var state = { sel: p.v[found.s] ? found.s : 0, qty: 1, color: found.c || 0 };
   var colored = SP.hasColors(p);
-  var colorParam = new URLSearchParams(window.location.search).get("boja");
+  var params = new URLSearchParams(window.location.search);
+  var colorParam = params.get("boja");
   if (colored && colorParam !== null && p.colors[Number(colorParam)]) state.color = Number(colorParam);
+  var pakParam = params.get("pak");
+  if (pakParam !== null && p.v[Number(pakParam)]) state.sel = Number(pakParam);
 
   /* naslov stranice i opis za pretraživače */
   document.title = p.name + ", " + brand + " | Supreme & Pro";
   var metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc && p.desc) metaDesc.setAttribute("content", p.desc);
 
-  var firstImg = SP.productImage(p, 0, state.color);
+  var firstImg = SP.productImage(p, state.sel, state.color);
   var sizesList = p.v.map(function (v) { return v.size; }).filter(Boolean);
 
   var thumbs = multi

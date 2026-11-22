@@ -15,6 +15,33 @@
     byId[p.id] = p;
   });
 
+  /* proizvod sa "split": true ima u katalogu posebnu karticu za svako pakovanje
+     (na kartici se bira samo boja), a na stranici proizvoda bira se i pakovanje */
+  function sizeView(p, si) {
+    var o = {};
+    for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) o[k] = p[k];
+    o.v = [p.v[si]];
+    if (p.colors) {
+      o.colors = p.colors.map(function (c) {
+        if (!Array.isArray(c.prices)) return c;
+        var cc = {};
+        for (var key in c) if (Object.prototype.hasOwnProperty.call(c, key)) cc[key] = c[key];
+        cc.prices = [c.prices[si]];
+        return cc;
+      });
+    }
+    o._si = si;
+    return o;
+  }
+  var listing = [];
+  products.forEach(function (p) {
+    if (p.split && p.v.length > 1) {
+      p.v.forEach(function (v, si) { listing.push(sizeView(p, si)); });
+    } else {
+      listing.push(p);
+    }
+  });
+
   function esc(value) {
     return String(value == null ? "" : value)
       .replace(/&/g, "&amp;")
@@ -46,7 +73,7 @@
   }
 
   function productUrl(p) {
-    return "proizvod.html?id=" + encodeURIComponent(p.id);
+    return "proizvod.html?id=" + encodeURIComponent(p.id) + (p._si !== undefined ? "&pak=" + p._si : "");
   }
 
   function inquiryUrl(p, variant, qty, color) {
@@ -167,7 +194,7 @@
       : "";
 
     return (
-      '<article class="card" data-id="' + esc(p.id) + '" data-s="0" data-c="0">' +
+      '<article class="card" data-id="' + esc(p.id) + '" data-s="' + (p._si || 0) + '" data-c="0">' +
       '<a class="card__media" href="' + url + '" tabindex="-1" aria-hidden="true">' + media +
       '<span class="tag">' + esc(catLabel(p.cat, true)) + "</span></a>" +
       '<div class="card__body">' +
@@ -224,9 +251,9 @@
   /* stari linkovi proizvoda koji su spojeni u jednu karticu sa izborom boje */
   var aliases = window.SP_ALIASES || {};
   function resolve(id) {
-    if (byId[id]) return { p: byId[id], c: 0 };
+    if (byId[id]) return { p: byId[id], c: 0, s: 0 };
     var a = aliases[id];
-    if (a && byId[a[0]]) return { p: byId[a[0]], c: a[1] || 0 };
+    if (a && byId[a[0]]) return { p: byId[a[0]], c: a[1] || 0, s: a[2] || 0 };
     return null;
   }
 
@@ -275,7 +302,8 @@
   }
 
   window.SP = {
-    products: products,
+    products: listing,
+    all: products,
     byId: byId,
     esc: esc,
     hasPrice: hasPrice,
@@ -355,7 +383,7 @@
   /* broj proizvoda po kategoriji (data-count="lak" ili "prajmer,filer") */
   document.querySelectorAll("[data-count]").forEach(function (el) {
     var keys = el.getAttribute("data-count").split(",");
-    var n = products.filter(function (p) {
+    var n = listing.filter(function (p) {
       return keys.indexOf(p.cat) !== -1;
     }).length;
     el.textContent = n + " " + plural(n, "proizvod", "proizvoda", "proizvoda");
