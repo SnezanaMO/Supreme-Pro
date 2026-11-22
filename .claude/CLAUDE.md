@@ -38,7 +38,8 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
   - 1 L: `4cr-herter-0407-1-1l.webp` (extra kurz), `-0407-2-1l` (kurz), `-0407-3-1l` (standard); 250 ml: `4cr-herter-0407-2-250ml.webp`, `-0407-3-250ml`; `4cr-0610-1l.webp` (Silikonentferner).
   - Šabloni: `sablon-4cr-limenka-1l-srebrna.webp`, `sablon-4cr-limenka-250ml-srebrna.webp`.
 - 4CR 1155 zaštitna folija (`4cr-kesa-1155.webp`) i 5122 Glass Primer 30 ml (`4cr-flasica-5122.webp`): gotovo.
-- 4CR čeka da korisnica PONOVO pošalje prazne slike (stigle samo u poruci, ne kao fajl): 0451-1 niska limenka (2K-EP-Härter extra kurz, 500 ml; na sajtu upisati pakovanje 0,5L, broj artikla 0451.0502) i 0410 flaša (2K-Härter für Washprimer, 0,5 Liter).
+- 4CR 0410 (`4cr-flasa-0410.webp`) i 0451-1 (`4cr-limenka-0451-1.webp`, pakovanje 0,5L upisano): gotovo.
+- Slike poslate DOK radim stižu samo kao prikaz u poruci, bez fajla: tada odmah reci korisnici da ih pošalje ponovo.
 - Napomena: 4330 nije u limenci sa poklopcem kao 4185/4215, nego u limenci sa izlivnikom (oblik kao herter 1 L).
 - Korisnica sama bira artikal i šalje šablon. NE pravi šablone sam i ne piši promptove dok ne kaže za koji artikal.
 - Trake: SVE GOTOVE (Duck Tape ostaje sa starom slikom, po dogovoru).

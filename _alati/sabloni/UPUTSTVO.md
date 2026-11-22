@@ -58,6 +58,14 @@ Prazan šablon (pravi ga ChatGPT: isti ugao i svetlo, samo logo proizvođača) +
 **sablon-4cr-flasica-30ml.webp** (aluminijumska flašica 30 ml, 5122) — kao kitovi, x 655, band [920, 1180]
 - broj: B 78, [246,72,5], y 968 · naziv: B 44, [244,244,244], y 1040 · pakovanje: B 42, y 1135
 
+**sablon-4cr-flasa-500ml-srebrna.webp** (providna flaša 0,5 L, srebrno-crna etiketa, 0410) — band [870, 1120], x 627
+- broj: B 64, [24,24,24], y 806, max 200 (malo mesta između loga i trake)
+- naziv: B 44, y 905 · podnaslov: R 30, y 948 · engleski: R 22, [180,180,180], y 984 · pakovanje: B 44, y 1095
+
+**sablon-4cr-limenka-500ml-niska.webp** (niska srebrna limenka 500 ml sa crvenim čepom, 0451-1) — band [830, 1090], x 625
+- broj: B 90, [24,24,24], y 748, max 420
+- naziv: B 54, y 870 · podnaslov: R 36, y 918 · engleski: R 27, [180,180,180], y 962 · pakovanje: B 54, y 1060
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
