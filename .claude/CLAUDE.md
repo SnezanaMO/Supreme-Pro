@@ -20,6 +20,9 @@ Sajt prodavnice auto-boja i opreme „Supreme & Pro“ (Podgorica). Statični HT
   `id, brand, cat, name, desc, v:[{size, price|null, img}]`, opciono `colors:[{n, c, img?, price?, prices?}]`. Postoji i `window.SP_ALIASES`.
   Menjaj Python-om: parsiraj linije između `window.SP_PRODUCTS = [` i `\n];`, upiši nazad `'  ' + json.dumps(x, ensure_ascii=False)` sa zarezima.
 - Na server NE idu: `_alati`, `alati`, `.git`, `.claude`, `.vscode`.
+- Katalog pamti stanje u adresi (`kategorija`, `proizvodjac`, `q`, `sort`, `prikazano`) i u sessionStorage (`sp-katalog` = poslednja lista, `sp-otvoren` = otvoreni proizvod, `sp-nazad`). „Nazad na katalog“ i dugme nazad vraćaju listu i skroluju do otvorenog proizvoda.
+- Kad se menjaju skripte: povećati `JS_V` u `_alati/build.py` i pokrenuti build (da telefon ne koristi staru verziju).
+- Korisnica ne voli izmene koda bez pitanja: za kod prvo objasni i pitaj.
 
 ## Slike proizvoda (šabloni)
 Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
