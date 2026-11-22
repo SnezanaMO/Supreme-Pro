@@ -36,8 +36,9 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 - Trake: korisnica dobila promptove po širini i boji (krep žuta 25/36/48, zelena 25/36, narandžasta Mirka, linije 6 mm, dupla 6/9 mm). Duck Tape ostaje.
   - Gotovo: krep žuta `traka-krep-25mm/36mm/48mm.webp` (Smirdex, Atlas, 3M, 4CR uska=25, široka=48).
   - Gotovo: krep zelena `traka-krep-zelena-25mm/36mm.webp` (Atlas).
-  - Čeka slike: Mirka narandžasta, linije 6 mm, dupla 6/9 mm.
-  - `atlas-traka.png` i `atlas-traka-zelena.png` više nisu u upotrebi, ali su reference u promptovima za preostale trake: obrisati tek kad sve trake budu gotove.
+  - Gotovo: CRS traka za linije zelena `traka-linije-zelena-6mm.webp` (artikal ostaje CRS, ne menjati).
+  - Čeka slike: Mirka narandžasta, dupla 6/9 mm.
+  - `atlas-traka.png` više nije u upotrebi, ali je referenca u promptovima za preostale trake: obrisati tek kad sve trake budu gotove.
 - 4CR čeka šablone:
   - limenka 1 L: `4185-filler-4cr` (1L), `4215-2k-hs-filer-4-1-bijeli-4cr`, `4330-1k-prajmer-za-plastiku-4cr`
   - limenka 4 L: `4185-filler-4cr-2` (4L), `4200-hs-2k-filer-4-1-svijetlo-sivi-4cr`, `4205-2k-hs-filer-4-1-tamno-sivi-4cr` (3,5L)
