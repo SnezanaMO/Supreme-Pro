@@ -121,7 +121,7 @@
       if (state.cats.length && state.cats.indexOf(p.cat) === -1) return false;
       if (state.brands.length && state.brands.indexOf(p.brand) === -1) return false;
       if (q) {
-        var hay = normalize([p.name, SP.brandLabel(p.brand), SP.catLabel(p.cat), p.desc].join(" "));
+        var hay = normalize([p.name, SP.brandLabel(p.brand), SP.catLabel(p.cat), p.desc].concat((p.colors || []).map(function (c) { return c.n; })).join(" "));
         return q.split(/\s+/).every(function (word) { return hay.indexOf(word) !== -1; });
       }
       return true;

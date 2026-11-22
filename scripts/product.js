@@ -26,7 +26,8 @@
 
   var root = document.getElementById("product-root");
   var id = new URLSearchParams(window.location.search).get("id");
-  var p = id && SP.byId[id];
+  var found = id && SP.resolve(id);
+  var p = found && found.p;
 
   if (!p) {
     root.innerHTML =
@@ -41,14 +42,17 @@
   var catSingular = SP.catLabel(p.cat, true);
   var catUrl = "proizvodi.html?kategorija=" + encodeURIComponent(p.cat);
   var multi = p.v.length > 1;
-  var state = { sel: 0, qty: 1 };
+  var state = { sel: 0, qty: 1, color: found.c || 0 };
+  var colored = SP.hasColors(p);
+  var colorParam = new URLSearchParams(window.location.search).get("boja");
+  if (colored && colorParam !== null && p.colors[Number(colorParam)]) state.color = Number(colorParam);
 
   /* naslov stranice i opis za pretraživače */
   document.title = p.name + ", " + brand + " | Supreme & Pro";
   var metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc && p.desc) metaDesc.setAttribute("content", p.desc);
 
-  var firstImg = SP.variantImage(p, 0);
+  var firstImg = SP.productImage(p, 0, state.color);
   var sizesList = p.v.map(function (v) { return v.size; }).filter(Boolean);
 
   var thumbs = multi
@@ -85,6 +89,7 @@
     ["Šifra / naziv", p.name]
   ];
   if (sizesList.length) specRows.push(["Pakovanja", sizesList.join(" · ")]);
+  if (colored) specRows.push(["Boje", p.colors.map(function (c) { return c.n; }).join(" · ")]);
   p.v.forEach(function (v) {
     specRows.push(["Cijena" + (v.size ? " (" + v.size + ")" : ""), SP.formatPrice(v.price)]);
   });
@@ -110,6 +115,10 @@
     '<span class="price-label" id="pd-price-label"></span>' +
     '<span class="price" id="pd-price"></span></div>' +
     '<span class="buy__total" id="pd-total"></span></div>' +
+    (colored
+      ? '<div><span class="field-title">Izaberite boju: <strong id="pd-color-name"></strong></span><div class="colors">' +
+        SP.colorsHTML(p, false) + "</div></div>"
+      : "") +
     variants +
     '<div class="buy__row"><div><span class="field-title">Količina</span>' +
     '<div class="qty"><button type="button" id="qty-dec" aria-label="Smanji količinu">' + ICON.minus + "</button>" +
@@ -177,13 +186,21 @@
       ? "Ukupno " + state.qty + " × " + (v.size || "kom") + " = " + SP.formatPrice(v.price * state.qty)
       : "";
     qtyEl.textContent = state.qty;
+    var cName = SP.colorName(p, state.color);
     if (imgEl) {
-      var src = SP.variantImage(p, state.sel);
+      var src = SP.productImage(p, state.sel, state.color);
       if (src) imgEl.src = src;
-      imgEl.alt = p.name + (v.size ? ", pakovanje " + v.size : "");
+      imgEl.alt = p.name + (v.size ? ", pakovanje " + v.size : "") + (cName ? ", boja " + cName : "");
     }
     if (sizeTag) sizeTag.textContent = v.size ? "Pakovanje " + v.size : "";
-    var url = SP.inquiryUrl(p, v, state.qty);
+    var cEl = document.getElementById("pd-color-name");
+    if (cEl) cEl.textContent = cName;
+    root.querySelectorAll(".color-btn").forEach(function (b) {
+      var on = Number(b.dataset.cidx) === state.color;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    var url = SP.inquiryUrl(p, v, state.qty, cName);
     inquiry.href = url;
     bbInquiry.href = url;
     bbPrice.textContent = SP.formatPrice(v.price);
@@ -198,6 +215,12 @@
   }
 
   root.addEventListener("click", function (e) {
+    var cPick = e.target.closest(".color-btn");
+    if (cPick) {
+      state.color = Number(cPick.dataset.cidx);
+      update();
+      return;
+    }
     var pick = e.target.closest(".variant-btn, .pd-thumb");
     if (pick) {
       state.sel = Number(pick.dataset.idx);

@@ -49,9 +49,10 @@
     return "proizvod.html?id=" + encodeURIComponent(p.id);
   }
 
-  function inquiryUrl(p, variant, qty) {
+  function inquiryUrl(p, variant, qty, color) {
     var text = p.name + " (" + brandLabel(p.brand) + ")";
     if (variant && variant.size) text += ", pakovanje " + variant.size;
+    if (color) text += ", boja " + color;
     if (qty && qty > 1) text += ", količina " + qty;
     return "kontakt.html?proizvod=" + encodeURIComponent(text);
   }
@@ -72,9 +73,48 @@
   }
 
   /* kartica proizvoda (katalog, naslovna, slični proizvodi) */
+  /* ---------- boje (proizvod sa više boja ima jednu karticu i izbor boje) ---------- */
+  function hasColors(p) {
+    return !!(p.colors && p.colors.length);
+  }
+
+  function colorName(p, ci) {
+    return hasColors(p) && p.colors[ci] ? p.colors[ci].n : "";
+  }
+
+  /* slika: ako boja ima svoju sliku, ona ima prednost */
+  function productImage(p, si, ci) {
+    var c = hasColors(p) ? p.colors[ci || 0] : null;
+    return (c && c.img) || variantImage(p, si || 0);
+  }
+
+  function swatchStyle(c) {
+    if (c.c === "multi") {
+      return "background: conic-gradient(#d33 0 25%, #2b6cd6 0 50%, #f2c230 0 75%, #2fa35a 0)";
+    }
+    return "background: " + (/^#[0-9a-fA-F]{3,8}$/.test(c.c || "") ? c.c : "#ccc");
+  }
+
+  function colorsHTML(p, small) {
+    if (!hasColors(p)) return "";
+    return (
+      p.colors
+        .map(function (c, i) {
+          return (
+            '<button type="button" class="' + (small ? "swatch" : "color-btn") + (i === 0 ? " is-active" : "") +
+            '" data-cidx="' + i + '" aria-pressed="' + (i === 0) + '" title="' + esc(c.n) + '" aria-label="Boja: ' + esc(c.n) + '">' +
+            '<span class="swatch__dot" style="' + swatchStyle(c) + '"></span>' +
+            (small ? "" : "<span>" + esc(c.n) + "</span>") +
+            "</button>"
+          );
+        })
+        .join("")
+    );
+  }
+
   function cardHTML(p) {
     var v0 = p.v[0];
-    var img = variantImage(p, 0);
+    var img = productImage(p, 0, 0);
     var url = productUrl(p);
     var media = img
       ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">'
@@ -99,8 +139,13 @@
         esc(v0.size) + "</span></div>";
     }
 
+    var colors = hasColors(p)
+      ? '<div class="card__colors" role="group" aria-label="Boja"><span class="card__sizes-label">Boja</span>' +
+        colorsHTML(p, true) + '<span class="card__color-name">' + esc(p.colors[0].n) + "</span></div>"
+      : "";
+
     return (
-      '<article class="card" data-id="' + esc(p.id) + '">' +
+      '<article class="card" data-id="' + esc(p.id) + '" data-s="0" data-c="0">' +
       '<a class="card__media" href="' + url + '" tabindex="-1" aria-hidden="true">' + media +
       '<span class="tag">' + esc(catLabel(p.cat, true)) + "</span></a>" +
       '<div class="card__body">' +
@@ -108,42 +153,59 @@
       '<h3 class="card__name"><a href="' + url + '">' + esc(p.name) + "</a></h3>" +
       (p.desc ? '<p class="card__desc">' + esc(p.desc) + "</p>" : "") +
       sizes +
+      colors +
       '<div class="card__foot"><div class="price-block">' +
       '<span class="price-label">Cijena</span>' +
       '<span class="price' + (hasPrice(v0) ? "" : " is-ask") + '">' + formatPrice(v0.price) + "</span></div>" +
-      '<a class="btn-upit" href="' + inquiryUrl(p, v0) + '" aria-label="Pošalji upit za ' + esc(p.name) + '">Upit' + ICON_ARROW + "</a>" +
+      '<a class="btn-upit" href="' + inquiryUrl(p, v0, 1, colorName(p, 0)) + '" aria-label="Pošalji upit za ' + esc(p.name) + '">Upit' + ICON_ARROW + "</a>" +
       "</div></div></article>"
     );
   }
 
-  /* promjena pakovanja na karticama */
+  /* promjena pakovanja i boje na karticama */
   function bindCards(container) {
     if (!container || container.dataset.bound) return;
     container.dataset.bound = "1";
     container.addEventListener("click", function (e) {
-      var btn = e.target.closest(".size-btn");
+      var btn = e.target.closest(".size-btn, .swatch");
       if (!btn || !container.contains(btn)) return;
       var card = btn.closest(".card");
       var p = byId[card.dataset.id];
       if (!p) return;
-      var i = Number(btn.dataset.idx);
-      var v = p.v[i];
+      var isColor = btn.classList.contains("swatch");
+      if (isColor) card.dataset.c = btn.dataset.cidx;
+      else card.dataset.s = btn.dataset.idx;
+      var si = Number(card.dataset.s) || 0;
+      var ci = Number(card.dataset.c) || 0;
+      var v = p.v[si];
 
-      card.querySelectorAll(".size-btn").forEach(function (b) {
+      card.querySelectorAll(isColor ? ".swatch" : ".size-btn").forEach(function (b) {
         var on = b === btn;
         b.classList.toggle("is-active", on);
         b.setAttribute("aria-pressed", on);
       });
 
       var imgEl = card.querySelector(".card__media img");
-      var src = variantImage(p, i);
+      var src = productImage(p, si, ci);
       if (imgEl && src) imgEl.src = src;
+
+      var nameEl = card.querySelector(".card__color-name");
+      if (nameEl) nameEl.textContent = colorName(p, ci);
 
       var priceEl = card.querySelector(".price");
       priceEl.textContent = formatPrice(v.price);
       priceEl.classList.toggle("is-ask", !hasPrice(v));
-      card.querySelector(".btn-upit").href = inquiryUrl(p, v);
+      card.querySelector(".btn-upit").href = inquiryUrl(p, v, 1, colorName(p, ci));
     });
+  }
+
+  /* stari linkovi proizvoda koji su spojeni u jednu karticu sa izborom boje */
+  var aliases = window.SP_ALIASES || {};
+  function resolve(id) {
+    if (byId[id]) return { p: byId[id], c: 0 };
+    var a = aliases[id];
+    if (a && byId[a[0]]) return { p: byId[a[0]], c: a[1] || 0 };
+    return null;
   }
 
   function plural(n, one, few, many) {
@@ -204,6 +266,11 @@
     variantImage: variantImage,
     noImageHTML: noImageHTML,
     cardHTML: cardHTML,
+    hasColors: hasColors,
+    colorName: colorName,
+    colorsHTML: colorsHTML,
+    productImage: productImage,
+    resolve: resolve,
     bindCards: bindCards,
     plural: plural,
     clean: clean
