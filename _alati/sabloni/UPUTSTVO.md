@@ -52,6 +52,12 @@ Prazan šablon (pravi ga ChatGPT: isti ugao i svetlo, samo logo proizvođača) +
 - pakovanje: B 48, y 1126 („250 ml“)
 - Gornja ivica crne trake je zakrivljena (na sredini y 888, sa strane ~855)
 
+**sablon-4cr-kesa.webp** (zaštitna folija u kesi, 1155) — kao kitovi: broj narandžast na crnom, x 620, "shade": false
+- broj: B 92, [246,72,5], y 690 · naziv: B 52, [244,244,244], y 775 · engleski: R 34, [200,200,200], y 825 · dimenzija: B 46, y 960
+
+**sablon-4cr-flasica-30ml.webp** (aluminijumska flašica 30 ml, 5122) — kao kitovi, x 655, band [920, 1180]
+- broj: B 78, [246,72,5], y 968 · naziv: B 44, [244,244,244], y 1040 · pakovanje: B 42, y 1135
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
