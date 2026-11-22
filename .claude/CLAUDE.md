@@ -30,7 +30,10 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 - 4cr.com nije dostupan iz sesije; koristi pretragu (carross.eu, 4crusa.com, ach-shop.com, colorshop.cz). Broj artikla kodira pakovanje (npr. 2370.1500 = 1,5 kg).
 
 ## Stanje
-- 4CR gotovo: kitovi, sprejevi, flaše 1000 ml (5400 Plastobit u 3 boje, 5300).
+- 4CR gotovo: kitovi, sprejevi, flaše 1000 ml (5400 Plastobit u 3 boje, 5300), kartuša 5625 (63 g, šablon `sablon-4cr-kartusa.webp`).
+- Napomena: 4330 nije u limenci sa poklopcem kao 4185/4215, nego u limenci sa izlivnikom (oblik kao herter 1 L).
+- Korisnica sama bira artikal i šalje šablon. NE pravi šablone sam i ne piši promptove dok ne kaže za koji artikal.
+- Trake: korisnica dobila promptove po širini i boji (krep žuta 25/36/48, zelena 25/36, narandžasta Mirka, linije 6 mm, dupla 6/9 mm). Čeka slike. Duck Tape ostaje.
 - 4CR čeka šablone:
   - limenka 1 L: `4185-filler-4cr` (1L), `4215-2k-hs-filer-4-1-bijeli-4cr`, `4330-1k-prajmer-za-plastiku-4cr`
   - limenka 4 L: `4185-filler-4cr-2` (4L), `4200-hs-2k-filer-4-1-svijetlo-sivi-4cr`, `4205-2k-hs-filer-4-1-tamno-sivi-4cr` (3,5L)

@@ -32,6 +32,13 @@ Prazan šablon (pravi ga ChatGPT: isti ugao i svetlo, samo logo proizvođača) +
 - engleski: R 21, [180,180,180], y 936, max 300
 - pakovanje: B 46, [240,240,240], y 1108
 
+**sablon-4cr-kartusa.webp** (dupla kartuša 50 ml, 5625) — band [750, 1140], x 627
+- broj: B 116, [24,24,24], y 670, max 280
+- naziv: B 38, [240,240,240], y 814, max 320
+- podnaslov: R 28, [222,222,222], y 858
+- engleski: R 21, [180,180,180], y 898, max 300
+- pakovanje: B 46, [240,240,240], y 1086
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
