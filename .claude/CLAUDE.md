@@ -37,9 +37,9 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
   - Gotovo: krep žuta `traka-krep-25mm/36mm/48mm.webp` (Smirdex, Atlas, 3M, 4CR uska=25, široka=48).
   - Gotovo: krep zelena `traka-krep-zelena-25mm/36mm.webp` (Atlas).
   - Gotovo: CRS traka za linije zelena `traka-linije-zelena-6mm.webp` (artikal ostaje CRS, ne menjati).
-  - Gotovo: 4CR 5185 dupla traka 9 mm `traka-dupla-9mm.webp` (crna pena, crvena folija, rolna stoji).
-  - Čeka slike: Mirka narandžasta (širina nepoznata), CRS dupla 6 mm i 9 mm (nemaju sliku; korisnica nije rekla da li CRS 9 mm dobija istu sliku kao 4CR 5185).
-  - `atlas-traka.png` i `4cr-5185.png` više nisu u upotrebi, ali su reference u promptovima za preostale trake: obrisati tek kad sve trake budu gotove.
+  - Gotovo: dupla traka `traka-dupla-9mm.webp` (crna pena, crvena folija) na 4CR 5185 i obe CRS duple (6 i 9 mm), po želji korisnice.
+  - Čeka sliku: samo Mirka narandžasta (širina nepoznata).
+  - `atlas-traka.png` više nije u upotrebi, ali je referenca u promptu za Mirka traku: obrisati kad i ona bude gotova.
 - 4CR čeka šablone:
   - limenka 1 L: `4185-filler-4cr` (1L), `4215-2k-hs-filer-4-1-bijeli-4cr`, `4330-1k-prajmer-za-plastiku-4cr`
   - limenka 4 L: `4185-filler-4cr-2` (4L), `4200-hs-2k-filer-4-1-svijetlo-sivi-4cr`, `4205-2k-hs-filer-4-1-tamno-sivi-4cr` (3,5L)
