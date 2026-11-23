@@ -1334,10 +1334,14 @@ a.brand-name:hover {
   color: var(--muted);
 }
 
+/* sva pakovanja u jednom redu, sva iste širine (kao najšire) i iste visine */
 .card__sizes {
-  display: flex;
-  flex-wrap: nowrap; /* sva pakovanja u jednom redu */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   align-items: center;
+  align-self: flex-start;
+  justify-self: start;
   gap: 5px;
   margin-top: 4px;
 }
@@ -1584,7 +1588,7 @@ a.brand-name:hover {
 .grid.is-list .card__brand { grid-area: brand; }
 .grid.is-list .card__name { grid-area: name; }
 .grid.is-list .card__desc { grid-area: desc; -webkit-line-clamp: 2; }
-.grid.is-list .card__sizes { grid-area: sizes; align-self: start; }
+.grid.is-list .card__sizes { grid-area: sizes; align-self: start; justify-self: start; }
 
 .grid.is-list .card__foot {
   grid-area: foot;
