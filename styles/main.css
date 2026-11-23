@@ -1336,13 +1336,14 @@ a.brand-name:hover {
 
 .card__sizes {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap; /* sva pakovanja u jednom redu */
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   margin-top: 4px;
 }
 
 .card__sizes-label {
+  flex-shrink: 0;
   margin-right: 2px;
   font-family: var(--font-label);
   font-weight: 700;
@@ -1357,16 +1358,23 @@ a.brand-name:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 1 auto;
   height: 28px;
-  min-width: 40px;
-  padding: 0 10px;
-  border-radius: var(--pill);
+  min-width: 0;
+  padding: 0 8px;
+  border-radius: 6px;
   border: 1px solid var(--line-2);
+  white-space: nowrap;
   background: #fff;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-2);
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* kad su tri pakovanja, natpis „Pakovanje“ se ne prikazuje da bi sva tri stala u jedan red */
+.card__sizes:has(.size-btn:nth-of-type(3)) .card__sizes-label {
+  display: none;
 }
 
 .size-btn:hover {
@@ -4180,11 +4188,14 @@ a.contact-card:hover .contact-card__go {
     display: none;
   }
 
+  .grid:not(.grid--rail) .card__sizes {
+    gap: 4px;
+  }
+
   .grid:not(.grid--rail) .size-btn,
   .grid:not(.grid--rail) .size-static {
     height: 28px;
-    min-width: 38px;
-    padding: 0 8px;
+    padding: 0 7px;
     font-size: 12px;
   }
 
