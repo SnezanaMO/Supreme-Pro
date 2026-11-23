@@ -4189,8 +4189,8 @@ a.contact-card:hover .contact-card__go {
 
   .grid:not(.grid--rail) .size-btn,
   .grid:not(.grid--rail) .size-static {
-    height: 32px;
-    padding: 0 10px;
+    height: 30px;
+    padding: 0 8px;
     font-size: 12px;
   }
 
