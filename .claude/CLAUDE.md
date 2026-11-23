@@ -58,7 +58,8 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 - Posle 4CR: ostali proizvođači (Master, Sprint, Mirka, 3M, Ranal, CRS, Farecla, Standox...).
 - Standox (u toku). Limenke 1 L su GOTOVE i prave se BEZ ChatGPT-a: zeleni šablon + `promeni_boju.py` (vidi UPUTSTVO.md):
   - K9510, K9590 (zelena), 6500 (plava), 6600 (narandžasta), K9600 (roze), 4580 (roze, crveni čep) → `standox-<broj>-1l.webp`
-  - Ostalo: Easy herteri 10-20/20-30/30-40 i Performance herter (0,5 L, žuti talas; Performance herter za K9590 je „VOC Performance Härter 15-30“), U7560 / U7580 / K9140 (široka limenka, zeleni). Za njih korisnica šalje ChatGPT šablon.
+  - Herteri gotovi: `standox-herter-10-20.webp` (VOC 10-20), `-20-30` (VOC EASY 20-30), `-30-40` (VOC EASY 30-40), natpisi kao na starim slikama.
+  - Ostalo: Performance herter (nema sliku ni broj; za K9590 je „VOC Performance Härter 15-30“, pitati), U7560 / U7580 / K9140 (široka limenka, zeleni; korisnica šalje ChatGPT šablon, kratki prompt „Same can as in the image...“ sa slikom standox-u7560.png).
   - Pravilo korisnice: šta je na slici, to je u prodavnici → artikal mora da odgovara slici. „7580 Aditiv“ treba da postane U7580 VOC Nonstop prajmer filer (postoji 1 L); za U7560 pitati boju (bela/siva) i pakovanje (nađeno samo 3,5 L).
   - Pitanja: pakovanje Easy Herter 30-40.
 

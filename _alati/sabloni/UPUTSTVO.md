@@ -82,6 +82,10 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - ChatGPT je zeleni šablon dao kao 1024x1536 sa višom limenkom: isečeno i svedeno na odnos 1,78 (kao zvanična Standox slika), visina 1190, dno y 1218
 - Alati: `ukloni_pozadinu.py SLIKA IZLAZ [prag] [odnos]` (jednobojna pozadina → providna, kvadrat 1254); `sablon_tekst.py` (8. element reda = širina slova)
 
+**sablon-standox-herter-zuta.webp** (Standox herter 0,5 L, crveni čep, žuto-zeleni talas) — logo sredina x 625, "shade": false
+- HÄRTER: B 46, [160,172,18], y 472 · HARDENER / DURCISSEUR: R 32, [120,125,130], y 514 i 550
+- veliki natpis (npr. „VOC EASY 20-30“): B 64, [40,40,40], y 1015, x 592, max 410 (levo od Axalta loga na x 837)
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
