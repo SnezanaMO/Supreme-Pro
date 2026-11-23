@@ -43,6 +43,7 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 - Napomena: 4330 nije u limenci sa poklopcem kao 4185/4215, nego u limenci sa izlivnikom (oblik kao herter 1 L).
 - Korisnica sama bira artikal i šalje šablon. NE pravi šablone sam i ne piši promptove dok ne kaže za koji artikal.
 - Trake: SVE GOTOVE (Duck Tape ostaje sa starom slikom, po dogovoru).
+  - Ista traka istog proizvođača = JEDNA kartica sa dimenzijama (pakovanja „25 mm“, „36 mm“, „48 mm“): `traka-zuta-80-c-smirdex` (25/48), `traka-80-c-atlas` (25/48), `traka-zelena-atlas` (25/36), `zastitna-traka-50m-3m` (24/36/48), `dupla-traka-crs` (6/9). Stari id-evi su aliasi.
   - krep žuta `traka-krep-25mm/36mm/48mm.webp` (Smirdex, Atlas, 3M, 4CR uska=25, široka=48)
   - krep zelena `traka-krep-zelena-25mm/36mm.webp` (Atlas)
   - krep narandžasta `traka-krep-narandzasta.webp` (Mirka)
