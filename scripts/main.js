@@ -145,7 +145,7 @@
     var sizes = "";
     if (p.v.length > 1) {
       sizes =
-        '<div class="card__sizes" role="group" aria-label="Pakovanje"><span class="card__sizes-label">Pakovanje</span>' +
+        '<div class="card__sizes" role="group" aria-label="Pakovanje">' +
         p.v
           .map(function (v, i) {
             return (
@@ -157,7 +157,7 @@
         "</div>";
     } else if (v0.size) {
       sizes =
-        '<div class="card__sizes"><span class="card__sizes-label">Pakovanje</span><span class="size-static">' +
+        '<div class="card__sizes" aria-label="Pakovanje"><span class="size-static">' +
         esc(v0.size) + "</span></div>";
     }
 
