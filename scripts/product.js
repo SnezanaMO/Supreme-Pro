@@ -5,6 +5,24 @@
   if (!SP) return;
   var esc = SP.esc;
 
+  /* „Nazad na katalog“ vraća na listu sa istim filterima, sortiranjem i mestom u listi */
+  var backLink = document.querySelector(".back-link");
+  if (backLink) {
+    try {
+      var lastList = window.sessionStorage.getItem("sp-katalog");
+      if (lastList && /^proizvodi\.html(\?[^#]*)?$/.test(lastList)) backLink.href = lastList;
+    } catch (e) {
+      /* bez pamćenja: obični link na katalog */
+    }
+    backLink.addEventListener("click", function () {
+      try {
+        window.sessionStorage.setItem("sp-nazad", "1");
+      } catch (e) {
+        /* bez pamćenja */
+      }
+    });
+  }
+
   function svg(paths, size, sw) {
     return (
       '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' +

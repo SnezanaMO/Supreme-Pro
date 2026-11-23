@@ -59,16 +59,37 @@
     }
   }
 
-  /* početno stanje iz linka (?kategorija=lak,herter&proizvodjac=sprint&q=...) */
+  /* sesijska memorija (povratak sa stranice proizvoda); bez nje sajt radi normalno */
+  function store(key, value) {
+    try {
+      if (value === null) window.sessionStorage.removeItem(key);
+      else window.sessionStorage.setItem(key, value);
+    } catch (e) {
+      /* bez pamćenja */
+    }
+  }
+  function recall(key) {
+    try {
+      return window.sessionStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  var SORTS = ["preporuceno", "cijena-rastuce", "cijena-opadajuce", "naziv"];
+  var shownParam = parseInt(params.get("prikazano"), 10);
+
+  /* početno stanje iz linka (?kategorija=lak,herter&proizvodjac=sprint&q=...&sort=naziv&prikazano=48) */
   var state = {
     cats: listParam("kategorija", catCount),
     brands: listParam("proizvodjac", brandCount),
     q: SP.clean("search", params.get("q") || "", 60),
-    sort: "preporuceno",
-    shown: PAGE,
+    sort: SORTS.indexOf(params.get("sort")) !== -1 ? params.get("sort") : "preporuceno",
+    shown: shownParam > PAGE ? Math.min(Math.ceil(shownParam / PAGE) * PAGE, 2000) : PAGE,
     view: savedView()
   };
   searchEl.value = state.q;
+  sortSel.value = state.sort;
 
   /* liste filtera */
   var catKeys = Object.keys(categories).filter(function (k) { return catCount[k]; });
@@ -154,8 +175,12 @@
     if (state.cats.length) p.set("kategorija", state.cats.join(","));
     if (state.brands.length) p.set("proizvodjac", state.brands.join(","));
     if (state.q.trim()) p.set("q", state.q.trim());
+    if (state.sort !== "preporuceno") p.set("sort", state.sort);
+    if (state.shown > PAGE) p.set("prikazano", state.shown);
     var qs = p.toString();
     history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : ""));
+    /* „Nazad na katalog“ na stranici proizvoda vraća na ovu listu */
+    store("sp-katalog", "proizvodi.html" + (qs ? "?" + qs : ""));
   }
 
   function renderActive() {
@@ -310,7 +335,35 @@
     searchEl.focus();
   }
 
+  /* pamti koji proizvod je otvoren, da bi se lista posle vratila na njega */
+  grid.addEventListener("click", function (e) {
+    var link = e.target.closest("a");
+    var card = link && link.closest(".card");
+    if (card) store("sp-otvoren", card.dataset.id);
+  });
+
   SP.bindCards(grid);
   renderView();
   render();
+
+  /* povratak sa stranice proizvoda (dugme „nazad“ ili „Nazad na katalog“): skrol do istog proizvoda */
+  var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+  var cameBack = (nav && nav.type === "back_forward") || recall("sp-nazad") === "1";
+  var openedId = recall("sp-otvoren");
+  store("sp-nazad", null);
+  if (cameBack && openedId) {
+    var target = null;
+    grid.querySelectorAll(".card").forEach(function (c) {
+      if (!target && c.dataset.id === openedId) target = c;
+    });
+    if (target) {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      /* odmah na mesto, bez klizanja */
+      var rootStyle = document.documentElement.style;
+      var prevBehavior = rootStyle.scrollBehavior;
+      rootStyle.scrollBehavior = "auto";
+      target.scrollIntoView({ block: "center" });
+      rootStyle.scrollBehavior = prevBehavior;
+    }
+  }
 })();

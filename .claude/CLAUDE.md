@@ -20,6 +20,9 @@ Sajt prodavnice auto-boja i opreme „Supreme & Pro“ (Podgorica). Statični HT
   `id, brand, cat, name, desc, v:[{size, price|null, img}]`, opciono `colors:[{n, c, img?, price?, prices?}]`. Postoji i `window.SP_ALIASES`.
   Menjaj Python-om: parsiraj linije između `window.SP_PRODUCTS = [` i `\n];`, upiši nazad `'  ' + json.dumps(x, ensure_ascii=False)` sa zarezima.
 - Na server NE idu: `_alati`, `alati`, `.git`, `.claude`, `.vscode`.
+- Katalog pamti stanje u adresi (`kategorija`, `proizvodjac`, `q`, `sort`, `prikazano`) i u sessionStorage (`sp-katalog` = poslednja lista, `sp-otvoren` = otvoreni proizvod, `sp-nazad`). „Nazad na katalog“ i dugme nazad vraćaju listu i skroluju do otvorenog proizvoda.
+- Kad se menjaju skripte: povećati `JS_V` u `_alati/build.py` i pokrenuti build (da telefon ne koristi staru verziju).
+- Korisnica ne voli izmene koda bez pitanja: za kod prvo objasni i pitaj.
 
 ## Slike proizvoda (šabloni)
 Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
@@ -30,10 +33,25 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 - 4cr.com nije dostupan iz sesije; koristi pretragu (carross.eu, 4crusa.com, ach-shop.com, colorshop.cz). Broj artikla kodira pakovanje (npr. 2370.1500 = 1,5 kg).
 
 ## Stanje
-- 4CR gotovo: kitovi, sprejevi, flaše 1000 ml (5400 Plastobit u 3 boje, 5300).
+- 4CR gotovo: kitovi, sprejevi, flaše 1000 ml (5400 Plastobit u 3 boje, 5300), kartuša 5625 (63 g, šablon `sablon-4cr-kartusa.webp`).
+- 4CR herteri i 0610: svaka slika ima SVOJ broj (korisnica traži broj na svakoj slici, nikad „univerzalnu“ sliku bez broja):
+  - 1 L: `4cr-herter-0407-1-1l.webp` (extra kurz), `-0407-2-1l` (kurz), `-0407-3-1l` (standard); 250 ml: `4cr-herter-0407-2-250ml.webp`, `-0407-3-250ml`; `4cr-0610-1l.webp` (Silikonentferner).
+  - Šabloni: `sablon-4cr-limenka-1l-srebrna.webp`, `sablon-4cr-limenka-250ml-srebrna.webp`.
+- 4CR 1155 zaštitna folija (`4cr-kesa-1155.webp`) i 5122 Glass Primer 30 ml (`4cr-flasica-5122.webp`): gotovo.
+- 4CR 0410 (`4cr-flasa-0410.webp`) i 0451-1 (`4cr-limenka-0451-1.webp`, pakovanje 0,5L upisano): gotovo.
+- Slike poslate DOK radim stižu samo kao prikaz u poruci, bez fajla: tada odmah reci korisnici da ih pošalje ponovo.
+- Napomena: 4330 nije u limenci sa poklopcem kao 4185/4215, nego u limenci sa izlivnikom (oblik kao herter 1 L).
+- Korisnica sama bira artikal i šalje šablon. NE pravi šablone sam i ne piši promptove dok ne kaže za koji artikal.
+- Trake: SVE GOTOVE (Duck Tape ostaje sa starom slikom, po dogovoru).
+  - krep žuta `traka-krep-25mm/36mm/48mm.webp` (Smirdex, Atlas, 3M, 4CR uska=25, široka=48)
+  - krep zelena `traka-krep-zelena-25mm/36mm.webp` (Atlas)
+  - krep narandžasta `traka-krep-narandzasta.webp` (Mirka)
+  - CRS traka za linije zelena `traka-linije-zelena-6mm.webp` (artikal ostaje CRS, ne menjati)
+  - dupla traka `traka-dupla-9mm.webp` na 4CR 5185 i obe CRS duple (6 i 9 mm), po želji korisnice
+- 4185/4190: JEDNA kartica `4185-filler-4cr` sa bojama Siva (4185) i Crna (4190) i pakovanjima 1L i 4L (izbor i na kartici i na stranici). Stari id `4185-filler-4cr-2` je alias. Crna ima iste cene kao siva (korisnica nije dala posebne). Korisnica NE želi izmene koda za ovo; ne dodavati posebne kartice po pakovanju.
 - 4CR čeka šablone:
-  - limenka 1 L: `4185-filler-4cr` (1L), `4215-2k-hs-filer-4-1-bijeli-4cr`, `4330-1k-prajmer-za-plastiku-4cr`
-  - limenka 4 L: `4185-filler-4cr-2` (4L), `4200-hs-2k-filer-4-1-svijetlo-sivi-4cr`, `4205-2k-hs-filer-4-1-tamno-sivi-4cr` (3,5L)
+  - limenka 1 L: `4185-filler-4cr` (1L, siva i crna), `4215-2k-hs-filer-4-1-bijeli-4cr`, `4330-1k-prajmer-za-plastiku-4cr`
+  - limenka 4 L: `4185-filler-4cr` (4L, siva i crna), `4200-hs-2k-filer-4-1-svijetlo-sivi-4cr`, `4205-2k-hs-filer-4-1-tamno-sivi-4cr` (3,5L)
 - Posle 4CR: ostali proizvođači (Master, Sprint, Mirka, 3M, Ranal, CRS, Farecla, Standox...).
 
 ## Otvoreno

@@ -32,6 +32,40 @@ Prazan šablon (pravi ga ChatGPT: isti ugao i svetlo, samo logo proizvođača) +
 - engleski: R 21, [180,180,180], y 936, max 300
 - pakovanje: B 46, [240,240,240], y 1108
 
+**sablon-4cr-kartusa.webp** (dupla kartuša 50 ml, 5625) — band [750, 1140], x 627
+- broj: B 116, [24,24,24], y 670, max 280
+- naziv: B 38, [240,240,240], y 814, max 320
+- podnaslov: R 28, [222,222,222], y 858
+- engleski: R 21, [180,180,180], y 898, max 300
+- pakovanje: B 46, [240,240,240], y 1086
+
+**sablon-4cr-limenka-1l-srebrna.webp** (srebrna limenka 1 L sa crvenim čepom: herteri 0407, 0610) — band [760, 1130], x 627
+- broj: B 126, [24,24,24], y 645, max 460 (odmah ispod loga, kao na pravoj limenci)
+- naziv: B 50, [240,240,240], y 812, max 460
+- podnaslov: R 34, [222,222,222], y 860
+- engleski: R 26, [180,180,180], y 904 (bez podnaslova: engleski R 34, [210,210,210], y 860)
+- pakovanje: B 54, [240,240,240], y 1078 („1 Liter“)
+
+**sablon-4cr-limenka-250ml-srebrna.webp** (srebrna limenka 250 ml sa belim čepom) — band [905, 1100], x 627
+- broj: B 94, [24,24,24], y 802, max 420
+- naziv: B 44, y 948 · podnaslov: R 30, y 991 · engleski: R 23, [180,180,180], y 1027
+- pakovanje: B 48, y 1126 („250 ml“)
+- Gornja ivica crne trake je zakrivljena (na sredini y 888, sa strane ~855)
+
+**sablon-4cr-kesa.webp** (zaštitna folija u kesi, 1155) — kao kitovi: broj narandžast na crnom, x 620, "shade": false
+- broj: B 92, [246,72,5], y 690 · naziv: B 52, [244,244,244], y 775 · engleski: R 34, [200,200,200], y 825 · dimenzija: B 46, y 960
+
+**sablon-4cr-flasica-30ml.webp** (aluminijumska flašica 30 ml, 5122) — kao kitovi, x 655, band [920, 1180]
+- broj: B 78, [246,72,5], y 968 · naziv: B 44, [244,244,244], y 1040 · pakovanje: B 42, y 1135
+
+**sablon-4cr-flasa-500ml-srebrna.webp** (providna flaša 0,5 L, srebrno-crna etiketa, 0410) — band [870, 1120], x 627
+- broj: B 64, [24,24,24], y 806, max 200 (malo mesta između loga i trake)
+- naziv: B 44, y 905 · podnaslov: R 30, y 948 · engleski: R 22, [180,180,180], y 984 · pakovanje: B 44, y 1095
+
+**sablon-4cr-limenka-500ml-niska.webp** (niska srebrna limenka 500 ml sa crvenim čepom, 0451-1) — band [830, 1090], x 625
+- broj: B 90, [24,24,24], y 748, max 420
+- naziv: B 54, y 870 · podnaslov: R 36, y 918 · engleski: R 27, [180,180,180], y 962 · pakovanje: B 54, y 1060
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
