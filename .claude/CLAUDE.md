@@ -56,8 +56,8 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
   - limenka 1 L: `4185-filler-4cr` (1L, siva i crna), `4215-2k-hs-filer-4-1-bijeli-4cr`, `4330-1k-prajmer-za-plastiku-4cr`
   - limenka 4 L: `4185-filler-4cr` (4L, siva i crna), `4200-hs-2k-filer-4-1-svijetlo-sivi-4cr`, `4205-2k-hs-filer-4-1-tamno-sivi-4cr` (3,5L)
 - Posle 4CR: ostali proizvođači (Master, Sprint, Mirka, 3M, Ranal, CRS, Farecla, Standox...).
-- Standox (u toku): korisnica dobila 7 promptova po obliku i boji talasa. Gotovo: K9510 (`standox-k9510-1l.webp`), K9590 (`standox-k9590-1l.webp`).
-  - Čeka slike: 6500 (plavi), 6600 (narandžasti), K9600 (roze + X Xtreme), 4580 (roze, crveni čep), Easy herteri 10-20/20-30/30-40 + Performance herter (0,5 L žuti), U7560 i K9140 (široka limenka, zeleni).
+- Standox (u toku): korisnica dobila 7 promptova po obliku i boji talasa. Gotovo: K9510 (`standox-k9510-1l.webp`), K9590 (`standox-k9590-1l.webp`), 6500 (`standox-6500-1l.webp`, šablon `sablon-standox-1l-plava.webp`, plavi tekst [40,72,155]). Pozadina i proporcije: `python3 _alati/sabloni/ukloni_pozadinu.py SLIKA SABLON 10 [odnos]`.
+  - Čeka slike: 6600 (narandžasti), K9600 (roze + X Xtreme), 4580 (roze, crveni čep), Easy herteri 10-20/20-30/30-40 + Performance herter (0,5 L žuti), U7560 i K9140 (široka limenka, zeleni).
   - `k9510-standox.png` više nije na proizvodu, ali je referenca u promptovima: obrisati kad Standox bude gotov.
   - Pitanja: „7580 Aditiv“ (slika je U7580 Grundierfüller, a Standox aditiv za plastiku je U7590); U7560 boja i pakovanje (bela/siva/crna, obično 3,5 L); broj Performance hertera (za K9590 je VOC Performance Härter 15-30); pakovanje Easy Herter 30-40. Slike stavljati samo tamo gde naziv odgovara.
 
