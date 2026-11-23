@@ -8,6 +8,7 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 
 - **Tekst UVEK savijati po valjku limenke** (korisnica odmah primeti ravan tekst): u spec dodati `"cyl": {"cx": sredina limenke, "r": pola širine tela, "b": [[y1, b1], [y2, b2]]}`. b = koliko je red na samoj ivici limenke viši nego na sredini; meri se na natpisu šablona (npr. „STANDOX · WUPPERTAL · GERMANY“) i na donjoj ivici limenke (alfa). Standox vrednosti su u `standox_slike.py`.
 - Standox slike se prave jednom komandom: `python3 _alati/sabloni/standox_slike.py` (svi natpisi su u toj skripti)
+- 4CR slike isto: `python3 _alati/sabloni/4cr_slike.py` (25 slika; kesa 1155 je ravna i nije u skripti). Savijenost svakog 4CR oblika je u `CYL` u toj skripti.
 - Fontovi: B = LiberationSans-Bold.ttf, R = LiberationSans-Regular.ttf (/usr/share/fonts/truetype/liberation/)
 - `band` = deo slike po kom tekst prati senčenje limenke (obično crna traka)
 - Šabloni imaju providnu pozadinu: limenku meriti po alfa kanalu
