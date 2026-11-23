@@ -41,6 +41,7 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 - 4CR 1155 zaštitna folija (`4cr-kesa-1155.webp`) i 5122 Glass Primer 30 ml (`4cr-flasica-5122.webp`): gotovo.
 - 4CR 0410 (`4cr-flasa-0410.webp`) i 0451-1 (`4cr-limenka-0451-1.webp`, pakovanje 0,5L upisano): gotovo.
 - Slike poslate DOK radim stižu samo kao prikaz u poruci, bez fajla: tada odmah reci korisnici da ih pošalje ponovo.
+- Tekst na limenkama UVEK savijati po valjku (`"cyl"` u sablon_tekst.py). 4CR slike iz ranijih sesija imaju RAVAN tekst: ponuditi da se urade ponovo.
 - ChatGPT NE pravi providnu pozadinu. U promptovima traži „Plain solid light gray background, no shadow, no gradient, no floor“; pozadinu uklanjam ja (flood fill od ivica po jednobojnoj boji, pa blago omekšati alfa ivicu).
 - Napomena: 4330 nije u limenci sa poklopcem kao 4185/4215, nego u limenci sa izlivnikom (oblik kao herter 1 L).
 - Korisnica sama bira artikal i šalje šablon. NE pravi šablone sam i ne piši promptove dok ne kaže za koji artikal.

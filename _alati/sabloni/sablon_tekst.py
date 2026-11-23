@@ -38,10 +38,43 @@ def text_layer(size, lines, sx=0.92, scale=3):
     return big.resize((W, H), Image.LANCZOS)
 
 
+def cylinder(layer, cyl):
+    """Savija ravan tekst po valjku limenke: red je povijen (krajevi viši od sredine), slova ka ivicama uža.
+    cyl = {"cx": sredina limenke, "r": poluprečnik (pola širine tela), "b": [[y1, b1], [y2, b2]]}
+    b = koliko je red na samoj ivici limenke viši nego na sredini; između y1 i y2 raste ravnomerno."""
+    A = np.asarray(layer).astype(float)
+    H, W = A.shape[:2]
+    pre = A.copy()
+    pre[..., :3] *= A[..., 3:4] / 255.0  # premultiplied alfa, bez tamnih ivica
+    cx, R = float(cyl['cx']), float(cyl['r'])
+    (y1, b1), (y2, b2) = cyl['b']
+    ys, xs = np.mgrid[0:H, 0:W].astype(float)
+    s = np.clip((xs - cx) / R, -0.999, 0.999)
+    th = np.arcsin(s)
+    u = cx + R * th                     # ravna x koordinata
+    bb = b1 + (ys - y1) * (b2 - b1) / (y2 - y1)
+    v = ys + bb * (1 - np.cos(th))      # ravna y koordinata
+    x0 = np.floor(u).astype(int); y0 = np.floor(v).astype(int)
+    fx = (u - x0)[..., None]; fy = (v - y0)[..., None]
+    def px(yy, xx):
+        ok = (xx >= 0) & (xx < W) & (yy >= 0) & (yy < H)
+        out = np.zeros(xx.shape + (4,))
+        out[ok] = pre[yy[ok], xx[ok]]
+        return out
+    res = (px(y0, x0) * (1 - fx) * (1 - fy) + px(y0, x0 + 1) * fx * (1 - fy) +
+           px(y0 + 1, x0) * (1 - fx) * fy + px(y0 + 1, x0 + 1) * fx * fy)
+    res[np.abs(xs - cx) >= R] = 0
+    alpha = res[..., 3:4]
+    res[..., :3] = np.where(alpha > 0, res[..., :3] * 255.0 / np.maximum(alpha, 1e-6), 0)
+    return Image.fromarray(np.clip(res, 0, 255).astype(np.uint8), 'RGBA')
+
+
 def main():
     template, out, spec = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])
     base = Image.open(template).convert('RGBA')
     layer = text_layer(base.size, [tuple(l) for l in spec['lines']])
+    if spec.get('cyl'):
+        layer = cylinder(layer, spec['cyl'])
     # tekst prati senčenje limenke: na tamnijim delovima malo tamniji
     a = np.asarray(layer).astype(float)
     if spec.get('shade', True):
