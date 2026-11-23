@@ -5,6 +5,7 @@ Sajt prodavnice auto-boja i opreme „Supreme & Pro“ (Podgorica). Statični HT
 ## Komunikacija sa korisnikom
 - Korisniku piši ISKLJUČIVO srpski, ekavicom. Bez jekavice i bez hrvatskih reči.
 - Kad pita za kod: napiši tačno koju liniju da nađe, šta na njoj piše i čime da je zameni.
+- Kad NE pita za kod: ne piši joj kod ni „nađi/zameni“ (pomisli da ona treba da menja). Samo kratko reci šta je urađeno.
 - Tekst NA SAJTU je na crnogorskom (ijekavica). `_alati/cg.py` prevodi tekst stranica.
 
 ## Posle svake izmene (bez pitanja)
