@@ -56,6 +56,7 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 - 4CR čeka šablone:
   - limenka 1 L: `4185-filler-4cr` (1L, siva i crna), `4215-2k-hs-filer-4-1-bijeli-4cr`, `4330-1k-prajmer-za-plastiku-4cr`
   - limenka 4 L: `4185-filler-4cr` (4L, siva i crna), `4200-hs-2k-filer-4-1-svijetlo-sivi-4cr`, `4205-2k-hs-filer-4-1-tamno-sivi-4cr` (3,5L)
+- Sprint kitovi gotovi: `sprint-kit-s99.webp` (1,35 kg, sa stare fotografije), `-sc9` (SPS Creamy Putty Yellow, 2 kg), `-p50` (2,5 kg). Pitanje: SC9 se na sajtu zove „Plastični kit“ sa opisom za pocinkovani lim, a na etiketi je „SPS Creamy Putty Yellow“.
 - Posle 4CR: ostali proizvođači (Master, Sprint, Mirka, 3M, Ranal, CRS, Farecla, Standox...).
 - Standox (u toku). Limenke 1 L su GOTOVE i prave se BEZ ChatGPT-a: zeleni šablon + `promeni_boju.py` (vidi UPUTSTVO.md):
   - K9510, K9590 (zelena), 6500 (plava), 6600 (narandžasta), K9600 (roze), 4580 (roze, crveni čep) → `standox-<broj>-1l.webp`

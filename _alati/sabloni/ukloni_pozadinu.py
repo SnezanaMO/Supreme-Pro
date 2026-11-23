@@ -3,6 +3,7 @@ import sys, numpy as np
 from PIL import Image, ImageFilter
 src, out, tol = sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 12
 ratio = float(sys.argv[4]) if len(sys.argv) > 4 else 0  # 0 = zadrži odnos
+maxw = int(sys.argv[5]) if len(sys.argv) > 5 else 1200  # najveća širina limenke
 im = Image.open(src).convert('RGBA'); a = np.asarray(im).astype(int)
 H, W = a.shape[:2]
 edge = np.concatenate([a[0, :, :3], a[-1, :, :3], a[:, 0, :3], a[:, -1, :3]])
@@ -25,7 +26,7 @@ can = img.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
 w, h = can.size
 r = ratio if ratio else h / w
 Hc = 1190; Wc = round(Hc / r)
-if Wc > 1200: Wc = 1200; Hc = round(Wc * r)
+if Wc > maxw: Wc = maxw; Hc = round(Wc * r)
 can = can.resize((Wc, Hc), Image.LANCZOS)
 res = Image.new('RGBA', (1254, 1254), (0, 0, 0, 0)); res.alpha_composite(can, (627 - Wc // 2, 1218 - Hc))
 res.save(out, 'WEBP', lossless=True)
