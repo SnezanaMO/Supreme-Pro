@@ -1,10 +1,7 @@
-# Pravi _alati/proizvodi.xlsx iz scripts/products.js: spisak proizvoda sa sličicom, oznakom slike i cijenom.
+# Pravi _alati/proizvodi.xlsx iz scripts/products.js: spisak proizvoda, oznaka da li ima sliku i cijena.
 # Pokretanje: python3 _alati/napravi_excel.py
-import io, json, os, re, datetime
-from PIL import Image as PILImage
+import json, os, re, datetime
 from openpyxl import Workbook
-from openpyxl.drawing.image import Image as XLImage
-from openpyxl.drawing.spreadsheet_drawing import TwoCellAnchor, AnchorMarker
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.utils import get_column_letter
@@ -30,60 +27,24 @@ CATS = js_object('SP_CATEGORIES')
 FONT = 'Arial'
 GRID = Side(style='thin', color='D9DCE1')
 BORDER = Border(left=GRID, right=GRID, top=GRID, bottom=GRID)
-HEAD_FILL = PatternFill('solid', fgColor='1F2A37')
 INPUT_FILL = PatternFill('solid', fgColor='FFF2B3')
 GREY = '6B7280'
 PRICE_FMT = '#,##0.00 "€"'
-THUMB = 76   # sličica u px
-ROW_H = 62   # visina reda u pt
-
-_cache = {}
-
-
-def thumb(path):
-    if path not in _cache:
-        im = PILImage.open(os.path.join(ROOT, path)).convert('RGBA')
-        bg = PILImage.new('RGBA', im.size, (255, 255, 255, 255))
-        bg.alpha_composite(im)
-        im = bg.convert('RGB')
-        bbox = PILImage.eval(im, lambda v: 255 - v).getbbox()
-        if bbox:
-            im = im.crop(bbox)
-        im.thumbnail((THUMB, THUMB), PILImage.LANCZOS)
-        canvas = PILImage.new('RGB', (THUMB, THUMB), (255, 255, 255))
-        canvas.paste(im, ((THUMB - im.size[0]) // 2, (THUMB - im.size[1]) // 2))
-        buf = io.BytesIO()
-        canvas.save(buf, 'PNG', optimize=True)
-        _cache[path] = buf.getvalue()
-    return io.BytesIO(_cache[path])
-
-
-def place_image(ws, path, row, col):
-    img = XLImage(thumb(path))
-    img.width = img.height = THUMB
-    off = 4 * 9525  # slika se pomjera i sakriva zajedno sa redom (filter, sortiranje)
-    img.anchor = TwoCellAnchor(editAs='twoCell',
-                               _from=AnchorMarker(col=col - 1, colOff=off, row=row - 1, rowOff=off),
-                               to=AnchorMarker(col=col - 1, colOff=off + THUMB * 9525, row=row - 1, rowOff=off + THUMB * 9525))
-    ws.add_image(img)
-
 
 brand_label = lambda k: BRANDS.get(k, k)
 order = {p['id']: i for i, p in enumerate(products)}
 products_sorted = sorted(products, key=lambda p: (p['brand'] == 'ostalo', brand_label(p['brand']).lower(), order[p['id']]))
 
 wb = Workbook()
-wu = wb.active
-wu.title = 'Uputstvo'
-wp = wb.create_sheet('Proizvodi')
+wp = wb.active
+wp.title = 'Proizvodi'
 
-TITLES = ['Slika', 'Proizvođač', 'Naziv', 'Pakovanje', 'Boje', 'Kategorija', 'Ima sliku?',
-          'Cijena (€)', 'Napomena', 'Šifra (ne mijenjati)']
-WIDTHS = [12, 13, 30, 12, 22, 15, 11, 12, 30, 22]
+TITLES = ['Proizvođač', 'Naziv', 'Pakovanje', 'Boje', 'Kategorija', 'Ima sliku?', 'Cijena (€)', 'Napomena', 'Šifra (ne mijenjati)']
+WIDTHS = [13, 34, 12, 24, 15, 11, 12, 30, 30]
 for i, (t, w) in enumerate(zip(TITLES, WIDTHS), 1):
     c = wp.cell(row=1, column=i, value=t)
     c.font = Font(name=FONT, bold=True, color='FFFFFF', size=10)
-    c.fill = HEAD_FILL
+    c.fill = PatternFill('solid', fgColor='1F2A37')
     c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
     c.border = BORDER
     wp.column_dimensions[get_column_letter(i)].width = w
@@ -93,32 +54,28 @@ wp.freeze_panes = 'A2'
 r = 2
 for p in products_sorted:
     for v in p['v']:
-        img = v.get('img') or next((x['img'] for x in p['v'] if x.get('img')), '')
-        vals = [None, brand_label(p['brand']), p['name'], v['size'] or '',
+        has_img = bool(v.get('img') or any(x.get('img') for x in p['v']))
+        vals = [brand_label(p['brand']), p['name'], v['size'] or '',
                 ', '.join(c['n'] for c in p.get('colors', [])), CATS.get(p['cat'], p['cat']),
-                'Ima' if img else 'Nema', v['price'] if v['price'] is not None else 'na upit', None, p['id']]
-        wp.row_dimensions[r].height = ROW_H
+                'Ima' if has_img else 'Nema', v['price'] if v['price'] is not None else 'na upit', None, p['id']]
         for col, val in enumerate(vals, 1):
             c = wp.cell(row=r, column=col, value=val)
             c.border = BORDER
             c.font = Font(name=FONT, size=10)
-            c.alignment = Alignment(vertical='center', wrap_text=True)
-        wp.cell(row=r, column=3).font = Font(name=FONT, size=10, bold=True)
-        wp.cell(row=r, column=7).alignment = Alignment(horizontal='center', vertical='center')
-        pc = wp.cell(row=r, column=8)
+            c.alignment = Alignment(vertical='center')
+        wp.cell(row=r, column=6).alignment = Alignment(horizontal='center', vertical='center')
+        pc = wp.cell(row=r, column=7)
         pc.number_format = PRICE_FMT
         pc.alignment = Alignment(horizontal='right', vertical='center')
-        for col in (8, 9):
-            wp.cell(row=r, column=col).fill = INPUT_FILL
         pc.font = Font(name=FONT, size=10, bold=True, color='0000FF' if v['price'] is not None else GREY,
                        italic=v['price'] is None)
-        wp.cell(row=r, column=10).font = Font(name=FONT, size=8, color=GREY)
-        if img:
-            place_image(wp, img, r, 1)
+        for col in (7, 8):
+            wp.cell(row=r, column=col).fill = INPUT_FILL
+        wp.cell(row=r, column=9).font = Font(name=FONT, size=8, color=GREY)
         r += 1
 LAST = r - 1
 wp.auto_filter.ref = f'A1:{get_column_letter(len(TITLES))}{LAST}'
-rng = f'G2:G{LAST}'
+rng = f'F2:F{LAST}'
 wp.conditional_formatting.add(rng, CellIsRule(operator='equal', formula=['"Nema"'],
                               fill=PatternFill('solid', fgColor='FFC7CE'), font=Font(name=FONT, color='9C0006', bold=True)))
 wp.conditional_formatting.add(rng, CellIsRule(operator='equal', formula=['"Ima"'],
@@ -130,6 +87,7 @@ wp.sheet_properties.pageSetUpPr.fitToPage = True
 wp.print_title_rows = '1:1'
 
 # Uputstvo
+wu = wb.create_sheet('Uputstvo')
 wu.sheet_view.showGridLines = False
 wu.column_dimensions['A'].width = 40
 wu.column_dimensions['B'].width = 10
@@ -144,9 +102,9 @@ def put(cell, val, **f):
 
 put('A1', 'Supreme & Pro — proizvodi sa sajta', size=16, bold=True)
 put('A2', 'Stanje na dan ' + datetime.date.today().strftime('%d.%m.%Y.'), color=GREY)
-rows = [('Ukupno redova', f'=COUNTA(Proizvodi!J2:J{LAST})'),
-        ('Bez slike', f'=COUNTIF(Proizvodi!G2:G{LAST},"Nema")'),
-        ('Bez cijene (na upit)', f'=COUNTIF(Proizvodi!H2:H{LAST},"na upit")')]
+rows = [('Ukupno redova', f'=COUNTA(Proizvodi!I2:I{LAST})'),
+        ('Bez slike', f'=COUNTIF(Proizvodi!F2:F{LAST},"Nema")'),
+        ('Bez cijene (na upit)', f'=COUNTIF(Proizvodi!G2:G{LAST},"na upit")')]
 for i, (lab, f) in enumerate(rows, 4):
     put(f'A{i}', lab)
     c = put(f'B{i}', f, bold=True)
@@ -157,7 +115,5 @@ notes = ['Cijenu mijenjate direktno u koloni „Cijena (€)“ (žuto). Samo br
 for i, s in enumerate(notes, 8):
     put(f'A{i}', s)
 
-wb.move_sheet('Proizvodi', offset=-1)
-wb.active = 0
 wb.save(OUT)
 print('sačuvano', OUT, '| redova:', LAST - 1)

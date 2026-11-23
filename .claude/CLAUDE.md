@@ -55,7 +55,7 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 - Posle 4CR: ostali proizvođači (Master, Sprint, Mirka, 3M, Ranal, CRS, Farecla, Standox...).
 
 ## Otvoreno
-- Excel za klijenta: `python3 _alati/napravi_excel.py` pravi `_alati/proizvodi.xlsx` (red = proizvod + pakovanje, sličica, „Ima sliku?“, „Cijena (€)“ koju klijent menja direktno, napomena, šifra). Bez dodatnih kolona i listova (korisnik ne želi „nova cijena“ i slično). Kad se vrati: uneti izmenjene cene u products.js po šifri + pakovanju.
+- Excel za klijenta: `python3 _alati/napravi_excel.py` pravi `_alati/proizvodi.xlsx` (red = proizvod + pakovanje, „Ima sliku?“ samo kao oznaka Ima/Nema, BEZ sličica, „Cijena (€)“ koju klijent menja direktno, napomena, šifra). Bez dodatnih kolona i listova (korisnik ne želi „nova cijena“ i slično). Kad se vrati: uneti izmenjene cene u products.js po šifri + pakovanju.
 - Ponuđena napomena na stranici proizvoda: „Slike proizvoda su ilustrativne. Izgled ambalaže se može razlikovati.“ (čeka odgovor).
 - Pitanja za korisnika: slika GMC628 ili GMC618; Ultra hrom srebrni ili Master sprej za felge; pakovanja za Plastik prajmer, Mat lak, Bazni razrjeđivač.
 - Pre slanja na server: obrisati neiskorišćene slike i dati spisak fajlova za upload.
