@@ -686,41 +686,6 @@ legend {
   color: #8a9098;
 }
 
-.quick-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.quick-links__label {
-  margin-right: 4px;
-  font-family: var(--font-label);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.pill-link {
-  display: inline-flex;
-  align-items: center;
-  height: 36px;
-  padding: 0 14px;
-  border-radius: var(--pill);
-  background: var(--soft);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-2);
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.pill-link:hover {
-  background: var(--red-50);
-  color: var(--red);
-}
-
 .hero__visual {
   position: relative;
   padding: 0 0 28px 28px;
