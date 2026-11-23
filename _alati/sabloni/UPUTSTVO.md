@@ -68,6 +68,14 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - broj: B 90, [24,24,24], y 748, max 420
 - naziv: B 54, y 870 · podnaslov: R 36, y 918 · engleski: R 27, [180,180,180], y 962 · pakovanje: B 54, y 1060
 
+**sablon-standox-1l-zelena.webp** (Standox 1 L, beli čep, zeleni talas: K9510, K9590) — "shade": false, x 627
+- ChatGPT je dao višu limenku i sliku 1024x1536: iseći, svesti na odnos visina/širina 1,78 (kao zvanična Standox slika), visina 1190, dno na y 1218
+- Standox logo do y 511; zeleni talas počinje na sredini y 841, desno (x 850) već y 741; Axalta x 858–930, y 1042–1136
+- STANDOCRYL: B 50, [118,170,30], y 575–580 · drugi red (npr. VOC-EASY-KLARLACK): B 40, zelena, y 622–628
+- sivi prevodi: R 34, [120,125,130], redovi na ~38 px (do y ~745, desno ne preko talasa)
+- broj: B 135, [28,28,28], y 1035, x 600 (levo od Axalta loga), max 380
+- Pakovanje se NE piše (zvanične Standox etikete ga nemaju na prednjoj strani)
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
