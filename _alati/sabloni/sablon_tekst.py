@@ -18,6 +18,7 @@ def text_layer(size, lines, sx=0.92, scale=3):
     for line in lines:
         txt, fpath, px, color, cy, cx = line[:6]
         maxw = line[6] if len(line) > 6 else None  # najveća širina u px; duži tekst se smanji
+        sxl = line[7] if len(line) > 7 else sx  # širenje/sužavanje slova za ovaj red (podrazumevano 0.92)
         if not txt:
             continue
         f = font(fpath, px * scale)
@@ -27,7 +28,7 @@ def text_layer(size, lines, sx=0.92, scale=3):
         tw, th = bb[2] - bb[0], bb[3] - bb[1]
         d.text((0, px * scale * 1.5), txt, font=f, fill=tuple(color) + (255,), anchor='ls')
         tmp = tmp.crop(tmp.getbbox())
-        tmp = tmp.resize((max(1, int(tmp.size[0] * sx)), tmp.size[1]), Image.LANCZOS)  # malo uže, kao 4CR slova
+        tmp = tmp.resize((max(1, int(tmp.size[0] * sxl)), tmp.size[1]), Image.LANCZOS)  # malo uže, kao 4CR slova
         if maxw and tmp.size[0] > maxw * scale:
             k = maxw * scale / tmp.size[0]
             tmp = tmp.resize((int(tmp.size[0] * k), max(1, int(tmp.size[1] * k))), Image.LANCZOS)

@@ -68,13 +68,19 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - broj: B 90, [24,24,24], y 748, max 420
 - naziv: B 54, y 870 · podnaslov: R 36, y 918 · engleski: R 27, [180,180,180], y 962 · pakovanje: B 54, y 1060
 
-**sablon-standox-1l-zelena.webp** (Standox 1 L, beli čep, zeleni talas: K9510, K9590) — "shade": false, x 627
-- ChatGPT je dao višu limenku i sliku 1024x1536: iseći, svesti na odnos visina/širina 1,78 (kao zvanična Standox slika), visina 1190, dno na y 1218
-- Standox logo do y 511; zeleni talas počinje na sredini y 841, desno (x 850) već y 741; Axalta x 858–930, y 1042–1136
-- STANDOCRYL: B 50, [118,170,30], y 575–580 · drugi red (npr. VOC-EASY-KLARLACK): B 40, zelena, y 622–628
-- sivi prevodi: R 34, [120,125,130], redovi na ~38 px (do y ~745, desno ne preko talasa)
-- broj: B 135, [28,28,28], y 1035, x 600 (levo od Axalta loga), max 380
+**Standox limenka 1 L (sve boje iz JEDNOG zelenog šablona)** — `sablon-standox-1l-zelena.webp`
+- Druge boje talasa pravi `promeni_boju.py` (zadržava senke i odsjaje), ne ChatGPT:
+  - plava (6500): `python3 promeni_boju.py sablon-standox-1l-zelena.webp sablon-standox-1l-plava.webp "20,85,175" "90,128,195" "186,203,238"`
+  - narandžasta (6600): `"236,110,30" "243,150,80" "250,205,165"` → `sablon-standox-1l-narandzasta.webp`
+  - roze-crvena (Xtreme: K9600, 4580): `"205,15,65" "220,70,110" "240,165,185"` → `sablon-standox-1l-roze.webp`; za hertere crveni čep: `sablon-standox-1l-roze-crveni-cep.webp`
+- SAV tekst centriran na x 633 (sredina Standox loga, ne limenke!), "shade": false
+- naziv (1. red): B 46–50, boja talasa za tekst: zelena [118,170,30], plava [40,72,155], narandžasta [214,100,30], roze [200,20,70]; y 572–580
+- 2. i 3. red naziva: B 40 (ili B 36 za duge), y ~617 i ~660
+- prevodi: R 32–34, [120,125,130], redovi na ~38–40 px; desno ne preko talasa (talas na x 850 počinje na y 741)
+- broj: `/usr/share/fonts/opentype/inter/InterDisplay-Black.otf`, 93 px, [28,28,28], y 1021, x 633, max 340, širina slova 1.05 (8. element reda)
 - Pakovanje se NE piše (zvanične Standox etikete ga nemaju na prednjoj strani)
+- ChatGPT je zeleni šablon dao kao 1024x1536 sa višom limenkom: isečeno i svedeno na odnos 1,78 (kao zvanična Standox slika), visina 1190, dno y 1218
+- Alati: `ukloni_pozadinu.py SLIKA IZLAZ [prag] [odnos]` (jednobojna pozadina → providna, kvadrat 1254); `sablon_tekst.py` (8. element reda = širina slova)
 
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
