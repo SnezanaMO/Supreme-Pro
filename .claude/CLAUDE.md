@@ -58,6 +58,8 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
   - limenka 4 L: `4185-filler-4cr` (4L, siva i crna), `4200-hs-2k-filer-4-1-svijetlo-sivi-4cr`, `4205-2k-hs-filer-4-1-tamno-sivi-4cr` (3,5L)
 - Sprint kitovi gotovi: `sprint-kit-s99.webp` (1,35 kg, sa stare fotografije), `-sc9` (SPS Creamy Putty Yellow, 2 kg), `-p50` (2,5 kg). SC9 preimenovan po etiketi u „SC9 SPS kremasti kit žuti“.
 - CRS (Car Refinish System): „Plastični kit“ preimenovan po etiketi u „Uni Soft-Plus 2K poliesterski kit“ (1000 ml + 40 g BPO). Bez slike: bumper sprej (crna, antracit; na sajtu „sprej 1L“, proveriti da nije limenka), 1K špric kit sprej, cjediljka, krpe, posude, zaštitni papir. CRS bumper sprej NEMA sliku među postojećim slikama.
+- Sprejevi sa fotografija iz radnje (korisnica, 23.11.): uneti na sajt. Novi: CRS 1K Rapid Filler High-Built & Edge, CRS 1K Clear Coat, Ranal Wheel Rim Paint srebrni, HB Body Texture Bumper Paint crni (novi brend `hb-body`). Izmenjeni: CRS Bumper Paint 700 (400 ml; siva, antracit, crna), Master DichemSpray crni, Master DichemSpray za felge srebrni 920, Kenda i Ultra 400 ml. „1K Špric kit sprej“ CRS ostaje kakav je (korisnica ne zna da li je isto što i Rapid Filler). Čeka se ceo spisak artikala od radnje.
+- Fotografije iz radnje (images/25–35 u sesiji) nisu sačuvane u projektu; slike za ove sprejeve još nisu napravljene.
 - Posle 4CR: ostali proizvođači (Master, Sprint, Mirka, 3M, Ranal, CRS, Farecla, Standox...).
 - Standox (u toku). Limenke 1 L su GOTOVE i prave se BEZ ChatGPT-a: zeleni šablon + `promeni_boju.py` (vidi UPUTSTVO.md):
   - K9510, K9590 (zelena), 6500 (plava), 6600 (narandžasta), K9600 (roze), 4580 (roze, crveni čep) → `standox-<broj>-1l.webp`
