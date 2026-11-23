@@ -2,6 +2,8 @@
 
 Prazan šablon (pravi ga ChatGPT: isti ugao i svetlo, samo logo proizvođača) + upis teksta alatom `sablon_tekst.py`.
 
+ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid light gray background, no shadow, no gradient, no floor“), pa pozadinu ukloniti ovde (flood fill od ivica, prag po razlici od boje pozadine, GaussianBlur 0.6–0.8 na alfa kanalu).
+
     python3 sablon_tekst.py SABLON IZLAZ '{"lines":[[tekst, font, px, [r,g,b], centar_y, centar_x, (max_sirina)], ...], "band":[y0, y1]}'
 
 - Fontovi: B = LiberationSans-Bold.ttf, R = LiberationSans-Regular.ttf (/usr/share/fonts/truetype/liberation/)
