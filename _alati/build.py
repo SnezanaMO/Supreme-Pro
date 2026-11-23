@@ -2,7 +2,7 @@
 import sys, os, re
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS_V = "20261122b"
+CSS_V = "20261123a"
 JS_V = "20261122c"
 
 def svg(paths, size=18, sw="1.8", cls=""):
@@ -376,13 +376,6 @@ index_main = f"""
               <input id="hero-pretraga" name="q" type="search" maxlength="60" data-guard="search" placeholder="Pretražite proizvode" autocomplete="off" />
               <button class="btn btn--red btn--sm" type="submit">Traži</button>
             </form>
-            <div class="quick-links">
-              <span class="quick-links__label">Često traženo</span>
-              <a class="pill-link" href="proizvodi.html?kategorija=lak">Lakovi</a>
-              <a class="pill-link" href="proizvodi.html?kategorija=herter">Herteri</a>
-              <a class="pill-link" href="proizvodi.html?kategorija=brus%20papir">Brusni papir</a>
-              <a class="pill-link" href="proizvodi.html?kategorija=polir%20pasta">Polir paste</a>
-            </div>
           </div>
 
           <div class="hero__visual">
