@@ -4,6 +4,7 @@ import json, subprocess
 
 B = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
 BI = '/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf'
+R = '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
 S = '_alati/sabloni/'
 OUT = 'images/proizvodi/'
 K = [22, 24, 22]          # crni tekst kao na pravim Master etiketama
@@ -74,7 +75,56 @@ def body(code, name, it, fr):
         ["KG. 1", B, 26, W, 1038, XB],
     ]
 
+from PIL import ImageFont
+IR = '/usr/share/fonts/opentype/inter/Inter-Regular.otf'
+IB = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'
+IBI = '/usr/share/fonts/opentype/inter/Inter-BoldItalic.otf'
+def sirina(txt, fnt, px, sx=0.92):
+    return ImageFont.truetype(fnt, px).getlength(txt) * sx
+def sx_za(txt, fnt, px, w):  # suženje slova da red bude tačno širine w
+    return min(0.92, w / ImageFont.truetype(fnt, px).getlength(txt))
+
+# MP 400 (bočica 30 ml): beli tekst na zelenom + bela nalepnica DICHEM, savijeno; sredina x 626
+XM = 626
+CYL_M = {"cx": 626.4, "r": 247.4, "b": [[700, 29], [1217, 67]]}
+GD = [0, 140, 70]; RD = [210, 30, 40]
+MP400 = [
+    ["MP 400", B, 56, W, 928, XM, 380],
+    ["Primer for Glass, Metal and Plastic", B, 24, W, 972, XM, 430],
+    ["__PRAVOUGAONIK__", '', 74, [246, 246, 246], 1042, XM, 420, 6],
+    ["DICHEM", B, 34, GD, 1028, 515, 180],
+    ["www.dichemitaly.com", B, 15, RD, 1021, 718, 190],
+    ["dichem@dichem.it", B, 15, GD, 1040, 718, 190],
+    ["Via Masullo II Trav. Privata - 80010 Quarto (Napoli)", R, 12, [30, 30, 30], 1066, XM, 400],
+]
+
+# Master Remover 750 ml: tekst poravnat levo kao na etiketi, savijen; levo x 373
+XR = 373; NV = [32, 55, 125]; TK = [35, 35, 45]; WR = 583
+CYL_R = {"cx": 626.8, "r": 396.7, "b": [[228, 18], [1217, 77]]}
+d1 = "Semi-fluid ready-to-use liquid, indicated for the removal of grease, sludge and"
+d2 = "carbonized dirt deposits from metal surfaces."
+s1 = sx_za(d1, IR, 18, WR)
+def zastava_red(code, y, bold, reg):
+    xb = XR + 26
+    wb = sirina(bold, IB, 16, s1)
+    return [["__ZASTAVA__", code, 12, [0, 0, 0], y - 5, XR, 18],
+            [bold, IB, 16, TK, y, xb, None, s1, 'l'],
+            [reg, IR, 16, TK, y, xb + wb + 5, None, s1, 'l']]
+REMOVER = [
+    ["MASTER REMOVER", IR, 64, NV, 763, XR, None, sx_za("MASTER REMOVER", IR, 64, 577), 'l'],
+    [d1, IR, 18, TK, 811, XR, None, s1, 'l'],
+    [d2, IR, 18, TK, 835, XR, None, s1, 'l'],
+] + zastava_red('it', 906, "Intruzioni per l'uso:", "Consultare scheda tecnica") \
+  + zastava_red('uk', 935, "Instructions for use:", "See technical data sheet") \
+  + zastava_red('fr', 961, "Mode d'emploi:", "Voir fiche technique") + [
+    ["PROFESSIONAL USE ONLY", IBI, 16, TK, 991, XR, None, s1, 'l'],
+    ["750ml", IB, 76, [20, 20, 22], 1083, XR, None, 0.92, 'l'],
+    ["\u212e", IR, 76, [20, 20, 22], 1083, XR + sirina("750ml", IB, 76) + 22, None, 0.92, 'l'],
+]
+
 JOBS = [
+    ('sablon-master-bocica-mp400.webp', 'master-mp400-30ml.webp', CYL_M, MP400),
+    ('sablon-master-remover-750ml.webp', 'master-remover-750ml.webp', CYL_R, REMOVER),
     ('sablon-master-body-sivi-cep.webp', 'master-body-grey-1kg.webp', CYL_B, body("COD. 34.300N/1KG", "BODY GREY", "ANTIROMBO GRIGIO", "ANTIGRAVILLON GRIS")),
     ('sablon-master-body-crni-cep.webp', 'master-body-black-1kg.webp', CYL_B, body("COD. 34.100N/1KG", "BODY BLACK", "ANTIROMBO NERO", "ANTIGRAVILLON NOIR")),
     ('sablon-master-kofa-4l.webp', 'master-converter-80-4l.webp', CYL_K, CONVERTER),

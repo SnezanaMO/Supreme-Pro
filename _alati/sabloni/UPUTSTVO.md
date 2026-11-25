@@ -95,6 +95,8 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - `sablon-master-1l-visoka-plavi-cep.webp`: visoka okrugla 1 L (Diacril bez teksta), tekst savijen: cyl cx 626.5, r 219.5, b [[830,28],[1225,49]]
 - tekst crn [22,24,22] kao na etiketi; tanke linije između jezika: red `["__LINIJA__", "", debljina, boja, y, x, dužina]`
 - NE pisati UFI, PROD.DATE, BATCH (menjaju se po seriji)
+- sablon_tekst.py dodatno: `["__PRAVOUGAONIK__", "", visina, boja, y, x, širina, zaobljenje]`, `["__ZASTAVA__", "it"|"uk"|"fr", visina, _, y, x_levo, širina]`, levo poravnanje: 9. element "l" (y je osnovna linija slova; za red sa podebljanim i običnim delom)
+- `sablon-master-kofa-4l.webp`, `sablon-master-body-{sivi,crni}-cep.webp`, `sablon-master-bocica-mp400.webp`, `sablon-master-remover-750ml.webp`: pozadina ChatGPT slika nije jednobojna (senka, prelaz) → isečeno po izmerenim ivicama (redovi + kriva dna), ne flood fill
 
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).

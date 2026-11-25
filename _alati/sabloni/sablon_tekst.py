@@ -25,6 +25,38 @@ def text_layer(size, lines, sx=0.92, scale=3):
             ln = Image.new('RGBA', (int(line[6] * scale), max(1, int(px * scale))), tuple(color) + (255,))
             big.alpha_composite(ln, (int(cx * scale - ln.size[0] / 2), int(cy * scale - ln.size[1] / 2)))
             continue
+        if txt == '__PRAVOUGAONIK__':  # [__PRAVOUGAONIK__, '', visina, boja, y, x, širina, (zaobljenje)]
+            w_, h_ = int(line[6] * scale), int(px * scale)
+            rr = int((line[7] if len(line) > 7 else 0) * scale)
+            box = Image.new('RGBA', (w_, h_), (0, 0, 0, 0))
+            ImageDraw.Draw(box).rounded_rectangle((0, 0, w_ - 1, h_ - 1), rr, fill=tuple(color) + (255,))
+            big.alpha_composite(box, (int(cx * scale - w_ / 2), int(cy * scale - h_ / 2)))
+            continue
+        if txt == '__ZASTAVA__':  # [__ZASTAVA__, 'it'|'fr'|'uk', visina, _, y, x_levo, širina]
+            w_, h_ = int(line[6] * scale), int(px * scale)
+            fl = Image.new('RGBA', (w_, h_), (0, 0, 0, 0)); dd = ImageDraw.Draw(fl)
+            if fpath in ('it', 'fr'):
+                cols = [(0, 146, 70), (255, 255, 255), (206, 43, 55)] if fpath == 'it' else [(0, 85, 164), (255, 255, 255), (239, 65, 53)]
+                for i, c_ in enumerate(cols):
+                    dd.rectangle((i * w_ // 3, 0, (i + 1) * w_ // 3, h_), fill=c_ + (255,))
+            else:  # uk, pojednostavljeno
+                dd.rectangle((0, 0, w_, h_), fill=(1, 33, 105, 255))
+                t1 = max(1, h_ // 5)
+                dd.line((0, 0, w_, h_), fill=(255, 255, 255, 255), width=t1); dd.line((0, h_, w_, 0), fill=(255, 255, 255, 255), width=t1)
+                dd.line((0, 0, w_, h_), fill=(200, 16, 46, 255), width=max(1, t1 // 2)); dd.line((0, h_, w_, 0), fill=(200, 16, 46, 255), width=max(1, t1 // 2))
+                dd.rectangle((w_ // 2 - t1, 0, w_ // 2 + t1, h_), fill=(255, 255, 255, 255)); dd.rectangle((0, h_ // 2 - t1, w_, h_ // 2 + t1), fill=(255, 255, 255, 255))
+                dd.rectangle((w_ // 2 - t1 // 2, 0, w_ // 2 + t1 // 2, h_), fill=(200, 16, 46, 255)); dd.rectangle((0, h_ // 2 - t1 // 2, w_, h_ // 2 + t1 // 2), fill=(200, 16, 46, 255))
+            big.alpha_composite(fl, (int(cx * scale), int(cy * scale - h_ / 2)))
+            continue
+        if len(line) > 8 and line[8] == 'l':  # poravnato levo, y = osnovna linija slova (više delova u istom redu)
+            f = font(fpath, px * scale)
+            tmp = Image.new('RGBA', (W * scale, px * scale * 2), (0, 0, 0, 0))
+            ImageDraw.Draw(tmp).text((0, px * scale * 1.5), txt, font=f, fill=tuple(color) + (255,), anchor='ls')
+            bx = tmp.getbbox()
+            tmp = tmp.crop((0, 0, bx[2], tmp.size[1]))
+            tmp = tmp.resize((max(1, int(tmp.size[0] * sxl)), tmp.size[1]), Image.LANCZOS)
+            big.alpha_composite(tmp, (int(cx * scale), int(cy * scale - px * scale * 1.5)))
+            continue
         f = font(fpath, px * scale)
         tmp = Image.new('RGBA', (W * scale, px * scale * 2), (0, 0, 0, 0))
         d = ImageDraw.Draw(tmp)
