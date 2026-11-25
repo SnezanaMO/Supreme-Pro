@@ -125,6 +125,11 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - nalepnica se crta cela (232 x 357, bez bar-koda 232 x 292), vrh y 70, sredina x 626; savijeno cyl cx 626, r 160, b [[60,17],[1217,50]]; senka po svetlini rolne (0,80–1,0)
 - EAN-13 se crta iz broja (funkcija `ean13`, proverava kontrolnu cifru)
 
+**Brusni papiri: raspa trake i vodobrusni listovi** — `python3 _alati/sabloni/brusni_papiri_slike.py`
+- šabloni: `sablon-raspa-3m.webp` (traka x 503–750, y 14–1238), `sablon-raspa-rupe-redovi.webp` (x 489–764, y 17–1236), `sablon-list-vodobrusni.webp` (list x 151–1102, y 34–1219); pozadina i rupe providne (sve što je boje pozadine)
+- pečati sa fotografije: `pecat(foto, okvir, skala)` pravi masku tamnog mastila (buldog, WARNING, MIRKA logo sa `radnja-57.jpg`)
+- prebojavanje lista/trake: `prebojaj()` (ista tekstura, nova boja), kao kod diskova
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
