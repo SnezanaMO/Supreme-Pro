@@ -7,6 +7,9 @@ Sajt prodavnice auto-boja i opreme „Supreme & Pro“ (Podgorica). Statični HT
 - Kad pita za kod: napiši tačno koju liniju da nađe, šta na njoj piše i čime da je zameni.
 - Kad NE pita za kod: ne piši joj kod ni „nađi/zameni“ (pomisli da ona treba da menja). Samo kratko reci šta je urađeno.
 - Tekst NA SAJTU je na crnogorskom (ijekavica). `_alati/cg.py` prevodi tekst stranica.
+- Kad nešto treba da podešava ili proverava (konzole, server, hosting): KORAK PO KORAK, jedan korak pa čekaj njen odgovor, ne 10 koraka unapred.
+- NIKAD ne pristupaj drugim uređajima ni serverima sa njenog računara; za server samo napiši komande koje ona sama pokreće.
+- Odgovori kratko: šta je urađeno + link pregleda. Bez objašnjavanja koraka rada.
 
 ## Posle svake izmene (bez pitanja)
 1. Commit, pa push na radnu granu I na `main`.
@@ -14,6 +17,20 @@ Sajt prodavnice auto-boja i opreme „Supreme & Pro“ (Podgorica). Statični HT
    - `python3 _alati/preview_build.py <fascikla>` pa Artifact publish: `file_path` = `<fascikla>/index.html`, `root` = `<fascikla>`, `files` = `scripts/products.js` i nove slike `img/<ime>`.
 3. Korisniku uvek pošalji link pregleda (gleda sajt na telefonu).
 - Ako stari pregled javlja „not found“ (sesija sa drugim alatima): drugi pregled je https://claude.ai/artifact/DZtvSNdndqRfepJvZXc9TW (slug `65c57654-0a01-4300-bab5-0caf84afe539`), objavljen sa `publish_files` (sve iz fascikle, `as` = putanja u fascikli). Taj alat traži `index.html` sa `<!DOCTYPE html>`: pokrenuti preview_build tako da za index NE skida zaglavlje (blok `if p == 'index.html':`).
+
+## Sajt ukratko
+- Strane: `index.html` (naslovna: pretraga, kategorije kao pločice 4 x 2, traka proizvođača, brojke 200+ proizvoda / 15+ proizvođača / 20+ godina / 2000+ kupaca), `proizvodi.html` (katalog: kategorija, proizvođač, pretraga, sortiranje, „prikaži još“), `proizvod.html?id=...` (izbor pakovanja i boje, količina, „Pošalji upit“), `boja-po-uzorku.html` (forma, telefon obavezan), `o-nama.html`, `kontakt.html` (forma: obavezni samo ime i telefon, napomena da ostave e-mail).
+- Izgled: svetla tema, font Manrope (Google Fonts), podnožje u jednom redu, proizvođači kao tanka traka. Prave fotografije radnje: spolja (Kontakt), pult (O nama), police (naslovna), svaka u 3 veličine.
+- Forme NE šalju poruke (nema servera za slanje): posle provere pokažu „Slanje poruka preko sajta trenutno nije dostupno“ + telefon +382 67 725 776 i info@supremeandpro.me (`main.js`, `form[data-form="upit"]`). Polja imaju zaštitu od nedozvoljenih znakova (`data-guard`), telefon samo cifre i + na početku. Zaglavlje ima CSP zaštitu (u build.py).
+- Deljenje linka (Viber, WhatsApp, Facebook): og:image sa logom, og:url na supremeandpro.me.
+- Proizvodi (25.11.): 240 kartica, 26 proizvođača (najviše Master 39, 4CR 35, Sprint 22, Mirka 20), 44 kartice još bez slike. Boje mogu imati posebnu cenu; trake, 4185/4190 i Bumper Paint 700 su jedna kartica sa izborom.
+
+## Istorija rada (šta je urađeno)
+- 20.11.: ceo redizajn (svetla tema, nov raspored svih strana, Manrope), sav tekst i nazivi proizvoda na crnogorskom, nova strana O nama, radno vreme po danima.
+- 21.11.: podnožje, traka proizvođača, pločice kategorija, katalog odmah vidljiv, telefon (lupa i meni, filteri, uže polje količine), zaštita polja u formama, prave fotografije radnje u 3 veličine, slika za deljenje linka.
+- 22.11.: 54 nova proizvoda i novi proizvođači, izbor boje i cena po boji; nove slike: Sprint herteri (0,5/1/2,5 L), Master limenke, Sprint Acryfiller, 4CR kitovi/sprejevi/flaše/herteri/kartuša/kesa/flašica, sve trake; šabloni i uputstvo u `_alati`; katalog pamti filtere i mesto u listi.
+- 23.11.: Excel za klijenta (cene); trake kao jedna kartica sa dimenzijama; kartice (pakovanja u jednom redu, ista dugmad); Standox limenke i herteri; tekst na svim slikama savijen po valjku (4CR, Standox, Sprint); sprejevi sa fotografija iz radnje (novi i ispravljeni artikli).
+- 25.11.: Master sa tačnim tekstom sa etiketa (Acrimatt, Diplast, Dimetal, Converter 80, Body, MP 400, Remover, DichemSpray 900/910/920, Tack Rag); 4CR 5400 ceo tekst; diskovi i sunđeri sa fotografija; brusni diskovi iz šablona; CRS sprejevi; nova kartica 4CR posuda 385 ml; CRS Uni Soft-Plus na ChatGPT limenci.
 
 ## Struktura
 - Stranice pravi `python3 _alati/build.py` (zaglavlje, podnožje, meta). Zajedničke delove menjaj u build.py, ne ručno u HTML-u.
@@ -28,6 +45,13 @@ Sajt prodavnice auto-boja i opreme „Supreme & Pro“ (Podgorica). Statični HT
 
 ## Slike proizvoda (šabloni)
 Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
+
+Kako radimo jednu sliku (redom):
+1. Korisnica kaže artikal. Pogledam staru sliku i fotografije iz radnje, proverim natpis i pakovanje na internetu.
+2. Dam joj prompt za ChatGPT (ista ambalaža, isti ugao i svetlo, SAMO logo, „Plain solid light gray background, no shadow, no gradient, no floor“) i tačno koju sliku sa sajta da priloži.
+3. Ona pošalje praznu ambalažu: `ukloni_pozadinu.py` (ili isecanje po ivicama ako pozadina nije jednobojna), šablon sačuvam u `_alati/sabloni/sablon-...webp`.
+4. Izmerim valjak (sredina, poluprečnik, savijenost gore i dole) i upišem tekst skriptom proizvođača (`4cr_slike.py`, `master_slike.py`, `crs_slike.py`, `crs_kit_slike.py`, `standox_slike.py`, `sprint_slike.py`...), uvek savijen po ambalaži. Pogledam rezultat pre objave.
+5. Nova slika u `images/proizvodi/`, `products.js`, obrišem staru sliku, `JS_V` + build, Excel, beleške (ovde i u UPUTSTVO.md), commit/push, pregled, link.
 - Za svakog proizvođača: podeli proizvode po vrsti pakovanja, za svaku vrstu napiši korisniku prompt za ChatGPT (prazan šablon: isti ugao i svetlo, samo logo) i tačno koju postojeću sliku da pošalje kao referencu.
 - Kad korisnik pošalje praznu sliku: sam upiši broj, naziv, podnaslov i pakovanje (`_alati/sabloni/sablon_tekst.py`). Greške sa ChatGPT slike ispravi sam.
 - Natpise i gramaže OBAVEZNO proveri na internetu i pogledaj staru sliku. Ne veruj veličini iz kataloga bez provere.
@@ -59,7 +83,8 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
   - limenka 1 L: `4185-filler-4cr` (1L, siva i crna), `4215-2k-hs-filer-4-1-bijeli-4cr`, `4330-1k-prajmer-za-plastiku-4cr`
   - limenka 4 L: `4185-filler-4cr` (4L, siva i crna), `4200-hs-2k-filer-4-1-svijetlo-sivi-4cr`, `4205-2k-hs-filer-4-1-tamno-sivi-4cr` (3,5L)
 - Sprint kitovi gotovi: `sprint-kit-s99.webp` (1,35 kg, sa stare fotografije), `-sc9` (SPS Creamy Putty Yellow, 2 kg), `-p50` (2,5 kg). SC9 preimenovan po etiketi u „SC9 SPS kremasti kit žuti“.
-- CRS (Car Refinish System): „Plastični kit“ preimenovan po etiketi u „Uni Soft-Plus 2K poliesterski kit“ (1000 ml + 40 g BPO). Slika GOTOVA na ChatGPT limenci (25.11.): `crs-uni-soft-plus-1000ml.webp`, `crs_kit_slike.py` (tekst sa stare slike, i PREMIUM u kosom okviru). To je jedini CRS artikal u ovoj limenci; novi CRS kitovi idu u `JOBS` te skripte. Bez slike: bumper sprej (crna, antracit; na sajtu „sprej 1L“, proveriti da nije limenka), 1K špric kit sprej, cjediljka, krpe, posude, zaštitni papir. CRS bumper sprej NEMA sliku među postojećim slikama.
+- CRS (Car Refinish System): „Plastični kit“ preimenovan po etiketi u „Uni Soft-Plus 2K poliesterski kit“ (1000 ml + 40 g BPO). Slika GOTOVA na ChatGPT limenci (25.11.): `crs-uni-soft-plus-1000ml.webp`, `crs_kit_slike.py` (tekst sa stare slike, i PREMIUM u kosom okviru). To je jedini CRS artikal u ovoj limenci; novi CRS kitovi idu u `JOBS` te skripte.
+  - CRS cediljka 190µ (`cediljka-za-boju-190-crs`, 250 kom, bez slike): 25.11. dat prompt (oblik kao Mirka cediljka `mirka-cediljka.png` + CRS logo sa limenke Uni Soft-Plus, bez drugog teksta). ČEKA praznu sliku; onda upisati „190 MICRON“ ispod loga po krivini papira (ili tačan tekst ako pošalje fotografiju prave CRS cediljke). Ako je mislila na Mirka cediljku 125µ, dati prompt za nju. Bez slike: bumper sprej (crna, antracit; na sajtu „sprej 1L“, proveriti da nije limenka), 1K špric kit sprej, cjediljka, krpe, posude, zaštitni papir. CRS bumper sprej NEMA sliku među postojećim slikama.
 - Sprejevi sa fotografija iz radnje (korisnica, 23.11.): uneti na sajt. Novi: CRS 1K Rapid Filler High-Built & Edge, CRS 1K Clear Coat, Ranal Wheel Rim Paint srebrni, HB Body Texture Bumper Paint crni (novi brend `hb-body`). Izmenjeni: CRS Bumper Paint 700 (400 ml; siva, antracit, crna), Master DichemSpray crni, Master DichemSpray za felge srebrni 920, Kenda i Ultra 400 ml. „1K Špric kit sprej“ CRS ostaje kakav je (korisnica ne zna da li je isto što i Rapid Filler). Čeka se ceo spisak artikala od radnje.
 - Fotografije iz radnje sačuvane u `_alati/fotografije/radnja-25..35.jpg` (ne idu na server). Slike sprejeva su ISEČENE sa tih fotografija (prave fotografije, bez ChatGPT-a): `_alati/sabloni/izrez_sprej.py` + mere u `izrez_sprej_mere.json` (ivice valjka po redovima, elipsa vrha i dna), pa blaga ispravka bele boje i osvetljenja. Gotovo: CRS Rapid Filler, Bumper Paint 700 siva/antracit (crna bez slike, prikazuje sivu), CRS 1K Clear Coat, Master DichemSpray crni i felge 920, Ranal Wheel Rim, HB Body. Kenda i Ultra imaju stare slike (fotografije 34/35 su iskošene, nisu korišćene).
 - Internet: iz sesije se NE mogu preuzimati slike (proxy blokira sve sajtove osim pretrage). Na internetu nema zvaničnih slika za CRS, Ranal, Ultra, Kenda (samo slične tuđe).
@@ -69,7 +94,7 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
   - Body Grey/Black gotovo (`master-body-grey-1kg.webp`, `-black-1kg`; šablon `sablon-master-body-{sivi,crni}-cep.webp`, crni čep prebojen). MP 400 (`master-mp400-30ml.webp`, sa belom nalepnicom DICHEM) i Master Remover 750 ml (`master-remover-750ml.webp`, tekst levo poravnat, zastavice) gotovi. Sve Master slike: `python3 _alati/sabloni/master_slike.py`.
   - DichemSpray GOTOVO na ChatGPT šablonu (`sablon-master-dichemspray-crni-cep.webp`, srebrni čep prebojen za 920): `master-dichemspray-bumper-900.webp`, `-black-matt-910`, `-silver-920` (tekst kurzivom kao na fotografijama `radnja-45/48/47.jpg`). Stara isečena slika 920 obrisana. „DichemSpray crni“ (`dichemspray-master`, stara isečena slika, natpis na etiketi nečitak) nije diran.
   - Tack Rag (= „Medena krpa“, `medena-krpa-master`) GOTOVO: `master-tack-rag.webp` na ChatGPT kesi (položeno, kosa crvena pruga; prava kesa je uspravna sa vodoravnom prugom, `radnja-46.jpg`). Znak SPECIAL sa autom nije crtan. Korisnica (25.11.): kesa ostaje ovako za sada, drugo rešenje smisliti kasnije.
-- Fotografije 25.11. (`radnja-50..54.jpg`): diskovi i sunđeri ISEČENI sa fotografija (bez ChatGPT-a), `python3 _alati/sabloni/izrez_disk.py FOTO IZLAZ [rupe] [hue=OD-DO]` (elipsa -> krug, pozadina providna, bela po papiru): Mirka Galaxy P150 (`mirka-galaxy-disk-p150.webp`, rupe providne, hue=70-110) na `galaxy-kruzni-papir-mirka`; 3M 50487 zeleni (hue=35-85) i 50388 plavi (hue=95-125) sunđer; 3M Trizact 443SA P3000 na `trizact-brusni-disk-3m`. 4CR posuda sa poklopcem (`radnja-53.jpg`, providna, na kartonu): treba ChatGPT šablon; pitano da li je to CRS „Posuda sa poklopcem 0,385 L“ ili poseban 4CR artikal.
+- Fotografije 25.11. (`radnja-50..54.jpg`): diskovi i sunđeri ISEČENI sa fotografija (bez ChatGPT-a), `python3 _alati/sabloni/izrez_disk.py FOTO IZLAZ [rupe] [hue=OD-DO]` (elipsa -> krug, pozadina providna, bela po papiru): Mirka Galaxy P150 (`mirka-galaxy-disk-p150.webp`, rupe providne, hue=70-110) na `galaxy-kruzni-papir-mirka`; 3M 50487 zeleni (hue=35-85) i 50388 plavi (hue=95-125) sunđer; 3M Trizact 443SA P3000 na `trizact-brusni-disk-3m`. 4CR posuda sa poklopcem (`radnja-53.jpg`): rešeno, vidi niže „4CR posuda sa poklopcem“.
 - Brusni diskovi iz praznog ChatGPT šablona (`diskovi_slike.py`): Mirka Galaxy P800 (`galaxy-kruzni-papir-mirka-2`), Mirka Iridium P80, 3M Cubitron II 737U 80+ (`kubitron-kruzni-papir-3m`). Kartice imaju raspon granulacija; pitano da li da bude kao kod traka (jedna kartica, izbor granulacije, slika sa brojem za svaku) — čeka odgovor.
 - CRS sprejevi GOTOVI na ChatGPT šablonu (`crs_slike.py`, tekst sa fotografija radnja-25..29): Rapid Filler, 1K Clear Coat (providan čep, crveni raspršivač), Bumper Paint 700 siva/antracit/crna (mlečno sivi čep). Crna nema fotografiju: upisano „BLACK“ (pretpostavka, kao „GREY“). Stare isečene slike obrisane. 1K Špric kit sprej (crna, siva) NEMA sliku: nema fotografije, tekst etikete nepoznat. Na internetu nema ničeg o CRS sprejevima (ni crni Bumper Paint 700 ni špric kit), korisnica nema fotografije.
 - 4CR posuda sa poklopcem: slika `4cr-posuda-385ml.webp` gotova (`posuda_4cr.py`: ChatGPT slika, ispravljeni pogrešni brojevi na skali, providna plastika). Korisnica (25.11.): NOVA kartica `posuda-sa-poklopcem-385-ml-4cr` („Posuda sa poklopcem 385 ml“, 4CR, dodatna oprema, 1kom, cena prazna). Obe CRS posude ostaju kakve jesu.
@@ -86,4 +111,6 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 - Ponuđena napomena na stranici proizvoda: „Slike proizvoda su ilustrativne. Izgled ambalaže se može razlikovati.“ (čeka odgovor).
 - Pitanja za korisnika: slika GMC628 ili GMC618.
 - Pre slanja na server: obrisati neiskorišćene slike i dati spisak fajlova za upload.
+- Forme na sajtu ne šalju poruke (samo obaveštenje sa telefonom i e-mailom); ako korisnica želi pravo slanje, prvo objasniti opcije i pitati.
+- U `images/proizvodi` ima starih slika koje nijedna kartica ne koristi (npr. `20251115_*-removebg-preview.png`, `ChatGPT Image Nov 22...png`, `4cr-2100.png`...): obrisati pre slanja na server.
 - Na sajtu ne pisati „ovlašćeni/zvanični partner“ proizvođača.
