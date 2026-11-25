@@ -109,6 +109,11 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - savijeno: cyl cx 626.5, r 179, b [[830,14],[1217,37]]; naziv B 38 na y 806 i ispod; „Inh./Cont: 400 ml [520] ℮ ɜ“ y 1108; MADE IN EEC y 1136
 - Bumper Paint 700 ima mlečno sivi čep: `sablon-crs-sprej-sivi-cep.webp` pravi ista skripta (funkcija `sivi_cep`)
 
+**CRS kit, široka niska limenka 1000 ml** — `python3 _alati/sabloni/crs_kit_slike.py` (šablon `sablon-crs-limenka-kit.webp`: ChatGPT limenka, pozadina skinuta sa `ukloni_pozadinu.py ... 12 0 1000`, širina 1000 kao Sprint kit)
+- savijeno: cyl cx 624, r 455, b [[600,85],[1217,175]] (snimljeno odozgo, dno jako povijeno)
+- naziv B 38 (širina slova 1.05) y 963 i 1003; „Inh./Cont.: 1000ML + 40g BPO-Paste“ osnovna linija 1146; MADE IN EEC B 14 y 1176
+- PREMIUM: R 48, između dve linije, okrenut -28°, sredina na slici x 968, y 900 (crta se ravno pa savija sa ostalim tekstom)
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
