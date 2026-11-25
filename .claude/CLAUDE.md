@@ -63,7 +63,8 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 - Internet: iz sesije se NE mogu preuzimati slike (proxy blokira sve sajtove osim pretrage). Na internetu nema zvaničnih slika za CRS, Ranal, Ultra, Kenda (samo slične tuđe).
 - Master (fotografije iz radnje 25.11., `_alati/fotografije/radnja-36..40.jpg`; MP 400, Body Black i Master Remover stigli samo kao prikaz): korisnica traži TAČAN tekst sa fotografije na ChatGPT limenkama.
   - Gotovo: Acrimatt 2K/HS (= „Mat lak 4:1“, 1 L, crveni čep), Diplast New (= „Plastik prajmer“, 1 L, beli čep), Dimetal (= „Bazni razrjeđivač normal“, 1 L). Bazni spori/brzi: nema fotografija.
-  - Bez ChatGPT ambalaže (treba prompt): Converter No. 80 (4 L kofa sa drškom), Body Grey/Black (visoka limenka sa sivim/crnim nastavkom, 1 kg; novi artikal `body-antirombo-master`, privremeno stara slika master-body-grej.png), MP 400 (mala bočica, crni čep), Master Remover 750 ml (privremeno stara slika master-master-remover.png).
+  - Converter No. 80 gotov (`master-converter-80-4l.webp`, šablon `sablon-master-kofa-4l.webp`: pozadina nije bila jednobojna, isečeno po elipsama oboda/dna + drška kao povezani delovi).
+  - Bez ChatGPT ambalaže (treba prompt): Body Grey/Black (visoka limenka sa sivim/crnim nastavkom, 1 kg; novi artikal `body-antirombo-master`, privremeno stara slika master-body-grej.png), MP 400 (mala bočica, crni čep), Master Remover 750 ml (privremeno stara slika master-master-remover.png).
 - Posle 4CR: ostali proizvođači (Master, Sprint, Mirka, 3M, Ranal, CRS, Farecla, Standox...).
 - Standox (u toku). Limenke 1 L su GOTOVE i prave se BEZ ChatGPT-a: zeleni šablon + `promeni_boju.py` (vidi UPUTSTVO.md):
   - K9510, K9590 (zelena), 6500 (plava), 6600 (narandžasta), K9600 (roze), 4580 (roze, crveni čep) → `standox-<broj>-1l.webp`

@@ -43,7 +43,24 @@ DIMETAL = [
     ["DILUANT POUR METALLISES STANDARD", B, 21, K, 1000, XV, 390],
 ]
 
+# kofa 4 L (Converter No. 80): beli tekst kao na etiketi, savijen po valjku; sredina x 630
+W = [246, 246, 246]
+XK = 630
+CYL_K = {"cx": 629.7, "r": 354, "b": [[151, 39], [1217, 50]]}
+CONVERTER = [
+    ["COD. 15.080/4LT", B, 16, W, 902, 870],
+    ["CONVERTER NO. 80", B, 52, W, 937, XK, 560],
+    [L, '', 3, W, 968, XK, 560],
+    ["PASTA OPACANTE", B, 23, W, 984, XK],
+    [L, '', 3, W, 1000, XK, 560],
+    ["MATTING AGENT", B, 23, W, 1016, XK],
+    [L, '', 3, W, 1032, XK, 560],
+    ["AGENT DE MATITE'", B, 23, W, 1048, XK],
+    ["4L", B, 62, W, 1098, 905],
+]
+
 JOBS = [
+    ('sablon-master-kofa-4l.webp', 'master-converter-80-4l.webp', CYL_K, CONVERTER),
     ('sablon-master-1l-pravougaona-crveni-cep.webp', 'master-acrimatt-2k-hs-1l.webp', None, ACRIMATT),
     ('sablon-master-1l-pravougaona-beli-cep.webp', 'master-diplast-1l.webp', None, DIPLAST),
     ('sablon-master-1l-visoka-plavi-cep.webp', 'master-dimetal-1l.webp', CYL_V, DIMETAL),
