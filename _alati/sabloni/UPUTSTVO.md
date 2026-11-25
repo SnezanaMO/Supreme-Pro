@@ -105,6 +105,10 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - natpis ravan (disk ravan, odozgo), ponavlja se po disku: `mirka(naziv, granulacija, ...)` (MIRKA / naziv / broj pod 90°, brojevi uz ivicu), `m3(naziv, šifra, granulacija, ...)` (redovi kao na Trizact disku iz radnje)
 - diskovi sa fotografija (Mirka Galaxy P150, 3M Trizact P3000, 3M sunđeri): `izrez_disk.py`
 
+**CRS sprej 400 ml** — `python3 _alati/sabloni/crs_slike.py` (šablon `sablon-crs-sprej.webp`; ChatGPT limenka je bila preniska, svedena na odnos 3,2 kao na fotografijama)
+- savijeno: cyl cx 626.5, r 179, b [[830,14],[1217,37]]; naziv B 38 na y 806 i ispod; „Inh./Cont: 400 ml [520] ℮ ɜ“ y 1108; MADE IN EEC y 1136
+- Bumper Paint 700 ima mlečno sivi čep: `sablon-crs-sprej-sivi-cep.webp` pravi ista skripta (funkcija `sivi_cep`)
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
