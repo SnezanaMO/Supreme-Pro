@@ -114,6 +114,10 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - naziv B 38 (širina slova 1.05) y 963 i 1003; „Inh./Cont.: 1000ML + 40g BPO-Paste“ osnovna linija 1146; MADE IN EEC B 14 y 1176
 - PREMIUM: R 48, između dve linije, okrenut -28°, sredina na slici x 968, y 900 (crta se ravno pa savija sa ostalim tekstom)
 
+**Papirna cediljka (bez loga)** — `python3 _alati/sabloni/cediljka_slike.py` (šablon `sablon-cediljka.webp`; za sve cediljke koje nemaju pravu sliku)
+- kupa: sredina x 628, ivica se širi 0,64 px po px; donja ivica papira elipsa, savijenost/poluprečnik 0,37
+- mikroni: B 66, [32,32,32], y 870, max 420; savijeno cyl cx 628, r 305, b 113
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
