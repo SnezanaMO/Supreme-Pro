@@ -13,6 +13,7 @@ Sajt prodavnice auto-boja i opreme „Supreme & Pro“ (Podgorica). Statični HT
 2. Osveži privatni pregled https://claude.ai/artifact/AQvj3zCFoJkKCmVdPf88qV (u novoj sesiji ga prvo pročitaj sa Artifact `action: read`, pa objavi sa tim `url`):
    - `python3 _alati/preview_build.py <fascikla>` pa Artifact publish: `file_path` = `<fascikla>/index.html`, `root` = `<fascikla>`, `files` = `scripts/products.js` i nove slike `img/<ime>`.
 3. Korisniku uvek pošalji link pregleda (gleda sajt na telefonu).
+- Ako stari pregled javlja „not found“ (sesija sa drugim alatima): drugi pregled je https://claude.ai/artifact/DZtvSNdndqRfepJvZXc9TW (slug `65c57654-0a01-4300-bab5-0caf84afe539`), objavljen sa `publish_files` (sve iz fascikle, `as` = putanja u fascikli). Taj alat traži `index.html` sa `<!DOCTYPE html>`: pokrenuti preview_build tako da za index NE skida zaglavlje (blok `if p == 'index.html':`).
 
 ## Struktura
 - Stranice pravi `python3 _alati/build.py` (zaglavlje, podnožje, meta). Zajedničke delove menjaj u build.py, ne ručno u HTML-u.
