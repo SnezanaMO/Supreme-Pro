@@ -61,6 +61,9 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 - Sprejevi sa fotografija iz radnje (korisnica, 23.11.): uneti na sajt. Novi: CRS 1K Rapid Filler High-Built & Edge, CRS 1K Clear Coat, Ranal Wheel Rim Paint srebrni, HB Body Texture Bumper Paint crni (novi brend `hb-body`). Izmenjeni: CRS Bumper Paint 700 (400 ml; siva, antracit, crna), Master DichemSpray crni, Master DichemSpray za felge srebrni 920, Kenda i Ultra 400 ml. „1K Špric kit sprej“ CRS ostaje kakav je (korisnica ne zna da li je isto što i Rapid Filler). Čeka se ceo spisak artikala od radnje.
 - Fotografije iz radnje sačuvane u `_alati/fotografije/radnja-25..35.jpg` (ne idu na server). Slike sprejeva su ISEČENE sa tih fotografija (prave fotografije, bez ChatGPT-a): `_alati/sabloni/izrez_sprej.py` + mere u `izrez_sprej_mere.json` (ivice valjka po redovima, elipsa vrha i dna), pa blaga ispravka bele boje i osvetljenja. Gotovo: CRS Rapid Filler, Bumper Paint 700 siva/antracit (crna bez slike, prikazuje sivu), CRS 1K Clear Coat, Master DichemSpray crni i felge 920, Ranal Wheel Rim, HB Body. Kenda i Ultra imaju stare slike (fotografije 34/35 su iskošene, nisu korišćene).
 - Internet: iz sesije se NE mogu preuzimati slike (proxy blokira sve sajtove osim pretrage). Na internetu nema zvaničnih slika za CRS, Ranal, Ultra, Kenda (samo slične tuđe).
+- Master (fotografije iz radnje 25.11., `_alati/fotografije/radnja-36..40.jpg`; MP 400, Body Black i Master Remover stigli samo kao prikaz): korisnica traži TAČAN tekst sa fotografije na ChatGPT limenkama.
+  - Gotovo: Acrimatt 2K/HS (= „Mat lak 4:1“, 1 L, crveni čep), Diplast New (= „Plastik prajmer“, 1 L, beli čep), Dimetal (= „Bazni razrjeđivač normal“, 1 L). Bazni spori/brzi: nema fotografija.
+  - Bez ChatGPT ambalaže (treba prompt): Converter No. 80 (4 L kofa sa drškom), Body Grey/Black (visoka limenka sa sivim/crnim nastavkom, 1 kg; novi artikal `body-antirombo-master`, privremeno stara slika master-body-grej.png), MP 400 (mala bočica, crni čep), Master Remover 750 ml (privremeno stara slika master-master-remover.png).
 - Posle 4CR: ostali proizvođači (Master, Sprint, Mirka, 3M, Ranal, CRS, Farecla, Standox...).
 - Standox (u toku). Limenke 1 L su GOTOVE i prave se BEZ ChatGPT-a: zeleni šablon + `promeni_boju.py` (vidi UPUTSTVO.md):
   - K9510, K9590 (zelena), 6500 (plava), 6600 (narandžasta), K9600 (roze), 4580 (roze, crveni čep) → `standox-<broj>-1l.webp`
@@ -72,6 +75,6 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 ## Otvoreno
 - Excel za klijenta: `python3 _alati/napravi_excel.py` pravi `_alati/proizvodi.xlsx` (red = proizvod + pakovanje, „Ima sliku?“ samo kao oznaka Ima/Nema, BEZ sličica, „Cijena (€)“ koju klijent menja direktno, napomena, šifra). Bez dodatnih kolona i listova (korisnik ne želi „nova cijena“ i slično). Kad se vrati: uneti izmenjene cene u products.js po šifri + pakovanju.
 - Ponuđena napomena na stranici proizvoda: „Slike proizvoda su ilustrativne. Izgled ambalaže se može razlikovati.“ (čeka odgovor).
-- Pitanja za korisnika: slika GMC628 ili GMC618; Ultra hrom srebrni ili Master sprej za felge; pakovanja za Plastik prajmer, Mat lak, Bazni razrjeđivač.
+- Pitanja za korisnika: slika GMC628 ili GMC618.
 - Pre slanja na server: obrisati neiskorišćene slike i dati spisak fajlova za upload.
 - Na sajtu ne pisati „ovlašćeni/zvanični partner“ proizvođača.

@@ -90,6 +90,12 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - HÄRTER: B 46, [160,172,18], y 472 · HARDENER / DURCISSEUR: R 32, [120,125,130], y 514 i 550
 - veliki natpis (npr. „VOC EASY 20-30“): B 64, [40,40,40], y 1015, x 592, max 410 (levo od Axalta loga na x 837)
 
+**Master (ChatGPT limenke + tačan tekst sa fotografija iz radnje)** — `python3 _alati/sabloni/master_slike.py`
+- `sablon-master-1l-pravougaona-{plavi,crveni,beli}-cep.webp`: pravougaona 1 L, prednja strana RAVNA (tekst ravan), zelena zona y 835–1062, sredina x 637; čep prebojen iz plavog
+- `sablon-master-1l-visoka-plavi-cep.webp`: visoka okrugla 1 L (Diacril bez teksta), tekst savijen: cyl cx 626.5, r 219.5, b [[830,28],[1225,49]]
+- tekst crn [22,24,22] kao na etiketi; tanke linije između jezika: red `["__LINIJA__", "", debljina, boja, y, x, dužina]`
+- NE pisati UFI, PROD.DATE, BATCH (menjaju se po seriji)
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.

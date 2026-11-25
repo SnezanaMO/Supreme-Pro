@@ -21,6 +21,10 @@ def text_layer(size, lines, sx=0.92, scale=3):
         sxl = line[7] if len(line) > 7 else sx  # širenje/sužavanje slova za ovaj red (podrazumevano 0.92)
         if not txt:
             continue
+        if txt == '__LINIJA__':  # tanka vodoravna linija: [__LINIJA__, '', debljina, boja, y, x, dužina]
+            ln = Image.new('RGBA', (int(line[6] * scale), max(1, int(px * scale))), tuple(color) + (255,))
+            big.alpha_composite(ln, (int(cx * scale - ln.size[0] / 2), int(cy * scale - ln.size[1] / 2)))
+            continue
         f = font(fpath, px * scale)
         tmp = Image.new('RGBA', (W * scale, px * scale * 2), (0, 0, 0, 0))
         d = ImageDraw.Draw(tmp)
