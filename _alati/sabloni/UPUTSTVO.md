@@ -121,6 +121,10 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - kupa: sredina x 628, ivica se širi 0,64 px po px; donja ivica papira elipsa, savijenost/poluprečnik 0,37
 - mikroni sa znakom µ (npr. „190µ“, ne „MICRON“): B 84, [32,32,32], y 870, max 420; savijeno cyl cx 628, r 305, b 113
 
+**Zaštitni papir Profi Plus Linea (rolna)** — `python3 _alati/sabloni/papir_slike.py` (šablon `sablon-papir-rolna.webp`)
+- nalepnica se crta cela (232 x 357, bez bar-koda 232 x 292), vrh y 70, sredina x 626; savijeno cyl cx 626, r 160, b [[60,17],[1217,50]]; senka po svetlini rolne (0,80–1,0)
+- EAN-13 se crta iz broja (funkcija `ean13`, proverava kontrolnu cifru)
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
