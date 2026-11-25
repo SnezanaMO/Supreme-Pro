@@ -59,7 +59,24 @@ CONVERTER = [
     ["4L", B, 62, W, 1098, 905],
 ]
 
+# Body (antirombo) 1 kg: visoka limenka, beli tekst na tamnocrvenom, savijen; sredina x 627
+XB = 627
+CYL_B = {"cx": 627.1, "r": 214, "b": [[160, 12], [1217, 32]]}
+def body(code, name, it, fr):
+    return [
+        [code, B, 13, W, 884, 760],
+        [name, B, 36, W, 912, XB, 300],
+        [L, '', 3, W, 935, XB, 330],
+        [it, B, 28, W, 955, XB, 330],
+        [L, '', 3, W, 976, XB, 330],
+        [fr, B, 28, W, 996, XB, 340],
+        ["2004/42/IIB (e) (840) 370", B, 13, W, 1017, XB],
+        ["KG. 1", B, 26, W, 1038, XB],
+    ]
+
 JOBS = [
+    ('sablon-master-body-sivi-cep.webp', 'master-body-grey-1kg.webp', CYL_B, body("COD. 34.300N/1KG", "BODY GREY", "ANTIROMBO GRIGIO", "ANTIGRAVILLON GRIS")),
+    ('sablon-master-body-crni-cep.webp', 'master-body-black-1kg.webp', CYL_B, body("COD. 34.100N/1KG", "BODY BLACK", "ANTIROMBO NERO", "ANTIGRAVILLON NOIR")),
     ('sablon-master-kofa-4l.webp', 'master-converter-80-4l.webp', CYL_K, CONVERTER),
     ('sablon-master-1l-pravougaona-crveni-cep.webp', 'master-acrimatt-2k-hs-1l.webp', None, ACRIMATT),
     ('sablon-master-1l-pravougaona-beli-cep.webp', 'master-diplast-1l.webp', None, DIPLAST),
