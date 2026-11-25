@@ -11,7 +11,7 @@ from sablon_tekst import text_layer, cylinder  # noqa: E402
 
 LB = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
 LR = '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
-CYL = {"cx": 320, "r": 245, "b": [[380, 14], [470, 16]]}
+CYL = {"cx": 320, "r": 239, "b": [[284, 53], [618, 66]]}   # izmereno: donja ivica crne trake i dno limenke
 
 
 def herter(broj, naziv, izlaz):
@@ -23,5 +23,24 @@ def herter(broj, naziv, izlaz):
     print('sačuvano', izlaz)
 
 
+# limenka 1 L sa poklopcem (narandžasta, N-3501): sablon-nason-1l-poklopac.webp; tekst centriran ispod loga „nason“ (x 558),
+# raspored kao na staroj zvaničnoj slici (www ispod crvene linije, broj i naziv na sredini etikete);
+# savijeno po izmerenoj limenci: crvena linija (y 431, b 73) i dno (y 1217, b 160), r 418.
+CYL_1L = {"cx": 627, "r": 418, "b": [[431, 73], [1217, 160]]}
+X1 = 558
+
+
+def filer(broj, naziv, izlaz):
+    base = Image.open(S + 'sablon-nason-1l-poklopac.webp').convert('RGBA')
+    lines = [["www.nasonfinishes.com", LR, 30, [42, 32, 28], 481, X1, 312],
+             [broj, LB, 79, [30, 21, 21], 742, X1, 300, 0.95],
+             [naziv, LR, 58, [36, 26, 24], 812, X1, 310, 0.9]]
+    lay = cylinder(text_layer(base.size, [tuple(l) for l in lines]), CYL_1L)
+    base.alpha_composite(lay)
+    base.save('images/proizvodi/' + izlaz, 'WEBP', quality=94, method=6)
+    print('sačuvano', izlaz)
+
+
 if __name__ == '__main__':
     herter("N-5200", "Hardener Fast", 'nason-n5200-05l.webp')
+    filer("N-3501", "Filler Black", 'nason-n3501-1l.webp')

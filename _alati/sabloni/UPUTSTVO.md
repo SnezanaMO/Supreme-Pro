@@ -130,6 +130,11 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - pečati sa fotografije: `pecat(foto, okvir, skala)` pravi masku tamnog mastila (buldog, WARNING, MIRKA logo sa `radnja-57.jpg`)
 - prebojavanje lista/trake: `prebojaj()` (ista tekstura, nova boja), kao kod diskova
 
+**Nason** — `python3 _alati/sabloni/nason_slike.py`
+- herter 0,5 L (`sablon-nason-05l-crvena.webp`, platno 640): broj B 49 sx 0.86 y 419, naziv R 37 sx 0.87 y 456.5, x 297; cyl cx 320, r 239, b [[284,53],[618,66]]
+- limenka 1 L sa poklopcem (`sablon-nason-1l-poklopac.webp`): www R 30 y 481, broj B 79 y 742, naziv R 58 y 812, x 558 (ispod loga); cyl cx 627, r 418, b [[431,73],[1217,160]]
+- Merenje savijenosti: na ivici trake ili dnu uzmi y na sredini i y na x = cx ± dx; b = (y_sredina − y_strana) / (1 − cos(asin(dx/r))).
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
