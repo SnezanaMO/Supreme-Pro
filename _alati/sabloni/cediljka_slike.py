@@ -11,10 +11,10 @@ B = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
 CYL = {"cx": 628, "r": 305, "b": [[800, 113], [950, 113]]}
 
 JOBS = [
-    ("190 MICRON", 'cediljka-190-micron.webp'),
+    ("190µ", 'cediljka-190u.webp'),
 ]
 
 if __name__ == '__main__':
     for tekst, out in JOBS:
-        spec = {"lines": [[tekst, B, 66, [32, 32, 32], 870, 628, 420]], "band": [800, 950], "shade": False, "cyl": CYL}
+        spec = {"lines": [[tekst, B, 84, [32, 32, 32], 870, 628, 420]], "band": [800, 950], "shade": False, "cyl": CYL}
         subprocess.run(['python3', S + 'sablon_tekst.py', S + 'sablon-cediljka.webp', OUT + out, json.dumps(spec)], check=True)

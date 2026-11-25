@@ -116,7 +116,7 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 
 **Papirna cediljka (bez loga)** — `python3 _alati/sabloni/cediljka_slike.py` (šablon `sablon-cediljka.webp`; za sve cediljke koje nemaju pravu sliku)
 - kupa: sredina x 628, ivica se širi 0,64 px po px; donja ivica papira elipsa, savijenost/poluprečnik 0,37
-- mikroni: B 66, [32,32,32], y 870, max 420; savijeno cyl cx 628, r 305, b 113
+- mikroni sa znakom µ (npr. „190µ“, ne „MICRON“): B 84, [32,32,32], y 870, max 420; savijeno cyl cx 628, r 305, b 113
 
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
