@@ -122,7 +122,41 @@ REMOVER = [
     ["\u212e", IR, 76, [20, 20, 22], 1083, XR + sirina("750ml", IB, 76) + 22, None, 0.92, 'l'],
 ]
 
+# DichemSpray 400 ml: kurzivni natpis u srebrnom pravougaoniku (x 450–805, y 822–1037), savijen po valjku
+# font sličan rukopisu sa limenke: Yellowtail (fontovi/); srebrni čep: prebojaj_cep_srebrni.py
+YT = S + 'fontovi/Yellowtail-Regular.woff'
+XD = 627; KD = [24, 24, 24]
+CYL_D = {"cx": 626.5, "r": 197.5, "b": [[825, 15], [1037, 24]]}
+def dichem(*redovi):  # (tekst, y, px)
+    return [[t, YT, px, KD, y, XD, 325, 1.0] for t, y, px in redovi]
+BUMPER_900 = dichem(("Bumper Paint", 900, 66), ("900", 980, 72))
+BLACK_MATT_910 = dichem(("Black Matt", 900, 66), ("910", 980, 72))
+SILVER_920 = dichem(("Silver", 874, 62), ("for wheels", 932, 62), ("920", 998, 68))
+
+# Antistatic Tack Rag (kesa, ravna): tekst kao na pravoj kesi (fotografija radnja-46.jpg)
+# levo ispod loga ANTISTATIC / TACK RAG; desno od crvene pruge sivo-bele „pilule“ do šava kese (x 1162)
+PR = [0, 0, 0]
+def crvena_desno(y):  # desna ivica crvene pruge (izmereno na šablonu)
+    pts = [(800, 973), (850, 957), (900, 938), (950, 917), (1000, 892), (1050, 858)]
+    for (ya, xa), (yb, xb) in zip(pts, pts[1:]):
+        if y <= yb: return xa + (xb - xa) * (y - ya) / (yb - ya)
+    return pts[-1][1]
+def pilula(txt, y, h=42, desno=1162):
+    levo = crvena_desno(y - h / 2) + 30
+    sred = (levo + desno) / 2
+    return [["__PRAVOUGAONIK__", '', h, [226, 226, 228], y, sred, desno - levo, h / 2],
+            ["__PRAVOUGAONIK__", '', h, [226, 226, 228], y, (sred + desno) / 2, desno - sred, 0],
+            [txt, B, 22, [28, 28, 30], y, sred + 4, desno - levo - 26, 0.8]]
+TACK_RAG = [
+    ["ANTISTATIC", BI, 52, [238, 238, 238], 832, 236, None, 0.78, 'l'],
+    ["TACK RAG", BI, 106, [242, 242, 242], 934, 214, None, 0.78, 'l'],
+] + pilula("CAR PAINT", 848) + pilula("AUTOMOBILE", 902) + pilula("GENERAL CLEANING", 956) + pilula("DUSTING", 1010)
+
 JOBS = [
+    ('sablon-master-tack-rag-kesa.webp', 'master-tack-rag.webp', None, TACK_RAG),
+    ('sablon-master-dichemspray-crni-cep.webp', 'master-dichemspray-bumper-900.webp', CYL_D, BUMPER_900),
+    ('sablon-master-dichemspray-crni-cep.webp', 'master-dichemspray-black-matt-910.webp', CYL_D, BLACK_MATT_910),
+    ('sablon-master-dichemspray-srebrni-cep.webp', 'master-dichemspray-silver-920.webp', CYL_D, SILVER_920),
     ('sablon-master-bocica-mp400.webp', 'master-mp400-30ml.webp', CYL_M, MP400),
     ('sablon-master-remover-750ml.webp', 'master-remover-750ml.webp', CYL_R, REMOVER),
     ('sablon-master-body-sivi-cep.webp', 'master-body-grey-1kg.webp', CYL_B, body("COD. 34.300N/1KG", "BODY GREY", "ANTIROMBO GRIGIO", "ANTIGRAVILLON GRIS")),

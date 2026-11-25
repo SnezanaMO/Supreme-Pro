@@ -97,6 +97,8 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - NE pisati UFI, PROD.DATE, BATCH (menjaju se po seriji)
 - sablon_tekst.py dodatno: `["__PRAVOUGAONIK__", "", visina, boja, y, x, širina, zaobljenje]`, `["__ZASTAVA__", "it"|"uk"|"fr", visina, _, y, x_levo, širina]`, levo poravnanje: 9. element "l" (y je osnovna linija slova; za red sa podebljanim i običnim delom)
 - `sablon-master-kofa-4l.webp`, `sablon-master-body-{sivi,crni}-cep.webp`, `sablon-master-bocica-mp400.webp`, `sablon-master-remover-750ml.webp`: pozadina ChatGPT slika nije jednobojna (senka, prelaz) → isečeno po izmerenim ivicama (redovi + kriva dna), ne flood fill
+- `sablon-master-dichemspray-crni-cep.webp` (sprej 400 ml): natpis kurzivom (font `fontovi/Yellowtail-Regular.woff`, sličan rukopisu sa limenke) u srebrnom pravougaoniku x 450–805, y 822–1037; savijeno: cyl cx 626.5, r 197.5, b [[825,15],[1037,24]]. Srebrni čep (920): `python3 prebojaj_cep_srebrni.py sablon-master-dichemspray-crni-cep.webp sablon-master-dichemspray-srebrni-cep.webp`
+- `sablon-master-tack-rag-kesa.webp` (kesa, ravna, bez savijanja): ANTISTATIC / TACK RAG levo ispod loga, pilule CAR PAINT / AUTOMOBILE / GENERAL CLEANING / DUSTING desno od crvene pruge do šava (x 1162)
 
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
