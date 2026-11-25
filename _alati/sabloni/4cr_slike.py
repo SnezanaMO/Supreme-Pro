@@ -42,6 +42,31 @@ def flasa(num, name, sub, eng):
         [num, B, 124, K, 682, 627, 300], [name, B, 40, W, 852, 627, 320], [sub, R, 28, G1, 894, 627, 320],
         [eng, R, 21, G2, 936, 627, 300], ["1000 ml", B, 46, W, 1108, 627]])
 
+IR4 = '/usr/share/fonts/opentype/inter/Inter-Regular.otf'  # ima znak ℮
+def zapremina(y):  # „℮ 1000 ml“: ℮ tanko, broj podebljan, zajedno centrirano; y = osnovna linija
+    from PIL import ImageFont
+    IB4 = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'
+    w1 = ImageFont.truetype(IR4, 44).getlength("\u212e") * 0.92
+    w2 = ImageFont.truetype(IB4, 46).getlength("1000 ml") * 0.92
+    x0 = 627 - (w1 + 12 + w2) / 2
+    return [["\u212e", IR4, 44, W, y, x0, None, 0.92, 'l'], ["1000 ml", IB4, 46, W, y, x0 + w1 + 12, None, 0.92, 'l']]
+
+def flasa5400(de, en, fr, nl, it, hu, art):
+    """Pun tekst sa etikete 5400 (fotografija iz radnje 25.11.)."""
+    L = [["5400", B, 124, K, 682, 627, 300],
+         ["Steinschlagschutz", B, 38, W, 846, 627, 330],
+         ["überlackierbar - " + de, B, 27, W, 882, 627, 330],
+         ["Stone Chip Protection paintable " + en, R, 19, [228, 228, 228], 916, 627, 330],
+         ["Anti Gravillons " + fr, R, 19, [228, 228, 228], 940, 627, 330],
+         ["Carosseriebescherming " + nl, R, 19, [228, 228, 228], 964, 627, 330],
+         ["Protezione Anti Pietra " + it, R, 19, [228, 228, 228], 988, 627, 330],
+         ["Kőfelverődésvédő " + hu, R, 19, [228, 228, 228], 1012, 627, 330]]
+    if art:
+        L.append(["Art.-Nr. " + art, R, 18, [228, 228, 228], 1056, 627])
+    L += [["Inh./Cont.:", R, 18, [228, 228, 228], 1078, 627],
+          ] + zapremina(1131)
+    return ('sablon-4cr-flasa.webp', 'flasa', [810, 1150], L)
+
 def lim1l(num, name, sub, eng):
     L = [[num, B, 126, K, 645, 627, 460], [name, B, 50, W, 812, 627, 460]]
     L += [[sub, R, 34, G1, 860, 627, 460], [eng, R, 26, G2, 904, 627, 460]] if sub else [[eng, R, 34, [210, 210, 210], 860, 627, 460]]
@@ -66,9 +91,9 @@ JOBS = {
     '4cr-sprej-7445.webp': sprej("7445", "Bumper Paint Spray", "schwarz", "Bumper paint spray · black", "400 ml"),
     '4cr-sprej-7460.webp': sprej("7460", "2K-HS-Löser Spray", None, "2K-HS fade-out thinner spray", "400 ml"),
     '4cr-flasa-5300.webp': flasa("5300", "Hohlraumkonservierung", "braun", "Cavity Protection brown"),
-    '4cr-flasa-5400-bijela.webp': flasa("5400", "Steinschlagschutz", "überlackierbar – weiß", "Stone Chip Protection paintable white"),
-    '4cr-flasa-5400-crna.webp': flasa("5400", "Steinschlagschutz", "überlackierbar – schwarz", "Stone Chip Protection paintable black"),
-    '4cr-flasa-5400-siva.webp': flasa("5400", "Steinschlagschutz", "überlackierbar – grau", "Stone Chip Protection paintable grey"),
+    '4cr-flasa-5400-bijela.webp': flasa5400("weiß", "white", "blanc", "wit", "bianco", "fehér", None),
+    '4cr-flasa-5400-crna.webp': flasa5400("schwarz", "black", "noir", "zwart", "nero", "fekete", "6.5400.1002"),
+    '4cr-flasa-5400-siva.webp': flasa5400("grau", "grey", "gris", "grijs", "grigio", "szürke", None),
     '4cr-kartusa-5625.webp': ('sablon-4cr-kartusa.webp', 'kartusa', [750, 1140], [
         ["5625", B, 116, K, 670, 627, 280], ["2K-PU-Kunststoffkleber", B, 38, W, 814, 627, 320], ["1,5 Min.", R, 28, G1, 858, 627],
         ["2K-PU Plastic Glue · 1,5 min.", R, 21, G2, 898, 627, 300], ["63 g", B, 46, W, 1086, 627]]),

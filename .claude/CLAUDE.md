@@ -35,6 +35,7 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
 
 ## Stanje
 - 4CR gotovo: kitovi, sprejevi, flaše 1000 ml (5400 Plastobit u 3 boje, 5300), kartuša 5625 (63 g, šablon `sablon-4cr-kartusa.webp`).
+  - 5400 (crna/siva/bijela): ceo tekst sa fotografije `radnja-49.jpg` (Steinschlagschutz, überlackierbar - boja, 5 jezika, Inh./Cont., „℮ 1000 ml“); Art.-Nr. 6.5400.1002 samo na crnoj (za sivu i belu broj nije nađen). Funkcija `flasa5400` u `4cr_slike.py`.
 - 4CR herteri i 0610: svaka slika ima SVOJ broj (korisnica traži broj na svakoj slici, nikad „univerzalnu“ sliku bez broja):
   - 1 L: `4cr-herter-0407-1-1l.webp` (extra kurz), `-0407-2-1l` (kurz), `-0407-3-1l` (standard); 250 ml: `4cr-herter-0407-2-250ml.webp`, `-0407-3-250ml`; `4cr-0610-1l.webp` (Silikonentferner).
   - Šabloni: `sablon-4cr-limenka-1l-srebrna.webp`, `sablon-4cr-limenka-250ml-srebrna.webp`.
@@ -65,7 +66,7 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
   - Gotovo: Acrimatt 2K/HS (= „Mat lak 4:1“, 1 L, crveni čep), Diplast New (= „Plastik prajmer“, 1 L, beli čep), Dimetal (= „Bazni razrjeđivač normal“, 1 L). Bazni spori/brzi: nema fotografija.
   - Converter No. 80 gotov (`master-converter-80-4l.webp`, šablon `sablon-master-kofa-4l.webp`: pozadina nije bila jednobojna, isečeno po elipsama oboda/dna + drška kao povezani delovi).
   - Body Grey/Black gotovo (`master-body-grey-1kg.webp`, `-black-1kg`; šablon `sablon-master-body-{sivi,crni}-cep.webp`, crni čep prebojen). MP 400 (`master-mp400-30ml.webp`, sa belom nalepnicom DICHEM) i Master Remover 750 ml (`master-remover-750ml.webp`, tekst levo poravnat, zastavice) gotovi. Sve Master slike: `python3 _alati/sabloni/master_slike.py`.
-  - DichemSpray (fotografije 25.11. stigle samo kao prikaz): nazivi ispravljeni (Black Matt 910 = „Mat crni sprej“, Bumper Paint 900 = „Bumper sprej crni“, Silver for wheels 920). Slike za 910 i 900 nemaju: treba ChatGPT šablon DichemSpray (crni čep) pa upisati tekst u svetli pravougaonik kurzivom. Tack Rag (= „Medena krpa“): fotografija kese stigla samo kao prikaz.
+  - DichemSpray: fotografije `radnja-45.jpg` (Bumper Paint 900), `-47` (Silver for wheels 920), `-48` (Black Matt 910). Nazivi ispravljeni (Black Matt 910 = „Mat crni sprej“, Bumper Paint 900 = „Bumper sprej crni“). Slike za 910 i 900 nemaju: korisnici dat prompt za ChatGPT šablon DichemSpray (crni čep, prazan svetli pravougaonik); kad stigne, upisati „Bumper Paint 900“ / „Black Matt 910“ kurzivom u pravougaonik, savijeno. Tack Rag (= „Medena krpa“, `medena-krpa-master`): fotografija kese `radnja-46.jpg`, dat prompt za praznu kesu; tekst upisati: ANTISTATIC TACK RAG, CAR PAINT / AUTOMOBILE / GENERAL CLEANING / DUSTING, SPECIAL.
 - Posle 4CR: ostali proizvođači (Master, Sprint, Mirka, 3M, Ranal, CRS, Farecla, Standox...).
 - Standox (u toku). Limenke 1 L su GOTOVE i prave se BEZ ChatGPT-a: zeleni šablon + `promeni_boju.py` (vidi UPUTSTVO.md):
   - K9510, K9590 (zelena), 6500 (plava), 6600 (narandžasta), K9600 (roze), 4580 (roze, crveni čep) → `standox-<broj>-1l.webp`
