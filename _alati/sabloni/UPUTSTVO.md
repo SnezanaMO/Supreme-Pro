@@ -100,6 +100,11 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - `sablon-master-dichemspray-crni-cep.webp` (sprej 400 ml): natpis kurzivom (font `fontovi/Yellowtail-Regular.woff`, sličan rukopisu sa limenke) u srebrnom pravougaoniku x 450–805, y 822–1037; savijeno: cyl cx 626.5, r 197.5, b [[825,15],[1037,24]]. Srebrni čep (920): `python3 prebojaj_cep_srebrni.py sablon-master-dichemspray-crni-cep.webp sablon-master-dichemspray-srebrni-cep.webp`
 - `sablon-master-tack-rag-kesa.webp` (kesa, ravna, bez savijanja): ANTISTATIC / TACK RAG levo ispod loga, pilule CAR PAINT / AUTOMOBILE / GENERAL CLEANING / DUSTING desno od crvene pruge do šava (x 1162)
 
+**Brusni diskovi 150 mm** — `python3 _alati/sabloni/diskovi_slike.py` (šablon `sablon-disk-150-rupe.webp`: prazan ChatGPT disk, rupe i pozadina providni)
+- boja proizvođača: disk se preboji po svetlini (tekstura zrna ostaje): Mirka Galaxy [118,158,163], Mirka Iridium sivi [128,128,132], 3M Cubitron II 737U ljubičasti [128,72,145]
+- natpis ravan (disk ravan, odozgo), ponavlja se po disku: `mirka(naziv, granulacija, ...)` (MIRKA / naziv / broj pod 90°, brojevi uz ivicu), `m3(naziv, šifra, granulacija, ...)` (redovi kao na Trizact disku iz radnje)
+- diskovi sa fotografija (Mirka Galaxy P150, 3M Trizact P3000, 3M sunđeri): `izrez_disk.py`
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
