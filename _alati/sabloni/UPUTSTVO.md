@@ -145,6 +145,10 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - `extra_fine_plus()` = stara etiketa (radnja-60: ljubičasta i siva traka, plavo polje sa prevodima, „Perfect-It™“ uspravno, trouglovi finoće); `nova()` = nova etiketa (radnja-61: šifra gore desno, Perfect-It™ + naziv, obojeno polje sa prevodima, znakovi zaštite, pakovanje ℮)
 - čep se preboji (`cep()`): zeleni 51815, plavi 50383, beli 50417
 
+**Fidea limenka 1 L** — `python3 _alati/sabloni/fidea_slike.py` (šablon `sablon-fidea-1l.webp`; na ChatGPT logu ispravljeno „dal 1965“ u „dal 1945“ kao na zvaničnoj slici)
+- savijeno: cyl cx 627, r 216, b [[145,0],[1217,52]] (gornji obod ravan, dno 52); natpis zakrenut 6° (raste udesno) kao na pravoj limenci
+- „DILUENTE / NITRO 700“: bela slova (InterDisplay-Black) sa plavim obrisom i senkom dole levo na svetloljubičastim trakama; pečat, „universale“, „linea carrozzeria“, okvir „diluant cellulosique 700 / nitro thinner 700“
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
