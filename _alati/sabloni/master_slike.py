@@ -152,6 +152,52 @@ TACK_RAG = [
     ["TACK RAG", BI, 106, [242, 242, 242], 934, 214, None, 0.78, 'l'],
 ] + pilula("CAR PAINT", 848) + pilula("AUTOMOBILE", 902) + pilula("GENERAL CLEANING", 956) + pilula("DUSTING", 1010)
 
+# Unihard 500 / 600 (herteri) i Acrilux 500 Plus (= „MS 500 lak“), pravougaone limenke 0,5 / 1 / 2,5 L, prednja strana ravna.
+# Fotografija pravih limenki nema; tekst je sa sajta proizvođača dichemitaly.com (IT i EN opis, šifre),
+# raspored kao na pravoj Master etiketi Acrimatt (COD gore desno, naziv, engleski pa italijanski red, linije između).
+# Šifre: Unihard 500 lento 39.795 / standard 39.796 / rapido 39.797; Unihard 600 standard 39.786 / rapido 39.787; Acrilux 500 Plus 36.319.
+BRZINA = {"spori": ("SLOW - LENTO", "39.795", "39.785"), "normal": ("STANDARD", "39.796", "39.786"), "brzi": ("FAST - RAPIDO", "39.797", "39.787")}
+OPIS = {"500": ("UNIVERSAL HARDENER FOR MEDIUM/HIGH SOLID", "CATALIZZATORE UNIVERSALE PER MEDIO/ALTO SOLIDO"),
+        "600": ("UNIVERSAL HARDENER FOR ULTRA/HIGH SOLID", "CATALIZZATORE UNIVERSALE PER ULTRA/ALTO SOLIDO")}
+
+def unihard(br, brzina, lit):
+    """br '500'/'600', brzina 'spori'/'normal'/'brzi', lit '0,5' / '1' / '2,5'."""
+    sp, c500, c600 = BRZINA[brzina]
+    cod = f"COD. {c500 if br == '500' else c600}/{lit}LT"
+    en, it = OPIS[br]
+    return redovi(lit, cod, f"UNIHARD {br}", sp, en, it)
+
+def acrilux():
+    return redovi("1", "COD. 36.319/1LT", "ACRILUX 500 PLUS", "ANTI-SCRATCH",
+                  "2K MEDIUM SOLID CLEAR ACRYLIC TOPCOAT 2:1", "VERNICE TRASPARENTE ACRILICA BICOMPONENTE")
+
+def redovi(lit, cod, naziv, drugi, en, it):
+    if lit == "1":      # kao Acrimatt: zelena zona y 835–1062, sredina x 637
+        x = 637
+        return [[cod, B, 17, K, 838, 880], [naziv, B, 56, K, 876, x, 540], [drugi, B, 34, K, 924, x, 540],
+                [L, '', 3, K, 952, x, 590], [en, B, 21, K, 972, x, 580], [L, '', 3, K, 993, x, 590], [it, B, 21, K, 1013, x, 580]]
+    if lit == "0,5":    # zelena zona ispod luka (levo od y ~805) do MADE IN ITALY (y ~1045); znak za reciklažu uklonjen sa šablona
+        x = 628
+        return [[cod, B, 17, K, 790, 930], [naziv, B, 64, K, 852, x, 560], [drugi, B, 38, K, 908, x, 560],
+                [L, '', 3, K, 940, x, 640], [en, B, 22, K, 962, x, 620], [L, '', 3, K, 984, x, 640], [it, B, 22, K, 1006, x, 620]]
+    # 2,5 L: niska široka limenka, malo mesta između luka (y ~830 levo) i MADE IN ITALY (y 942)
+    x = 630
+    return [[cod, B, 17, K, 720, 990], [f"{naziv}  {drugi}", B, 46, K, 862, x, 640],
+            [en, B, 19, K, 899, x, 640], [it, B, 19, K, 925, x, 640]]
+
+# Sigil Metal (= „Diht masa K+D“), kartuša 310 ml: beli tekst na tamnozelenom, savijen po valjku; raspored kao na staroj
+# fotografiji prave Master kartuše Sigil Glass (git 9c48c02^: images/proizvodi/master-sigil-glass.png): naziv ispod loga,
+# opis na engleskom, „Cod. ...“ iznad MADE IN ITALY. Opis i šifre sa dichemitaly.com (Black 34.451, Grey 34.450, White 34.452).
+XS = 626
+CYL_S = {"cx": 626, "r": 98, "b": [[600, 15], [1216, 36]]}
+def sigil_metal(boja, cod):
+    return [["SIGIL METAL", B, 34, W, 702, XS, 176],
+            ["High Performance", B, 22, W, 768, XS, 172], ["Polyurethane", B, 22, W, 797, XS, 172],
+            ["Sealant", B, 22, W, 826, XS, 172], ["Overpaintable", B, 22, W, 855, XS, 172],
+            [boja, B, 30, W, 925, XS, 172], [f"Cod. {cod}", B, 17, W, 1036, XS]]
+
+UNIHARD_JOBS = [('sablon-master-0.5l.webp', '0,5', '05l'), ('sablon-master-1l-pravougaona-plavi-cep.webp', '1', '1l'), ('sablon-master-2.5l.webp', '2,5', '25l')]
+
 JOBS = [
     ('sablon-master-tack-rag-kesa.webp', 'master-tack-rag.webp', None, TACK_RAG),
     ('sablon-master-dichemspray-crni-cep.webp', 'master-dichemspray-bumper-900.webp', CYL_D, BUMPER_900),
@@ -165,6 +211,17 @@ JOBS = [
     ('sablon-master-1l-pravougaona-crveni-cep.webp', 'master-acrimatt-2k-hs-1l.webp', None, ACRIMATT),
     ('sablon-master-1l-pravougaona-beli-cep.webp', 'master-diplast-1l.webp', None, DIPLAST),
     ('sablon-master-1l-visoka-plavi-cep.webp', 'master-dimetal-1l.webp', CYL_V, DIMETAL),
+]
+for tpl, lit, oznaka in UNIHARD_JOBS:
+    for brzina in ("spori", "normal", "brzi"):
+        JOBS.append((tpl, f'master-unihard-500-{brzina}-{oznaka}.webp', None, unihard("500", brzina, lit)))
+JOBS += [
+    ('sablon-master-0.5l.webp', 'master-unihard-600-normal-05l.webp', None, unihard("600", "normal", "0,5")),
+    ('sablon-master-0.5l.webp', 'master-unihard-600-brzi-05l.webp', None, unihard("600", "brzi", "0,5")),
+    ('sablon-master-1l-pravougaona-plavi-cep.webp', 'master-acrilux-500-plus-1l.webp', None, acrilux()),
+    ('sablon-master-kartusa-310ml.webp', 'master-sigil-metal-crna.webp', CYL_S, sigil_metal("BLACK", "34.451")),
+    ('sablon-master-kartusa-310ml.webp', 'master-sigil-metal-siva.webp', CYL_S, sigil_metal("GREY", "34.450")),
+    ('sablon-master-kartusa-310ml.webp', 'master-sigil-metal-bela.webp', CYL_S, sigil_metal("WHITE", "34.452")),
 ]
 
 if __name__ == '__main__':

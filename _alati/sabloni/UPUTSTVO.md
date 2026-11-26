@@ -100,6 +100,9 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - `sablon-master-dichemspray-crni-cep.webp` (sprej 400 ml): natpis kurzivom (font `fontovi/Yellowtail-Regular.woff`, sličan rukopisu sa limenke) u srebrnom pravougaoniku x 450–805, y 822–1037; savijeno: cyl cx 626.5, r 197.5, b [[825,15],[1037,24]]. Srebrni čep (920): `python3 prebojaj_cep_srebrni.py sablon-master-dichemspray-crni-cep.webp sablon-master-dichemspray-srebrni-cep.webp`
 - `sablon-master-tack-rag-kesa.webp` (kesa, ravna, bez savijanja): ANTISTATIC / TACK RAG levo ispod loga, pilule CAR PAINT / AUTOMOBILE / GENERAL CLEANING / DUSTING desno od crvene pruge do šava (x 1162)
 
+- Unihard 500/600 i Acrilux 500 Plus: pravougaone limenke, tekst ravan, crn; funkcija `redovi()` u `master_slike.py` ima raspored za 1 L (kao Acrimatt), 0,5 L (y 790–1006, x 628) i 2,5 L (naziv i brzina u jednom redu, y 862; malo mesta iznad MADE IN ITALY)
+- Sigil Metal kartuša 310 ml: beli tekst, savijeno cyl cx 626, r 98, b [[600,15],[1216,36]]; naziv B 34 y 702, opis B 22 y 768–855, boja B 30 y 925, „Cod.“ y 1036
+
 **Brusni diskovi 150 mm** — `python3 _alati/sabloni/diskovi_slike.py` (šablon `sablon-disk-150-rupe.webp`: prazan ChatGPT disk, rupe i pozadina providni)
 - boja proizvođača: disk se preboji po svetlini (tekstura zrna ostaje): Mirka Galaxy [118,158,163], Mirka Iridium sivi [128,128,132], 3M Cubitron II 737U ljubičasti [128,72,145]
 - natpis ravan (disk ravan, odozgo), ponavlja se po disku: `mirka(naziv, granulacija, ...)` (MIRKA / naziv / broj pod 90°, brojevi uz ivicu), `m3(naziv, šifra, granulacija, ...)` (redovi kao na Trizact disku iz radnje)
@@ -108,6 +111,29 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 **CRS sprej 400 ml** — `python3 _alati/sabloni/crs_slike.py` (šablon `sablon-crs-sprej.webp`; ChatGPT limenka je bila preniska, svedena na odnos 3,2 kao na fotografijama)
 - savijeno: cyl cx 626.5, r 179, b [[830,14],[1217,37]]; naziv B 38 na y 806 i ispod; „Inh./Cont: 400 ml [520] ℮ ɜ“ y 1108; MADE IN EEC y 1136
 - Bumper Paint 700 ima mlečno sivi čep: `sablon-crs-sprej-sivi-cep.webp` pravi ista skripta (funkcija `sivi_cep`)
+
+**CRS kit, široka niska limenka 1000 ml** — `python3 _alati/sabloni/crs_kit_slike.py` (šablon `sablon-crs-limenka-kit.webp`: ChatGPT limenka, pozadina skinuta sa `ukloni_pozadinu.py ... 12 0 1000`, širina 1000 kao Sprint kit)
+- savijeno: cyl cx 624, r 455, b [[600,85],[1217,175]] (snimljeno odozgo, dno jako povijeno)
+- naziv B 38 (širina slova 1.05) y 963 i 1003; „Inh./Cont.: 1000ML + 40g BPO-Paste“ osnovna linija 1146; MADE IN EEC B 14 y 1176
+- PREMIUM: R 48, između dve linije, okrenut -28°, sredina na slici x 968, y 900 (crta se ravno pa savija sa ostalim tekstom)
+
+**Papirna cediljka (bez loga)** — `python3 _alati/sabloni/cediljka_slike.py` (šablon `sablon-cediljka.webp`; za sve cediljke koje nemaju pravu sliku)
+- kupa: sredina x 628, ivica se širi 0,64 px po px; donja ivica papira elipsa, savijenost/poluprečnik 0,37
+- mikroni sa znakom µ (npr. „190µ“, ne „MICRON“): B 84, [32,32,32], y 870, max 420; savijeno cyl cx 628, r 305, b 113
+
+**Zaštitni papir Profi Plus Linea (rolna)** — `python3 _alati/sabloni/papir_slike.py` (šablon `sablon-papir-rolna.webp`)
+- nalepnica se crta cela (232 x 357, bez bar-koda 232 x 292), vrh y 70, sredina x 626; savijeno cyl cx 626, r 160, b [[60,17],[1217,50]]; senka po svetlini rolne (0,80–1,0)
+- EAN-13 se crta iz broja (funkcija `ean13`, proverava kontrolnu cifru)
+
+**Brusni papiri: raspa trake i vodobrusni listovi** — `python3 _alati/sabloni/brusni_papiri_slike.py`
+- šabloni: `sablon-raspa-3m.webp` (traka x 503–750, y 14–1238), `sablon-raspa-rupe-redovi.webp` (x 489–764, y 17–1236), `sablon-list-vodobrusni.webp` (list x 151–1102, y 34–1219); pozadina i rupe providne (sve što je boje pozadine)
+- pečati sa fotografije: `pecat(foto, okvir, skala)` pravi masku tamnog mastila (buldog, WARNING, MIRKA logo sa `radnja-57.jpg`)
+- prebojavanje lista/trake: `prebojaj()` (ista tekstura, nova boja), kao kod diskova
+
+**Nason** — `python3 _alati/sabloni/nason_slike.py`
+- herter 0,5 L (`sablon-nason-05l-crvena.webp`, platno 640): broj B 49 sx 0.86 y 419, naziv R 37 sx 0.87 y 456.5, x 297; cyl cx 320, r 239, b [[284,53],[618,66]]
+- limenka 1 L sa poklopcem (`sablon-nason-1l-poklopac.webp`): www R 30 y 481, broj B 79 y 742, naziv R 58 y 812, x 558 (ispod loga); cyl cx 627, r 418, b [[431,73],[1217,160]]
+- Merenje savijenosti: na ivici trake ili dnu uzmi y na sredini i y na x = cx ± dx; b = (y_sredina − y_strana) / (1 − cos(asin(dx/r))).
 
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
