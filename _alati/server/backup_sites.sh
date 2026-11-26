@@ -1,6 +1,6 @@
 #!/bin/bash
 # Rezervne kopije sajtova. Pokreće se svaki dan u 3h (crontab: 0 3 * * *).
-# Čuva: 7 dnevnih, 3 nedeljne (od nedelje) i 3 mesečne (od 1., 10. i 20. u mesecu).
+# Čuva: 7 dnevnih, 3 nedeljne (od ponedeljka, srede i petka) i 3 mesečne (od 1., 10. i 20. u mesecu).
 
 BACKUP_ROOT="/home/itsadmin/backup"
 SITES_DIR="/var/www"
@@ -9,7 +9,7 @@ NEDELJNIH=3
 MESECNIH=3
 
 DATE=$(date +%Y-%m-%d)
-DAN_U_NEDELJI=$(date +%u)   # 7 = nedelja
+DAN_U_NEDELJI=$(date +%u)   # 1 = ponedeljak, 3 = sreda, 5 = petak
 DAN_U_MESECU=$(date +%d)    # 01 .. 31
 
 DNEVNA="$BACKUP_ROOT/dnevne/$DATE"
@@ -31,8 +31,8 @@ if [ "$GRESKA" -ne 0 ]; then
     exit 1
 fi
 
-# Nedeljom: kopija ide i u nedeljne
-if [ "$DAN_U_NEDELJI" = "7" ]; then
+# Ponedeljak, sreda i petak: kopija ide i u nedeljne
+if [ "$DAN_U_NEDELJI" = "1" ] || [ "$DAN_U_NEDELJI" = "3" ] || [ "$DAN_U_NEDELJI" = "5" ]; then
     mkdir -p "$BACKUP_ROOT/nedeljne/$DATE"
     cp -a "$DNEVNA"/. "$BACKUP_ROOT/nedeljne/$DATE"/
 fi
