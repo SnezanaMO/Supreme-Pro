@@ -44,9 +44,11 @@ prod2 = re.sub(r'"img": "([^"]+)"', lambda m: '"img": "' + mapping.get(m.group(1
 open(os.path.join(OUT, 'scripts/products.js'), 'w', encoding='utf-8').write(prod2)
 for f in ['main.js', 'home.js', 'catalog.js', 'product.js']:
     shutil.copyfile(os.path.join(ROOT, 'scripts', f), os.path.join(OUT, 'scripts', f))
-# u pregledu nema posebnih strana proizvoda (proizvod-<id>.html): kartice vode na proizvod.html?id=
+# pregled: adrese sa .html (nema .htaccess), a posebnih strana proizvoda nema, pa kartice vode na proizvod.html?id=
 mj = open(os.path.join(OUT, 'scripts/main.js'), encoding='utf-8').read()
-mj = mj.replace('return "proizvod-" + encodeURIComponent(p.id) + ".html";', 'return "proizvod.html?id=" + encodeURIComponent(p.id);')
+mj = mj.replace('var EXT = "";', 'var EXT = ".html";')
+mj = mj.replace('return page("proizvod-" + encodeURIComponent(p.id));', 'return page("proizvod") + "?id=" + encodeURIComponent(p.id);')
+assert '.html' in mj and 'page("proizvod") + "?id="' in mj, 'main.js se promenio: proveri preview_build.py'
 open(os.path.join(OUT, 'scripts/main.js'), 'w', encoding='utf-8').write(mj)
 shutil.copyfile(os.path.join(ROOT, 'styles/main.css'), os.path.join(OUT, 'styles/main.css'))
 
@@ -57,6 +59,8 @@ for p in pages:
     t = re.sub(r'    <link rel="(icon|apple-touch-icon|canonical)"[^\n]*\n', '', t)
     t = re.sub(r'    <meta http-equiv="Content-Security-Policy"[^\n]*\n', '', t)  # pregled na claude.ai ima svoju zaštitu
     t = re.sub(r'<source [^>]*/>', '', t)  # u pregledu se koristi original (manje verzije su samo na sajtu)
+    t = re.sub(r'((?:href|action)=")\./(["#?])', r'\1index.html\2', t)  # linkovi bez .html -> sa .html
+    t = re.sub(r'((?:href|action)=")(proizvodi|proizvod|boja-po-uzorku|o-nama|kontakt)([?#"])', r'\1\2.html\3', t)
     if p == 'index.html':
         t = re.sub(r'<title>[^<]*</title>', '<title>Supreme &amp; Pro</title>', t, count=1)
         t = re.sub(r'^<!DOCTYPE html>\s*<html[^>]*>\s*<head>\s*', '', t)

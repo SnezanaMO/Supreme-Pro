@@ -127,7 +127,9 @@ Kako radimo jednu sliku (redom):
 - build.py pravi posebnu stranu za svaki proizvod `proizvod-<id>.html` (naziv, opis, slika, cena, specifikacija već upisani u HTML + JSON-LD Product i BreadcrumbList); product.js je posle zameni (id iz `data-id` na `#product-root`). Kartice vode na te strane (`productUrl` u main.js). Stari linkovi `proizvod.html?id=` i aliasi i dalje rade; `proizvod.html` ima noindex.
 - build.py pravi i `sitemap.xml`, `robots.txt`, kanonske adrese, JSON-LD radnje (AutoPartsStore: adresa, telefon, radno vreme) na naslovnoj, O nama i Kontakt.
 - Ikonice (`favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`): `python3 _alati/ikonice.py` od logoa koji je korisnica poslala (`_alati/logo-za-ikonice.png`), logo se NE menja. Korisnica se naljutila kad sam sam napravio ikonicu od slova logoa: logo i ikonice nikad ne menjati bez pitanja.
-- preview_build.py vraća linkove kartica na `proizvod.html?id=` (u pregledu nema posebnih strana).
+- Adrese BEZ .html (želja korisnice): svi linkovi su `proizvodi`, `kontakt`, `proizvod-<id>`, naslovna `./` (build.py `clean_links`, JS `SP.page()` u main.js sa `EXT = ""`). Server: `.htaccess` (pravi build.py; MORA na server, skriven fajl) otvara `x.html` za `/x` i stare `/x.html` trajno preusmerava na `/x`. Radi na Apache/LiteSpeed (cPanel); ako server ne čita .htaccess, linkovi daju „nije pronađeno“.
+- preview_build.py za pregled vraća `.html` u linkove i `EXT = ".html"`, a kartice vode na `proizvod.html?id=` (u pregledu nema posebnih strana).
+- Lokalna proba adresa bez .html: `node` + Playwright `ctx.route` koji služi fajlove sa diska (vidi test u scratchpad-u: http.server je zabranjen).
 
 ## Otvoreno
 - Excel za klijenta: `python3 _alati/napravi_excel.py` pravi `_alati/proizvodi.xlsx` (red = proizvod + pakovanje, „Ima sliku?“ samo kao oznaka Ima/Nema, BEZ sličica, „Cijena (€)“ koju klijent menja direktno, napomena, šifra). Bez dodatnih kolona i listova (korisnik ne želi „nova cijena“ i slično). Kad se vrati: uneti izmenjene cene u products.js po šifri + pakovanju.

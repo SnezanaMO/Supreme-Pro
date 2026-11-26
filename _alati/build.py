@@ -3,7 +3,7 @@ import sys, os, re
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSS_V = "20261123f"
-JS_V = "20261126b"
+JS_V = "20261126c"
 
 def svg(paths, size=18, sw="1.8", cls=""):
     c = f' class="{cls}"' if cls else ""
@@ -1138,8 +1138,22 @@ def pictures(page_html):
 import json as _json, datetime as _dt
 from urllib.parse import quote as _quote
 
+def bez_html(fname):
+    # adresa strane bez „.html“ (server: .htaccess); naslovna je samo supremeandpro.me/
+    return "" if fname == "index.html" else fname[:-5] if fname.endswith(".html") else fname
+
 def canonical(fname):
-    return f'    <link rel="canonical" href="{SITE_URL}{"" if fname == "index.html" else fname}" />\n'
+    return f'    <link rel="canonical" href="{SITE_URL}{bez_html(fname)}" />\n'
+
+_STRANE = r'(proizvodi|proizvod-[a-z0-9-]+|proizvod|boja-po-uzorku|o-nama|kontakt)'
+
+def clean_links(html):
+    """Linkovi i adrese na sajtu bez „.html“: href="proizvodi.html?x" -> href="proizvodi?x", index.html -> ./"""
+    html = re.sub(r'((?:href|action)=")(?:\./)?index\.html', r'\1./', html)
+    html = re.sub(r'((?:href|action)=")' + _STRANE + r'\.html', r'\1\2', html)
+    html = re.sub(re.escape(SITE_URL) + r'index\.html', SITE_URL, html)
+    html = re.sub('(' + re.escape(SITE_URL) + ')' + _STRANE + r'\.html', r'\1\2', html)
+    return html
 
 def ld_json(data):
     txt = _json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
@@ -1176,6 +1190,7 @@ for fname, title, meta, scripts, main in PAGES:
         html = html.replace("</title>\n", "</title>\n" + canonical(fname), 1)
     if fname in ("index.html", "o-nama.html", "kontakt.html"):
         html = html.replace("  </head>", ld_json(RADNJA) + "  </head>", 1)
+    html = clean_links(html)
     with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
         f.write(html)
     print("napisano", fname, len(html))
@@ -1296,7 +1311,7 @@ for p in PRODUCTS:
     brand = BRANDS.get(p["brand"], p["brand"])
     cat1 = CATS.get(p["cat"], [p["cat"], p["cat"]])[1]
     fname = product_page_url(p)
-    url = SITE_URL + fname
+    url = SITE_URL + bez_html(fname)
     title = f'{p["name"]}, {brand} | Supreme & Pro'
     if p.get("desc"):
         desc = short(p["desc"], 120) + f" {brand}, Supreme & Pro Podgorica."
@@ -1319,14 +1334,15 @@ for p in PRODUCTS:
                 .replace("@@STATIC@@", product_static(p, brand, cat1)))
     html = html.replace("</title>\n", "</title>\n" + canonical(fname), 1)
     html = html.replace("  </head>", product_ld(p, brand, cat1, url) + "  </head>", 1)
+    html = clean_links(html)
     with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
         f.write(html)
 print("napisano strana proizvoda:", len(PRODUCTS))
 
 # ---------------------------------------------------------------- sitemap.xml i robots.txt
 _today = _dt.date.today().isoformat()
-_urls = [SITE_URL] + [SITE_URL + f for f in ("proizvodi.html", "boja-po-uzorku.html", "o-nama.html", "kontakt.html")]
-_urls += [SITE_URL + product_page_url(p) for p in PRODUCTS]
+_urls = [SITE_URL] + [SITE_URL + bez_html(f) for f in ("proizvodi.html", "boja-po-uzorku.html", "o-nama.html", "kontakt.html")]
+_urls += [SITE_URL + bez_html(product_page_url(p)) for p in PRODUCTS]
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in _urls:
@@ -1335,3 +1351,25 @@ with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
 with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
 print("napisano sitemap.xml (", len(_urls), "adresa) i robots.txt")
+
+# ---------------------------------------------------------------- .htaccess (adrese bez .html na serveru)
+HTACCESS = """# Supreme & Pro: adrese strana bez .html (supremeandpro.me/proizvodi umesto /proizvodi.html)
+# Pravi ga _alati/build.py. Ovaj fajl MORA na server (u isti folder gde je index.html).
+Options -MultiViews
+DirectoryIndex index.html
+RewriteEngine On
+
+# stare adrese sa .html trajno vode na nove (i Google ih tako upamti)
+RewriteCond %{THE_REQUEST} \\s/+index\\.html[\\s?] [NC]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \\s/+([^?\\s]+?)\\.html[\\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# adresa bez .html otvara odgovarajući .html fajl
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+"""
+with open(os.path.join(ROOT, ".htaccess"), "w", encoding="utf-8") as f:
+    f.write(HTACCESS)
+print("napisano .htaccess")

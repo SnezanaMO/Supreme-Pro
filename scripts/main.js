@@ -7,6 +7,13 @@
   var ICON_CAN =
     '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h12v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M6 6c0-1.7 2.7-3 6-3s6 1.3 6 3"/><path d="M9 11h6"/></svg>';
 
+  /* adrese strana bez „.html“ (supremeandpro.me/proizvodi); server ih prepoznaje preko .htaccess.
+     Pregled na claude.ai ovde upisuje ".html". */
+  var EXT = "";
+  function page(name) {
+    return name + EXT;
+  }
+
   var products = window.SP_PRODUCTS || [];
   var brands = window.SP_BRANDS || {};
   var categories = window.SP_CATEGORIES || {};
@@ -45,9 +52,9 @@
     return c ? c[singular ? 1 : 0] : key;
   }
 
-  /* svaki proizvod ima svoju stranu (proizvod-<id>.html), pravi je _alati/build.py */
+  /* svaki proizvod ima svoju stranu (proizvod-<id>.html, adresa bez .html), pravi je _alati/build.py */
   function productUrl(p) {
-    return "proizvod-" + encodeURIComponent(p.id) + ".html";
+    return page("proizvod-" + encodeURIComponent(p.id));
   }
 
   function inquiryUrl(p, variant, qty, color) {
@@ -55,7 +62,7 @@
     if (variant && variant.size) text += ", pakovanje " + variant.size;
     if (color) text += ", boja " + color;
     if (qty && qty > 1) text += ", količina " + qty;
-    return "kontakt.html?proizvod=" + encodeURIComponent(text);
+    return page("kontakt") + "?proizvod=" + encodeURIComponent(text);
   }
 
   function fallbackImage(p) {
@@ -284,6 +291,7 @@
     priceLabel: priceLabel,
     brandLabel: brandLabel,
     catLabel: catLabel,
+    page: page,
     productUrl: productUrl,
     inquiryUrl: inquiryUrl,
     variantImage: variantImage,

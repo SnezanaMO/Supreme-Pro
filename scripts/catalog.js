@@ -180,7 +180,7 @@
     var qs = p.toString();
     history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : ""));
     /* „Nazad na katalog“ na stranici proizvoda vraća na ovu listu */
-    store("sp-katalog", "proizvodi.html" + (qs ? "?" + qs : ""));
+    store("sp-katalog", SP.page("proizvodi") + (qs ? "?" + qs : ""));
   }
 
   function renderActive() {

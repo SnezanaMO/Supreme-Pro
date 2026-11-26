@@ -1,4 +1,4 @@
-/* Supreme & Pro — stranica proizvoda (proizvod-<id>.html, a za stare linkove proizvod.html?id=...) */
+/* Supreme & Pro — stranica proizvoda (proizvod-<id>, a za stare linkove proizvod?id=...) */
 (function () {
   "use strict";
   var SP = window.SP;
@@ -10,7 +10,7 @@
   if (backLink) {
     try {
       var lastList = window.sessionStorage.getItem("sp-katalog");
-      if (lastList && /^proizvodi\.html(\?[^#]*)?$/.test(lastList)) backLink.href = lastList;
+      if (lastList && /^proizvodi(\.html)?(\?[^#]*)?$/.test(lastList)) backLink.href = lastList;
     } catch (e) {
       /* bez pamćenja: obični link na katalog */
     }
@@ -52,13 +52,13 @@
       '<section class="not-found"><div class="container stack">' +
       '<p class="eyebrow">Greška</p><h1 class="title-lg">Proizvod nije <em>pronađen</em></h1>' +
       '<p class="text">Proizvod koji tražite ne postoji ili je uklonjen iz kataloga.</p>' +
-      '<a class="btn btn--red" href="proizvodi.html">Nazad na katalog' + ICON.arrow + "</a></div></section>";
+      '<a class="btn btn--red" href="' + SP.page("proizvodi") + '">Nazad na katalog' + ICON.arrow + "</a></div></section>";
     return;
   }
 
   var brand = SP.brandLabel(p.brand);
   var catSingular = SP.catLabel(p.cat, true);
-  var catUrl = "proizvodi.html?kategorija=" + encodeURIComponent(p.cat);
+  var catUrl = SP.page("proizvodi") + "?kategorija=" + encodeURIComponent(p.cat);
   var multi = p.v.length > 1;
   var state = { sel: 0, qty: 1, color: found.c || 0 };
   var colored = SP.hasColors(p);
