@@ -1,4 +1,4 @@
-/* Supreme & Pro — stranica proizvoda (proizvod.html?id=...) */
+/* Supreme & Pro — stranica proizvoda (proizvod-<id>.html, a za stare linkove proizvod.html?id=...) */
 (function () {
   "use strict";
   var SP = window.SP;
@@ -43,7 +43,7 @@
   };
 
   var root = document.getElementById("product-root");
-  var id = new URLSearchParams(window.location.search).get("id");
+  var id = new URLSearchParams(window.location.search).get("id") || root.getAttribute("data-id");
   var found = id && SP.resolve(id);
   var p = found && found.p;
 

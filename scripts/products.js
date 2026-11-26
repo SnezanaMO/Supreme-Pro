@@ -2,7 +2,7 @@
   Supreme & Pro — katalog proizvoda
   ---------------------------------
   Svaki red je jedan proizvod. Polja:
-    id    – jedinstveni naziv za link (proizvod.html?id=...)
+    id    – jedinstveni naziv za link (strana proizvod-<id>.html)
     brand – ključ proizvođača (vidi SP_BRANDS ispod)
     cat   – ključ kategorije (vidi SP_CATEGORIES ispod)
     name  – naziv proizvoda

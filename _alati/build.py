@@ -3,7 +3,7 @@ import sys, os, re
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSS_V = "20261123f"
-JS_V = "20261125d"
+JS_V = "20261126a"
 
 def svg(paths, size=18, sw="1.8", cls=""):
     c = f' class="{cls}"' if cls else ""
@@ -70,7 +70,9 @@ def head(title, meta, scripts):
 
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="{FONTS}" rel="stylesheet" />
@@ -337,16 +339,16 @@ POINTS = [
 
 index_meta = """    <meta
       name="description"
-      content="Prodavnica specijalizovana za prodaju auto boja i lakova. Nudimo širok asortiman i pravljenje specifičnih, prilagođenih boja za sve tipove automobila."
+      content="Boje i lakovi za auta u Podgorici: auto boje, lakovi, prajmeri, kitovi, brusni papir i sva oprema za farbanje auta. Pravljenje boja po uzorku. Supreme &amp; Pro, boje i lakovi Kico."
     />
     <meta
       name="keywords"
-      content="auto boje, auto lakovi, farbanje auta, boje po uzorku, prilagođene auto boje, auto farbara"
+      content="boje i lakovi, auto boje, boje za auta, boje i lakovi Kico, oprema za farbanje auta, auto lakovi, farbanje auta, boje po uzorku, auto boje Podgorica"
     />
-    <meta property="og:title" content="Auto boje i lakovi | Pravljenje boja po uzorku" />
+    <meta property="og:title" content="Auto boje i lakovi Podgorica | Supreme &amp; Pro" />
     <meta
       property="og:description"
-      content="Prodaja auto boja i lakova. Pravljenje boja po uzorku za sve marke i modele vozila."
+      content="Boje i lakovi za auta, oprema za farbanje auta i pravljenje boja po uzorku za sve marke i modele vozila."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://supremeandpro.me/" />
@@ -500,13 +502,13 @@ index_main = f"""
 # ======================================================================
 catalog_meta = """    <meta
       name="description"
-      content="Online katalog auto boja, lakova i pratećeg materijala: prajmeri, kitovi, herteri, razređivači, brusni papir, polir paste i oprema."
+      content="Online katalog: auto boje i lakovi, boje za auta, prajmeri, kitovi, herteri, razređivači, brusni papir, polir paste i oprema za farbanje auta. Supreme &amp; Pro, Podgorica."
     />
     <meta
       name="keywords"
-      content="auto boje, auto lakovi, herter, prajmer, filer, kit, razređivač, brusni papir, polir pasta, Standox, Nexa, Sprint, Mirka, 3M"
+      content="boje i lakovi, auto boje, boje za auta, oprema za farbanje auta, auto lakovi, herter, prajmer, filer, kit, razređivač, brusni papir, polir pasta, Standox, Sprint, Mirka, 3M"
     />
-    <meta property="og:title" content="Katalog proizvoda | Supreme &amp; Pro" />
+    <meta property="og:title" content="Auto boje, lakovi i oprema za farbanje auta | Supreme &amp; Pro" />
     <meta property="og:description" content="Auto boje, lakovi i prateći materijal vodećih proizvođača." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://supremeandpro.me/proizvodi.html" />
@@ -611,6 +613,7 @@ product_meta = """    <meta
       name="description"
       content="Auto boje, lakovi i prateći materijal poznatih proizvođača. Supreme &amp; Pro, Podgorica."
     />
+    <meta name="robots" content="noindex, follow" />
     <meta property="og:type" content="product" />
     <meta property="og:image" content="./images/Supreme&amp;pro.png" />"""
 
@@ -653,6 +656,9 @@ onama_title, onama_meta = extract_meta(open(os.path.join(ROOT, "o-nama.html"), e
 kontakt_title, kontakt_meta = extract_meta(open(os.path.join(ROOT, "kontakt.html"), encoding="utf-8").read())
 kontakt_meta = kontakt_meta.replace("Pon - Sub 08h - 16h", "Pon – Sub 08:00 – 16:00").replace("Radno vrijeme", "Radno vreme").replace("Nova Dalmatinska, Tološi, Podgorica", "Dalmatinska 186, Tološi, Podgorica")
 sample_meta = sample_meta.replace("Supreme &amp; Pro, Tološi, Podgorica.", "Supreme &amp; Pro, Podgorica.")
+sample_title = "Auto boja po uzorku i kodu, Podgorica | Supreme &amp; Pro"
+onama_title = "O nama, boje i lakovi Podgorica | Supreme &amp; Pro"
+kontakt_title = "Kontakt, auto boje i lakovi Tološi | Supreme &amp; Pro"
 onama_meta = onama_meta.replace("u Tološima, Podgorica", "u Podgorici").replace("prodavnica auto boja, Tološi, boje", "prodavnica auto boja, boje")
 
 PROCESS = [
@@ -1072,8 +1078,8 @@ kontakt_main = f"""
 """
 
 PAGES = [
-    ("index.html", "Supreme &amp; Pro | Auto boje i lakovi", index_meta, ["products.js", "main.js", "home.js"], index_main),
-    ("proizvodi.html", "Online katalog proizvoda | Supreme &amp; Pro", catalog_meta, ["products.js", "main.js", "catalog.js"], catalog_main),
+    ("index.html", "Auto boje i lakovi Podgorica | Supreme &amp; Pro", index_meta, ["products.js", "main.js", "home.js"], index_main),
+    ("proizvodi.html", "Auto boje, lakovi i oprema za farbanje auta | Supreme &amp; Pro", catalog_meta, ["products.js", "main.js", "catalog.js"], catalog_main),
     ("proizvod.html", "Proizvod | Supreme &amp; Pro", product_meta, ["products.js", "main.js", "product.js"], product_main),
     ("boja-po-uzorku.html", sample_title, sample_meta, ["main.js"], sample_main),
     ("o-nama.html", onama_title, onama_meta, ["products.js", "main.js"], onama_main),
@@ -1127,8 +1133,205 @@ def pictures(page_html):
         )
     return re.sub(r'<img [^>]*?src="(images/[^"]+)"[^>]*/>', repl, page_html)
 
+
+# ---------------------------------------------------------------- SEO
+import json as _json, datetime as _dt
+from urllib.parse import quote as _quote
+
+def canonical(fname):
+    return f'    <link rel="canonical" href="{SITE_URL}{"" if fname == "index.html" else fname}" />\n'
+
+def ld_json(data):
+    txt = _json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return '    <script type="application/ld+json">\n' + txt + "\n    </script>\n"
+
+def abs_url(path):
+    return SITE_URL + _quote(path)
+
+# podaci o radnji za Google (adresa, telefon, radno vreme)
+RADNJA = {
+    "@context": "https://schema.org",
+    "@type": "AutoPartsStore",
+    "@id": SITE_URL + "#radnja",
+    "name": "Supreme & Pro",
+    "alternateName": ["Boje i lakovi Kico", "Supreme & Pro auto boje i lakovi"],
+    "description": "Boje i lakovi za auta: auto boje, lakovi i oprema za farbanje auta u Podgorici. Pravljenje boja po uzorku.",
+    "url": SITE_URL,
+    "logo": abs_url("images/Supreme&Pro-logo.png"),
+    "image": abs_url("images/og-image.png"),
+    "telephone": "+382 67 725 776",
+    "email": "info@supremeandpro.me",
+    "address": {"@type": "PostalAddress", "streetAddress": "Dalmatinska 186, Tološi", "addressLocality": "Podgorica",
+                "postalCode": "81000", "addressCountry": "ME"},
+    "hasMap": MAPS,
+    "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
+                                   "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                                   "opens": "08:00", "closes": "16:00"}],
+    "areaServed": {"@type": "Country", "name": "Crna Gora"},
+}
+
 for fname, title, meta, scripts, main in PAGES:
     html = pictures(og(cg(head(title, meta, scripts) + header(ACTIVE.get(fname, fname)) + main + footer())))
+    if fname != "proizvod.html":
+        html = html.replace("</title>\n", "</title>\n" + canonical(fname), 1)
+    if fname in ("index.html", "o-nama.html", "kontakt.html"):
+        html = html.replace("  </head>", ld_json(RADNJA) + "  </head>", 1)
     with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
         f.write(html)
     print("napisano", fname, len(html))
+
+
+# ---------------------------------------------------------------- posebna strana za svaki proizvod (za Google)
+# Ime fajla: proizvod-<id>.html u korenu sajta. Sadržaj je već upisan u HTML (Google ga odmah vidi),
+# a product.js ga posle zameni istom stranom sa izborom pakovanja i boje.
+_src = open(os.path.join(ROOT, "scripts/products.js"), encoding="utf-8").read()
+_a = _src.index("window.SP_PRODUCTS = [") + len("window.SP_PRODUCTS = [")
+PRODUCTS = [_json.loads(l.strip().rstrip(",")) for l in _src[_a:_src.index("\n];", _a)].split("\n") if l.strip()]
+
+def _js_obj(name):
+    st = _src.index("window." + name + " = {")
+    body = _src[st + len("window." + name + " = "):_src.index("};", st) + 1]
+    return _json.loads(re.sub(r'([{,]\s*)([A-Za-z0-9_]+)\s*:', r'\1"\2":', body))
+
+BRANDS, CATS = _js_obj("SP_BRANDS"), _js_obj("SP_CATEGORIES")
+E = lambda t: _html.escape(str(t), quote=True)
+
+def price_txt(n):
+    return (f"{n:.2f}".replace(".", ",") + " €") if isinstance(n, (int, float)) and n > 0 else "Na upit"
+
+def price_of(p, si, ci):
+    c = p["colors"][ci] if p.get("colors") else None
+    if c and isinstance(c.get("prices"), list) and si < len(c["prices"]):
+        return c["prices"][si]
+    if c and "price" in c:
+        return c["price"]
+    return p["v"][si]["price"]
+
+def first_img(p):
+    c = p["colors"][0] if p.get("colors") else None
+    if c and c.get("img"):
+        return c["img"]
+    return next((v["img"] for v in p["v"] if v.get("img")), "")
+
+def short(t, n=150):
+    t = " ".join(t.split())
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
+
+def product_page_url(p):
+    return f"proizvod-{p['id']}.html"
+
+def product_static(p, brand, cat1):
+    img = first_img(p)
+    sizes = [v["size"] for v in p["v"] if v.get("size")]
+    p0 = price_of(p, 0, 0)
+    rows = [("Proizvođač", brand), ("Kategorija", cat1), ("Šifra / naziv", p["name"])]
+    if sizes:
+        rows.append(("Pakovanja", " · ".join(sizes)))
+    if p.get("colors"):
+        rows.append(("Boje", " · ".join(c["n"] for c in p["colors"])))
+    own = p.get("colors") and any(isinstance(c.get("prices"), list) or "price" in c for c in p["colors"])
+    for si, v in enumerate(p["v"]):
+        if own:
+            for ci, c in enumerate(p["colors"]):
+                rows.append((f"Cijena ({v['size'] + ', ' if v.get('size') else ''}{c['n']})", price_txt(price_of(p, si, ci))))
+        else:
+            rows.append(("Cijena" + (f" ({v['size']})" if v.get("size") else ""), price_txt(v["price"])))
+    media = f'<img id="pd-img" src="{E(img)}" alt="{E(p["name"])}">' if img else '<span class="no-image"><span>Slika uskoro</span></span>'
+    return (
+        '<section class="container pd">'
+        f'<div class="pd__gallery"><div class="pd__stage">{media}<span class="tag">{E(cat1)}</span></div></div>'
+        '<div class="pd__info"><div class="stack" style="gap: 12px">'
+        f'<div class="pd__meta"><span class="pd__brand">{E(brand)}</span>'
+        f'<a class="tag" href="proizvodi.html?kategorija={_quote(p["cat"])}">{E(cat1)}</a></div>'
+        f'<h1 class="pd__title">{E(p["name"])}</h1>'
+        + (f'<p class="pd__desc">{E(p["desc"])}</p>' if p.get("desc") else "") +
+        '</div><div class="buy"><div class="buy__price"><div class="price-block">'
+        f'<span class="price-label">{"Maloprodajna cijena" if price_txt(p0) != "Na upit" else "Cijena"}</span>'
+        f'<span class="price">{price_txt(p0)}</span></div></div>'
+        '<p class="buy__note">Pozovite nas: <a href="tel:+38267725776">+382 67 725 776</a></p></div></div></section>'
+        '<section class="container pd-details">'
+        '<div class="panel panel--opis"><h2 class="title-md">O <em>proizvodu</em></h2>'
+        f'<p>{E(p.get("desc") or "Za više informacija o ovom proizvodu pošaljite nam upit ili nas pozovite.")}</p></div>'
+        '<div class="panel panel--spec"><h2 class="title-md">Specifikacija</h2><table class="spec-table"><tbody>'
+        + "".join(f'<tr><th scope="row">{E(a)}</th><td>{E(b)}</td></tr>' for a, b in rows) +
+        "</tbody></table></div></section>"
+    )
+
+def product_ld(p, brand, cat1, url):
+    d = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "sku": p["id"],
+         "brand": {"@type": "Brand", "name": brand}, "category": cat1, "url": url}
+    if p.get("desc"):
+        d["description"] = p["desc"]
+    imgs = []
+    for v in p["v"]:
+        if v.get("img") and abs_url(v["img"]) not in imgs:
+            imgs.append(abs_url(v["img"]))
+    for c in p.get("colors", []):
+        if c.get("img") and abs_url(c["img"]) not in imgs:
+            imgs.append(abs_url(c["img"]))
+    if imgs:
+        d["image"] = imgs
+    prices = sorted({price_of(p, si, ci) for si in range(len(p["v"])) for ci in range(max(1, len(p.get("colors", []))))
+                     if isinstance(price_of(p, si, ci), (int, float)) and price_of(p, si, ci) > 0})
+    seller = {"@type": "Organization", "name": "Supreme & Pro"}
+    if len(prices) == 1:
+        d["offers"] = {"@type": "Offer", "price": f"{prices[0]:.2f}", "priceCurrency": "EUR", "url": url, "seller": seller}
+    elif prices:
+        d["offers"] = {"@type": "AggregateOffer", "lowPrice": f"{prices[0]:.2f}", "highPrice": f"{prices[-1]:.2f}",
+                       "offerCount": len(prices), "priceCurrency": "EUR", "url": url, "seller": seller}
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Početna", "item": SITE_URL},
+        {"@type": "ListItem", "position": 2, "name": "Katalog", "item": SITE_URL + "proizvodi.html"},
+        {"@type": "ListItem", "position": 3, "name": cat1, "item": SITE_URL + "proizvodi.html?kategorija=" + _quote(p["cat"])},
+        {"@type": "ListItem", "position": 4, "name": p["name"], "item": url}]}
+    return ld_json(d) + ld_json(crumbs)
+
+# stare posebne strane proizvoda koje više ne postoje se brišu
+_ids = {p["id"] for p in PRODUCTS}
+for f in os.listdir(ROOT):
+    if f.startswith("proizvod-") and f.endswith(".html") and f[len("proizvod-"):-5] not in _ids:
+        os.remove(os.path.join(ROOT, f))
+
+for p in PRODUCTS:
+    brand = BRANDS.get(p["brand"], p["brand"])
+    cat1 = CATS.get(p["cat"], [p["cat"], p["cat"]])[1]
+    fname = product_page_url(p)
+    url = SITE_URL + fname
+    title = f'{p["name"]}, {brand} | Supreme & Pro'
+    if p.get("desc"):
+        desc = short(p["desc"], 120) + f" {brand}, Supreme & Pro Podgorica."
+    else:
+        desc = f'{p["name"]} ({brand}), {cat1.lower()}. Auto boje, lakovi i oprema za farbanje auta, Supreme & Pro Podgorica.'
+    img = first_img(p)
+    meta = (
+        '    <meta name="description" content="@@DESC@@" />\n'
+        '    <meta property="og:title" content="@@TITLE@@" />\n'
+        '    <meta property="og:description" content="@@DESC@@" />\n'
+        '    <meta property="og:type" content="product" />\n'
+        f'    <meta property="og:url" content="{url}" />\n'
+        '    <meta property="og:site_name" content="Supreme &amp; Pro" />\n'
+        f'    <meta property="og:image" content="{abs_url(img) if img else SITE_URL + "images/og-image.png"}" />\n'
+        '    <meta name="twitter:card" content="summary_large_image" />'
+    )
+    main = product_main.replace('<div id="product-root"></div>', f'<div id="product-root" data-id="{E(p["id"])}">@@STATIC@@</div>')
+    html = pictures(og(cg(head("@@TITLE@@", meta, ["products.js", "main.js", "product.js"]) + header("proizvodi.html") + main + footer())))
+    html = (html.replace("@@TITLE@@", E(title)).replace("@@DESC@@", E(desc))
+                .replace("@@STATIC@@", product_static(p, brand, cat1)))
+    html = html.replace("</title>\n", "</title>\n" + canonical(fname), 1)
+    html = html.replace("  </head>", product_ld(p, brand, cat1, url) + "  </head>", 1)
+    with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
+        f.write(html)
+print("napisano strana proizvoda:", len(PRODUCTS))
+
+# ---------------------------------------------------------------- sitemap.xml i robots.txt
+_today = _dt.date.today().isoformat()
+_urls = [SITE_URL] + [SITE_URL + f for f in ("proizvodi.html", "boja-po-uzorku.html", "o-nama.html", "kontakt.html")]
+_urls += [SITE_URL + product_page_url(p) for p in PRODUCTS]
+with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    for u in _urls:
+        f.write(f"  <url><loc>{E(u)}</loc><lastmod>{_today}</lastmod></url>\n")
+    f.write("</urlset>\n")
+with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
+print("napisano sitemap.xml (", len(_urls), "adresa) i robots.txt")

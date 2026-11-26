@@ -44,17 +44,21 @@ prod2 = re.sub(r'"img": "([^"]+)"', lambda m: '"img": "' + mapping.get(m.group(1
 open(os.path.join(OUT, 'scripts/products.js'), 'w', encoding='utf-8').write(prod2)
 for f in ['main.js', 'home.js', 'catalog.js', 'product.js']:
     shutil.copyfile(os.path.join(ROOT, 'scripts', f), os.path.join(OUT, 'scripts', f))
+# u pregledu nema posebnih strana proizvoda (proizvod-<id>.html): kartice vode na proizvod.html?id=
+mj = open(os.path.join(OUT, 'scripts/main.js'), encoding='utf-8').read()
+mj = mj.replace('return "proizvod-" + encodeURIComponent(p.id) + ".html";', 'return "proizvod.html?id=" + encodeURIComponent(p.id);')
+open(os.path.join(OUT, 'scripts/main.js'), 'w', encoding='utf-8').write(mj)
 shutil.copyfile(os.path.join(ROOT, 'styles/main.css'), os.path.join(OUT, 'styles/main.css'))
 
 for p in pages:
     t = open(os.path.join(ROOT, p), encoding='utf-8').read()
     t = re.sub(r'src="(images/[^"]+)"', lambda m: 'src="' + mapping[html.unescape(m.group(1))] + '"', t)
     t = t.replace('    <meta property="og:image" content="./images/Supreme&amp;pro.png" />\n', '')
-    t = t.replace('    <link rel="icon" href="/favicon.ico" type="image/x-icon" />\n', '')
+    t = re.sub(r'    <link rel="(icon|apple-touch-icon|canonical)"[^\n]*\n', '', t)
     t = re.sub(r'    <meta http-equiv="Content-Security-Policy"[^\n]*\n', '', t)  # pregled na claude.ai ima svoju zaštitu
     t = re.sub(r'<source [^>]*/>', '', t)  # u pregledu se koristi original (manje verzije su samo na sajtu)
     if p == 'index.html':
-        t = t.replace('<title>Supreme &amp; Pro | Auto boje i lakovi</title>', '<title>Supreme &amp; Pro</title>')
+        t = re.sub(r'<title>[^<]*</title>', '<title>Supreme &amp; Pro</title>', t, count=1)
         t = re.sub(r'^<!DOCTYPE html>\s*<html[^>]*>\s*<head>\s*', '', t)
         t = re.sub(r'^\s*<meta charset="UTF-8" />\s*\n', '', t)
         t = t.replace('    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n', '')

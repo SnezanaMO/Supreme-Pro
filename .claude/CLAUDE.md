@@ -80,6 +80,13 @@ Postupak i položaji teksta: `_alati/sabloni/UPUTSTVO.md`.
   - Pravilo korisnice: šta je na slici, to je u prodavnici → artikal mora da odgovara slici. „7580 Aditiv“ treba da postane U7580 VOC Nonstop prajmer filer (postoji 1 L); za U7560 pitati boju (bela/siva) i pakovanje (nađeno samo 3,5 L).
   - Pitanja: pakovanje Easy Herter 30-40.
 
+## SEO (26.11.)
+- Ključne reči korisnice: boje i lakovi, auto boje, boje za auta, boje i lakovi Kico, oprema za farbanje auta (u naslovima, opisima, keywords i u podacima o radnji kao `alternateName`).
+- build.py pravi posebnu stranu za svaki proizvod `proizvod-<id>.html` (naziv, opis, slika, cena, specifikacija već upisani u HTML + JSON-LD Product i BreadcrumbList); product.js je posle zameni (id iz `data-id` na `#product-root`). Kartice vode na te strane (`productUrl` u main.js). Stari linkovi `proizvod.html?id=` i aliasi i dalje rade; `proizvod.html` ima noindex.
+- build.py pravi i `sitemap.xml`, `robots.txt`, kanonske adrese, JSON-LD radnje (AutoPartsStore: adresa, telefon, radno vreme) na naslovnoj, O nama i Kontakt.
+- Ikonice (`favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`): `python3 _alati/ikonice.py` od logoa koji je korisnica poslala (`_alati/logo-za-ikonice.png`), logo se NE menja. Korisnica se naljutila kad sam sam napravio ikonicu od slova logoa: logo i ikonice nikad ne menjati bez pitanja.
+- preview_build.py vraća linkove kartica na `proizvod.html?id=` (u pregledu nema posebnih strana).
+
 ## Otvoreno
 - Excel za klijenta: `python3 _alati/napravi_excel.py` pravi `_alati/proizvodi.xlsx` (red = proizvod + pakovanje, „Ima sliku?“ samo kao oznaka Ima/Nema, BEZ sličica, „Cijena (€)“ koju klijent menja direktno, napomena, šifra). Bez dodatnih kolona i listova (korisnik ne želi „nova cijena“ i slično). Kad se vrati: uneti izmenjene cene u products.js po šifri + pakovanju.
 - Ponuđena napomena na stranici proizvoda: „Slike proizvoda su ilustrativne. Izgled ambalaže se može razlikovati.“ (čeka odgovor).

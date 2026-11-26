@@ -45,8 +45,9 @@
     return c ? c[singular ? 1 : 0] : key;
   }
 
+  /* svaki proizvod ima svoju stranu (proizvod-<id>.html), pravi je _alati/build.py */
   function productUrl(p) {
-    return "proizvod.html?id=" + encodeURIComponent(p.id);
+    return "proizvod-" + encodeURIComponent(p.id) + ".html";
   }
 
   function inquiryUrl(p, variant, qty, color) {
