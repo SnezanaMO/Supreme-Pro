@@ -140,5 +140,7 @@ Kako radimo jednu sliku (redom):
 - Pitanja za korisnika: slika GMC628 ili GMC618.
 - Pre slanja na server: obrisati neiskorišćene slike i dati spisak fajlova za upload.
 - Forme na sajtu ne šalju poruke (samo obaveštenje sa telefonom i e-mailom); ako korisnica želi pravo slanje, prvo objasniti opcije i pitati.
+- SERVER (26.11., korisnica): sajt je na NJENOM web serveru na Hetzneru, nginx (NIJE Apache/cPanel) → `.htaccess` se NE čita; za adrese bez .html treba u nginx podešavanje `try_files $uri $uri.html $uri/ =404;` i preusmerenje starih `/x.html` na `/x`. PHP verovatno nema. Ima SVOJ mail server.
+  - Slanje formi (do sad koristila EmailJS, želi bez posrednika): predlog = mali Python program na serveru (smtplib, bez dodatnih paketa, systemd servis na 127.0.0.1), nginx prosleđuje formu, šalje preko njenog mail servera (SMTP sa prijavom; lozinku upisuje ona na serveru). Zaštita: skriveno polje, vreme popunjavanja, ograničenje po adresi. Paziti na CSP (`connect-src 'self'`). Hetzner Cloud blokira izlazne portove 25 i 465 (587 radi). Ide korak po korak: prvo `python3 --version` i da li je mail server na istom serveru.
 - U `images/proizvodi` ima starih slika koje nijedna kartica ne koristi (npr. `20251115_*-removebg-preview.png`, `ChatGPT Image Nov 22...png`, `4cr-2100.png`...): obrisati pre slanja na server.
 - Na sajtu ne pisati „ovlašćeni/zvanični partner“ proizvođača.
