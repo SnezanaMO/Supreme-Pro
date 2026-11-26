@@ -140,6 +140,11 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - G3 Premium / Extra Plus / Wax: G3 + naziv, obojeni pravougaonik (crven / zelen / ljubičast), traka oko flaše sa fazama 1-2-3 (aktivne žute), crna traka sa pakovanjem i šifrom
 - G360: žuti tekst na crnom, tačke, znak „brzo napred“; čep crven. G3 Wax: čep crn (`cep()`)
 
+**3M Perfect-It flaša** — `python3 _alati/sabloni/3m_slike.py` (šablon `sablon-3m-flasa.webp`: crna flaša, prazna bela etiketa, 3M logo, žuti čep)
+- savijeno: cyl cx 626.5, r 190.5, b [[338,-26],[994,27]] (gornja ivica etikete na krajevima NIŽA, donja VIŠA: oko u visini sredine etikete); tekst samo na beloj etiketi
+- `extra_fine_plus()` = stara etiketa (radnja-60: ljubičasta i siva traka, plavo polje sa prevodima, „Perfect-It™“ uspravno, trouglovi finoće); `nova()` = nova etiketa (radnja-61: šifra gore desno, Perfect-It™ + naziv, obojeno polje sa prevodima, znakovi zaštite, pakovanje ℮)
+- čep se preboji (`cep()`): zeleni 51815, plavi 50383, beli 50417
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
