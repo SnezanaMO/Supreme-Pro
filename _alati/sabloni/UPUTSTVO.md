@@ -135,6 +135,11 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - limenka 1 L sa poklopcem (`sablon-nason-1l-poklopac.webp`): www R 30 y 481, broj B 79 y 742, naziv R 58 y 812, x 558 (ispod loga); cyl cx 627, r 418, b [[431,73],[1217,160]]
 - Merenje savijenosti: na ivici trake ili dnu uzmi y na sredini i y na x = cx ± dx; b = (y_sredina − y_strana) / (1 − cos(asin(dx/r))).
 
+**Farécla flaša** — `python3 _alati/sabloni/farecla_slike.py` (šablon `sablon-farecla-boca.webp`: ChatGPT žuta flaša, crna nalepnica sa ovalnim logom)
+- savijeno: cyl cx 627.5, r 189, b [[452,20],[1149,68]] (izmereno na rebru ispod ramena i na donjem rebru); nalepnica se senči po osvetljenju flaše (`senka`) i seče po obrisu flaše
+- G3 Premium / Extra Plus / Wax: G3 + naziv, obojeni pravougaonik (crven / zelen / ljubičast), traka oko flaše sa fazama 1-2-3 (aktivne žute), crna traka sa pakovanjem i šifrom
+- G360: žuti tekst na crnom, tačke, znak „brzo napred“; čep crven. G3 Wax: čep crn (`cep()`)
+
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.

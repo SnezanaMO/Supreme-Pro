@@ -3,7 +3,7 @@ import sys, os, re
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSS_V = "20261123f"
-JS_V = "20261126c"
+JS_V = "20261126d"
 
 def svg(paths, size=18, sw="1.8", cls=""):
     c = f' class="{cls}"' if cls else ""
@@ -309,7 +309,7 @@ CATS = [
     ("kit", "Kitovi", "Kitovi za popravke i izravnavanje površine.", "images/proizvodi/4cr-kit-2310.webp"),
     ("razredjivac,antisilikon", "Razređivači i antisilikoni", "Za razređivanje i odmašćivanje pre farbanja.", "images/proizvodi/sprint-razredjivac-1l.webp"),
     ("brus papir", "Brusni papir", "Abrazivi i brusni papir za pripremu površine.", "images/proizvodi/Mirka-Abralon.png"),
-    ("polir pasta", "Polir paste", "Paste za poliranje i završni sjaj.", "images/proizvodi/Farecla-g3-extra-plus.png"),
+    ("polir pasta", "Polir paste", "Paste za poliranje i završni sjaj.", "images/proizvodi/farecla-g3-extra-plus-1kg.webp"),
     ("alat,dodatna oprema", "Alati i oprema", "Pištolji, mašine i prateća oprema za lakirnice.", "images/proizvodi/sagola-4600.png"),
 ]
 
