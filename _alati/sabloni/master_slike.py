@@ -34,14 +34,34 @@ DIPLAST = [
 # visoka okrugla limenka 1 L (bivši Diacril): tekst savijen po valjku; sredina x 627
 XV = 627
 CYL_V = {"cx": 626.5, "r": 219.5, "b": [[830, 28], [1225, 49]]}
-DIMETAL = [
-    ["COD. 82.302/1LT", B, 15, K, 838, 740],
-    ["DIMETAL", B, 70, K, 884, XV, 360],
-    ["DILUENTE PER METALLIZZATI NORMALE", B, 21, K, 934, XV, 390],
-    [L, '', 3, K, 950, XV, 400],
-    ["THINNER FOR METALLIC PAINT STANDARD", B, 21, K, 967, XV, 390],
-    [L, '', 3, K, 983, XV, 400],
-    ["DILUANT POUR METALLISES STANDARD", B, 21, K, 1000, XV, 390],
+def dimetal(cod, it, en, fr):
+    # DIMETAL (fotografija radnja-38: COD. 62.302/1LT, crni tekst); spori/brzi: šifre sa dichemitaly.com (62.300 / 62.301)
+    return [
+        ["COD. " + cod + "/1LT", B, 15, K, 838, 740],
+        ["DIMETAL", B, 70, K, 884, XV, 360],
+        ["DILUENTE PER METALLIZZATI " + it, B, 21, K, 934, XV, 390],
+        [L, '', 3, K, 950, XV, 400],
+        ["THINNER FOR METALLIC PAINT " + en, B, 21, K, 967, XV, 390],
+        [L, '', 3, K, 983, XV, 400],
+        ["DILUANT POUR METALLISES " + fr, B, 21, K, 1000, XV, 390],
+        ["LT. 1", B, 18, K, 1026, 700],
+    ]
+DIMETAL = dimetal("62.302", "NORMALE", "STANDARD", "STANDARD")
+DIMETAL_SPORI = dimetal("62.300", "LENTO", "SLOW", "LENT")
+DIMETAL_BRZI = dimetal("62.301", "RAPIDO", "FAST", "RAPIDE")
+
+# DIASIL VOC 690 antisilikon (stara fotografija `git show HEAD~1:images/proizvodi/master-diasil-voc-690.png`: beli tekst na zelenom; COD 62.400 sa dichemitaly.com)
+WV = [244, 246, 244]
+DIASIL = [
+    ["COD. 62.400/1LT", B, 15, WV, 838, 740],
+    ["DIASIL VOC 690", B, 58, WV, 882, XV, 380],
+    ["2004/42/IIB(e)(850)690", B, 12, WV, 912, XV],
+    ["DILUENTE ANTISILICONE", B, 22, WV, 934, XV, 390],
+    [L, '', 3, WV, 950, XV, 400],
+    ["ANTI-SILICONE DEGREASER", B, 22, WV, 967, XV, 390],
+    [L, '', 3, WV, 983, XV, 400],
+    ["DILUANT DEGRAISSANT", B, 22, WV, 1000, XV, 390],
+    ["LT. 1", B, 18, WV, 1026, 700],
 ]
 
 # kofa 4 L (Converter No. 80): beli tekst kao na etiketi, savijen po valjku; sredina x 630
@@ -210,7 +230,10 @@ JOBS = [
     ('sablon-master-kofa-4l.webp', 'master-converter-80-4l.webp', CYL_K, CONVERTER),
     ('sablon-master-1l-pravougaona-crveni-cep.webp', 'master-acrimatt-2k-hs-1l.webp', None, ACRIMATT),
     ('sablon-master-1l-pravougaona-beli-cep.webp', 'master-diplast-1l.webp', None, DIPLAST),
-    ('sablon-master-1l-visoka-plavi-cep.webp', 'master-dimetal-1l.webp', CYL_V, DIMETAL),
+    ('sablon-master-1l-visoka-plavi-cep.webp', 'master-dimetal-normal-1l.webp', CYL_V, DIMETAL),
+    ('sablon-master-1l-visoka-plavi-cep.webp', 'master-dimetal-spori-1l.webp', CYL_V, DIMETAL_SPORI),
+    ('sablon-master-1l-visoka-plavi-cep.webp', 'master-dimetal-brzi-1l.webp', CYL_V, DIMETAL_BRZI),
+    ('sablon-master-1l-visoka-plavi-cep.webp', 'master-diasil-voc-690-1l.webp', CYL_V, DIASIL),
 ]
 for tpl, lit, oznaka in UNIHARD_JOBS:
     for brzina in ("spori", "normal", "brzi"):
