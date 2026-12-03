@@ -4,6 +4,8 @@
   var SP = window.SP;
   if (!SP) return;
   var esc = SP.esc;
+  /* glavna slika: telefon ~60% širine ekrana, tablet ~45%, računar do 480 px (pregledač bira 400, 800 ili 1200) */
+  var PD_SIZES = "(max-width: 759px) 60vw, (max-width: 1023px) 45vw, 480px";
 
   /* „Nazad na katalog“ vraća na listu sa istim filterima, sortiranjem i mestom u listi */
   var backLink = document.querySelector(".back-link");
@@ -80,7 +82,7 @@
           var img = SP.variantImage(p, i);
           return (
             '<button type="button" class="pd-thumb" data-idx="' + i + '" aria-label="Prikaži pakovanje ' + esc(v.size) + '">' +
-            (img ? '<img src="' + esc(img) + '" alt="">' : "") +
+            (img ? '<img ' + SP.imgAttrs(img, "40px") + ' alt="">' : "") +
             "<span>" + esc(v.size || "—") + "</span></button>"
           );
         })
@@ -123,7 +125,7 @@
     /* slika */
     '<div class="pd__gallery">' +
     '<div class="pd__stage">' +
-    (firstImg ? '<img id="pd-img" src="' + esc(firstImg) + '" alt="' + esc(p.name) + '">' : SP.noImageHTML()) +
+    (firstImg ? '<img id="pd-img" ' + SP.imgAttrs(firstImg, PD_SIZES) + ' alt="' + esc(p.name) + '">' : SP.noImageHTML()) +
     '<span class="tag">' + esc(catSingular) + "</span>" +
     (sizesList.length ? '<span class="pd__size-tag" id="pd-size-tag"></span>' : "") +
     "</div>" + thumbs + "</div>" +
@@ -216,7 +218,7 @@
     var cName = SP.colorName(p, state.color);
     if (imgEl) {
       var src = SP.productImage(p, state.sel, state.color);
-      if (src) imgEl.src = src;
+      if (src) SP.setImg(imgEl, src);
       imgEl.alt = p.name + (v.size ? ", pakovanje " + v.size : "") + (cName ? ", boja " + cName : "");
     }
     if (sizeTag) sizeTag.textContent = v.size ? "Pakovanje " + v.size : "";

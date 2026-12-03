@@ -159,5 +159,5 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
 2. Natpise i gramažu proveriti na internetu (sajt proizvođača, prodavnice, tehnički listovi). Ne verovati katalogu bez provere.
-3. Nove slike u `images/proizvodi/`, ažurirati `scripts/products.js` (i `img` po boji), obrisati stare slike koje se više ne koriste.
+3. Nove slike u `images/proizvodi/`, ažurirati `scripts/products.js` (i `img` po boji), pa `python3 _alati/slike_proizvoda.py`: original ide u `_alati/slike-proizvoda-originali/`, prave se 3 veličine (`images/proizvodi/400`, `800`, `1200`), putanja u products.js postaje `images/proizvodi/800/<ime>.webp`. Obrisati stare originale koji se više ne koriste (alat ih navede). Stara slika proizvoda za upoređivanje je u originalima.
 4. Commit, push na granu i na main, osvežiti pregled.

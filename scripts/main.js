@@ -119,6 +119,30 @@
     return (c && c.img) || variantImage(p, si || 0);
   }
 
+  /* slike proizvoda postoje u tri veličine (images/proizvodi/400, 800, 1200):
+     pregledač sam bira manju za telefon, a veću za tablet i računar */
+  var IMG_SIZES = [400, 800, 1200];
+  var CARD_SIZES = "(max-width: 759px) 34vw, 200px";
+
+  function srcsetOf(src) {
+    if (!src || src.indexOf("images/proizvodi/800/") === -1) return "";
+    return IMG_SIZES.map(function (w) {
+      return src.replace("images/proizvodi/800/", "images/proizvodi/" + w + "/") + " " + w + "w";
+    }).join(", ");
+  }
+
+  function imgAttrs(src, sizes) {
+    var set = srcsetOf(src);
+    return 'src="' + esc(src) + '"' + (set ? ' srcset="' + esc(set) + '" sizes="' + esc(sizes) + '"' : "");
+  }
+
+  function setImg(el, src) {
+    var set = srcsetOf(src);
+    if (set) el.srcset = set;
+    else el.removeAttribute("srcset");
+    el.src = src;
+  }
+
   function swatchStyle(c) {
     if (c.c === "multi") {
       return "background: conic-gradient(#d33 0 25%, #2b6cd6 0 50%, #f2c230 0 75%, #2fa35a 0)";
@@ -148,7 +172,7 @@
     var img = productImage(p, 0, 0);
     var url = productUrl(p);
     var media = img
-      ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">'
+      ? '<img ' + imgAttrs(img, CARD_SIZES) + ' alt="' + esc(p.name) + '" loading="lazy" decoding="async">'
       : noImageHTML();
 
     var sizes = "";
@@ -218,7 +242,7 @@
 
       var imgEl = card.querySelector(".card__media img");
       var src = productImage(p, si, ci);
-      if (imgEl && src) imgEl.src = src;
+      if (imgEl && src) setImg(imgEl, src);
 
       var nameEl = card.querySelector(".card__color-name");
       if (nameEl) nameEl.textContent = colorName(p, ci);
@@ -302,6 +326,8 @@
     colorName: colorName,
     colorsHTML: colorsHTML,
     productImage: productImage,
+    imgAttrs: imgAttrs,
+    setImg: setImg,
     priceOf: priceOf,
     variantOf: variantOf,
     colorHasOwnPrice: colorHasOwnPrice,

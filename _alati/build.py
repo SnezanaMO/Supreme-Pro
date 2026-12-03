@@ -3,7 +3,7 @@ import sys, os, re
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSS_V = "20261123f"
-JS_V = "20261203f"
+JS_V = "20261203g"
 
 def svg(paths, size=18, sw="1.8", cls=""):
     c = f' class="{cls}"' if cls else ""
@@ -303,14 +303,14 @@ def brand_strip(label, label_id):
 
 
 CATS = [
-    ("lak", "Lakovi", "2K bezbojni lakovi za završni sloj i visok sjaj.", "images/proizvodi/h59-5l.png"),
-    ("herter", "Herteri", "Učvršćivači za akrilne i poliuretanske boje i lakove.", "images/proizvodi/sprint-hardener-2.5l.webp"),
-    ("prajmer,filer", "Prajmeri i fileri", "Podloge i fileri za pripremu površine pre boje.", "images/proizvodi/sprint-f47.png"),
-    ("kit", "Kitovi", "Kitovi za popravke i izravnavanje površine.", "images/proizvodi/4cr-kit-2310.webp"),
-    ("razredjivac,antisilikon", "Razređivači i antisilikoni", "Za razređivanje i odmašćivanje pre farbanja.", "images/proizvodi/sprint-razredjivac-1l.webp"),
-    ("brus papir", "Brusni papir", "Abrazivi i brusni papir za pripremu površine.", "images/proizvodi/Mirka-Abralon.png"),
-    ("polir pasta", "Polir paste", "Paste za poliranje i završni sjaj.", "images/proizvodi/farecla-g3-extra-plus-1kg.webp"),
-    ("alat,dodatna oprema", "Alati i oprema", "Pištolji, mašine i prateća oprema za lakirnice.", "images/proizvodi/sagola-4600.png"),
+    ("lak", "Lakovi", "2K bezbojni lakovi za završni sloj i visok sjaj.", "images/proizvodi/400/h59-5l.webp"),
+    ("herter", "Herteri", "Učvršćivači za akrilne i poliuretanske boje i lakove.", "images/proizvodi/400/sprint-hardener-2.5l.webp"),
+    ("prajmer,filer", "Prajmeri i fileri", "Podloge i fileri za pripremu površine pre boje.", "images/proizvodi/400/sprint-f47.webp"),
+    ("kit", "Kitovi", "Kitovi za popravke i izravnavanje površine.", "images/proizvodi/400/4cr-kit-2310.webp"),
+    ("razredjivac,antisilikon", "Razređivači i antisilikoni", "Za razređivanje i odmašćivanje pre farbanja.", "images/proizvodi/400/sprint-razredjivac-1l.webp"),
+    ("brus papir", "Brusni papir", "Abrazivi i brusni papir za pripremu površine.", "images/proizvodi/400/mirka-abralon.webp"),
+    ("polir pasta", "Polir paste", "Paste za poliranje i završni sjaj.", "images/proizvodi/400/farecla-g3-extra-plus-1kg.webp"),
+    ("alat,dodatna oprema", "Alati i oprema", "Pištolji, mašine i prateća oprema za lakirnice.", "images/proizvodi/400/sagola-4600.webp"),
 ]
 
 def cat_tiles():
@@ -678,11 +678,11 @@ process_html = "\n".join(
 )
 
 SYSTEM = [
-    ("lak", "Lak", "images/proizvodi/h59-1l.png"),
-    ("herter", "Herter", "images/proizvodi/sprint-hardener-2.5l.webp"),
-    ("razredjivac", "Razređivač", "images/proizvodi/sprint-razredjivac-1l.webp"),
-    ("antisilikon", "Antisilikon", "images/proizvodi/4cr-0610-1l.webp"),
-    ("brus%20papir", "Brusni papir", "images/proizvodi/Mirka-Abralon.png"),
+    ("lak", "Lak", "images/proizvodi/400/h59-1l.webp"),
+    ("herter", "Herter", "images/proizvodi/400/sprint-hardener-2.5l.webp"),
+    ("razredjivac", "Razređivač", "images/proizvodi/400/sprint-razredjivac-1l.webp"),
+    ("antisilikon", "Antisilikon", "images/proizvodi/400/4cr-0610-1l.webp"),
+    ("brus%20papir", "Brusni papir", "images/proizvodi/400/mirka-abralon.webp"),
 ]
 
 system_html = "\n".join(
@@ -1162,6 +1162,18 @@ def ld_json(data):
 def abs_url(path):
     return SITE_URL + _quote(path)
 
+# slike proizvoda u tri veličine (_alati/slike_proizvoda.py): u products.js je 800, pregledač bira 400/800/1200
+PD_SIZES = "(max-width: 759px) 60vw, (max-width: 1023px) 45vw, 480px"
+
+def img_size(path, w):
+    return path.replace("images/proizvodi/800/", f"images/proizvodi/{w}/")
+
+def img_attrs(path, sizes):
+    if "images/proizvodi/800/" not in path:
+        return f'src="{E(path)}"'
+    srcset = ", ".join(f"{img_size(path, w)} {w}w" for w in (400, 800, 1200))
+    return f'src="{E(path)}" srcset="{E(srcset)}" sizes="{E(sizes)}"'
+
 # podaci o radnji za Google (adresa, telefon, radno vreme)
 RADNJA = {
     "@context": "https://schema.org",
@@ -1253,7 +1265,7 @@ def product_static(p, brand, cat1):
                 rows.append((f"Cijena ({v['size'] + ', ' if v.get('size') else ''}{c['n']})", price_txt(price_of(p, si, ci))))
         else:
             rows.append(("Cijena" + (f" ({v['size']})" if v.get("size") else ""), price_txt(v["price"])))
-    media = f'<img id="pd-img" src="{E(img)}" alt="{E(p["name"])}">' if img else '<span class="no-image"><span>Slika uskoro</span></span>'
+    media = f'<img id="pd-img" {img_attrs(img, PD_SIZES)} alt="{E(p["name"])}">' if img else '<span class="no-image"><span>Slika uskoro</span></span>'
     return (
         '<section class="container pd">'
         f'<div class="pd__gallery"><div class="pd__stage">{media}<span class="tag">{E(cat1)}</span></div></div>'
@@ -1281,11 +1293,11 @@ def product_ld(p, brand, cat1, url):
         d["description"] = p["desc"]
     imgs = []
     for v in p["v"]:
-        if v.get("img") and abs_url(v["img"]) not in imgs:
-            imgs.append(abs_url(v["img"]))
+        if v.get("img") and abs_url(img_size(v["img"], 1200)) not in imgs:
+            imgs.append(abs_url(img_size(v["img"], 1200)))
     for c in p.get("colors", []):
-        if c.get("img") and abs_url(c["img"]) not in imgs:
-            imgs.append(abs_url(c["img"]))
+        if c.get("img") and abs_url(img_size(c["img"], 1200)) not in imgs:
+            imgs.append(abs_url(img_size(c["img"], 1200)))
     if imgs:
         d["image"] = imgs
     prices = sorted({price_of(p, si, ci) for si in range(len(p["v"])) for ci in range(max(1, len(p.get("colors", []))))
@@ -1327,7 +1339,7 @@ for p in PRODUCTS:
         '    <meta property="og:type" content="product" />\n'
         f'    <meta property="og:url" content="{url}" />\n'
         '    <meta property="og:site_name" content="Supreme &amp; Pro" />\n'
-        f'    <meta property="og:image" content="{abs_url(img) if img else SITE_URL + "images/og-image.png"}" />\n'
+        f'    <meta property="og:image" content="{abs_url(img_size(img, 1200)) if img else SITE_URL + "images/og-image.png"}" />\n'
         '    <meta name="twitter:card" content="summary_large_image" />'
     )
     main = product_main.replace('<div id="product-root"></div>', f'<div id="product-root" data-id="{E(p["id"])}">@@STATIC@@</div>')

@@ -59,6 +59,7 @@ for p in pages:
     t = re.sub(r'    <link rel="(icon|apple-touch-icon|canonical)"[^\n]*\n', '', t)
     t = re.sub(r'    <meta http-equiv="Content-Security-Policy"[^\n]*\n', '', t)  # pregled na claude.ai ima svoju zaštitu
     t = re.sub(r'<source [^>]*/>', '', t)  # u pregledu se koristi original (manje verzije su samo na sajtu)
+    t = re.sub(r' (?:srcset|sizes)="[^"]*"', '', t)  # slike proizvoda: u pregledu samo jedna veličina
     t = re.sub(r'((?:href|action)=")\./(["#?])', r'\1index.html\2', t)  # linkovi bez .html -> sa .html
     t = re.sub(r'((?:href|action)=")(proizvodi|proizvod|boja-po-uzorku|o-nama|kontakt)([?#"])', r'\1\2.html\3', t)
     if p == 'index.html':
