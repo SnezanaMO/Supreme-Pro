@@ -128,7 +128,7 @@ Kako radimo jednu sliku (redom):
   - Pitanja: pakovanje Easy Herter 30-40.
 
 ## Cene po tabeli klijenta (3.12.)
-- Klijent vratio Excel (pravljen 23.11., commit c713950) sa trenutnim cenama i ~110 novih redova bez šifre. Skripta u scratchpad-u `azuriraj_cene.py` (cene po šifri + pakovanju, „obrisi“ = brisanje, „nema“/„na upit“/prazno = Na upit).
+- Klijent vratio Excel (pravljen 23.11., commit c713950) sa trenutnim cenama i ~110 novih redova bez šifre. Skripta `_alati/azuriraj_cene_2026-12-03.py` (jednokratna, za uvid) (cene po šifri + pakovanju, „obrisi“ = brisanje, „nema“/„na upit“/prazno = Na upit).
 - Obrisana 3M zaštitna traka 50 m (24/36/48). Dodato 70 kartica (novi proizvođači KCC i Norton u SP_BRANDS; traka proizvođača na naslovnoj NIJE menjana). Iste stvari u više boja/veličina = jedna kartica (4CR 3610 sunđer, 7425 sprej, CRS obostrana spužva, Structure sprej, Norton Cyclonic, KCC Plastobit, rukavice, odijelo, polumaska 3M 6200/6300, infracrvena lampa). Duplikati iz novih redova nisu dodavani (predfilter 3M, 4330, 7445, 7460, CRS traka za linije, CRS dupla 9 mm, CRS magična krpa = mikrofiber krpa, PPG 9-070, Atlas trake).
 - 4CR krep traka: 18 / 24 / 36 mm; 4CR 5185 dupla traka 6 / 9 / 12 mm; CRS dupla 6 / 9 / 12 mm; Smirdex rezna ploča 115×1 / 125×1 / 180×1,6.
 - Gumena špahtla i gumeni disk 3804 prebačeni na 4CR (nove šifre `2712-gumena-spahtla-4cr`, `3804-gumeni-disk-za-skidanje-naljepnica-4cr`, stare su aliasi).
