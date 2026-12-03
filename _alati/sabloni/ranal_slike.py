@@ -27,9 +27,16 @@ CYL = {
     'eco-herter': {"cx": 627.5, "r": 244.5, "b": [[177, 20], [1217, 86]]},
     'kit-zuti': {"cx": 625.5, "r": 568.5, "b": [[430, 95], [1062, 180]]},
     'kit-professional': {"cx": 625.5, "r": 572.5, "b": [[730, 150], [1073, 163]]},
+    'kit-uni': {"cx": 627.5, "r": 476.5, "b": [[737, 137], [1151, 159]]},
+    'set-primer': {"cx": 628, "r": 209.5, "b": [[596, 35], [1174, 63]]},
+    'set-primer-mala': {"cx": 637, "r": 146, "b": [[200, 8], [510, 12]]},     # mala limenka (herter) pod providnim poklopcem
+    'repair-box': {"cx": 636, "r": 251.5, "b": [[668, 53], [1160, 78]]},
 }
 TELO = {'professional': (150, 1160), 'eco': (150, 1160), 'herter': (150, 1165), 'eco-herter': (150, 1170),
-        'kit-zuti': (400, 1000), 'kit-professional': (420, 1030)}
+        'kit-zuti': (400, 1000), 'kit-professional': (420, 1030), 'kit-uni': (600, 1200),
+        'set-primer': (585, 1200), 'set-primer-mala': (212, 500), 'repair-box': (655, 1185)}
+# redovi iz kojih se uzima senčenje po kolonama (gde je telo limenke, ne providni poklopac)
+SENKA = {'kit-uni': (800, 1100), 'set-primer': (750, 1150), 'set-primer-mala': (300, 480), 'repair-box': (900, 1100)}
 
 LAK_PREVODI = ["AKRYLOWY LAKIER BEZBARWNY", "АКРИЛОВЫЙ БЕСЦВЕТНЫЙ ЛАК", "AKRYLOVÝ BEZBARVÝ LAK", "AKRYLOVÝ BEZFAREBNÝ LAK",
                "ACRYL KLARLACK", "ESMALTE ACRÍLICO INCOLOR", "AKRILNI BEZBOJNI LAK", "LACA ACRÍLICA TRANSPARENTE",
@@ -132,10 +139,13 @@ def senka(base, y0, y1):
     return np.clip(L / max(1, np.percentile(L[tel], 97)), 0.55, 1.0) * 0.25 + 0.78
 
 
-def napravi(vrsta, sloj, base=None):
+def napravi(vrsta, sloj, base=None, poklopac=False):
     base = base or Image.open(S + f'sablon-ranal-{vrsta}.webp').convert('RGBA')
     la = np.asarray(cylinder(sloj.gotov(), CYL[vrsta])).astype(np.float32)
-    la[..., :3] *= senka(base, 300, 560)[None, :, None]
+    la[..., :3] *= senka(base, *SENKA.get(vrsta, (300, 560)))[None, :, None]
+    if poklopac:                                   # iza providnog poklopca: malo bleđe
+        la[..., :3] = la[..., :3] * 0.86 + np.array([215, 218, 225], np.float32) * 0.14
+        la[..., 3] *= 0.92
     a = np.asarray(base).astype(np.float32)
     ys = np.arange(N)[:, None]
     t0, t1 = TELO[vrsta]
@@ -253,6 +263,148 @@ def prebojaj_traku(base, rgb):
     return Image.fromarray(a.astype(np.uint8), 'RGBA')
 
 
+def ravno(vrsta, x):
+    """x na slici -> x u ravnom crtežu (pre savijanja)"""
+    c = CYL[vrsta]
+    return c["cx"] + c["r"] * np.arcsin(np.clip((x - c["cx"]) / c["r"], -0.999, 0.999))
+
+
+def traka(s, vrsta, x_do, y0, y1, rgb):
+    """uspravna traka uz levu ivicu (ravni crtež od 0 do x_do), ka ivici limenke tamnija kao prava"""
+    c = CYL[vrsta]
+    w, h = int(x_do * SC), int((y1 - y0) * SC)
+    u = np.arange(w) / SC
+    th = np.clip((u - c["cx"]) / c["r"], -np.pi / 2, np.pi / 2)
+    f = 0.86 + 0.14 * np.cos(th)
+    a = np.zeros((h, w, 4), np.float32)
+    a[..., :3] = np.array(rgb, np.float32)[None, None, :] * f[None, :, None]
+    a[..., 3] = 255
+    s.im.alpha_composite(Image.fromarray(a.astype(np.uint8), 'RGBA'), (0, int(y0 * SC)))
+
+
+def uspravno(s, t, px, boja, cx, cy, maxh=None):
+    """natpis uspravno (čita se odozdo nagore)"""
+    u = Sloj()
+    u.text(t, DX, px, boja, X, X)
+    g = u.im.crop(u.im.getbbox()).rotate(90, expand=True)
+    if maxh and g.size[1] > maxh * SC:
+        g = g.resize((g.size[0], int(maxh * SC)), Image.LANCZOS)
+    s.im.alpha_composite(g, (int(cx * SC - g.size[0] / 2), int(cy * SC - g.size[1] / 2)))
+
+
+def kit_uni():
+    """Uni: žuta limenka, uspravno FILLER na žutoj traci levo, plava traka ispod naziva"""
+    v = 'kit-uni'
+    s = Sloj()
+    x0 = ravno(v, 330)                                   # žuta traka do x 330 na slici
+    traka(s, v, x0, 750, 1150, (252, 216, 26))
+    uspravno(s, "FILLER", 132, (20, 20, 22), ravno(v, 250), 950, maxh=380)
+    xl = ravno(v, 352)
+    Wt = (246, 246, 248)
+    s.text("UNI", DX, 100, Wt, xl, 812, left=True)
+    s.text("POLYESTER FILLER", DX, 44, Wt, xl + 2, 884, left=True, maxw=620)
+    s.text("SZPACHLÓWKA POLIESTROWA", DX, 38, (205, 228, 246), xl + 2, 932, left=True, maxw=640)
+    s.rect(xl, 956, ravno(v, 890), 982, (38, 150, 224))
+    for i, t in enumerate(["Полиэфирная шпатлевка | Polyesterový tmel", "Polyesterspachtel | Поліефірна шпаклівка",
+                           "Massa poliéster | Poliesterinis glaistas | Poliesterski kit", "Masilla de poliéster | Mastic polyester"]):
+        s.text(t, R, 23, (232, 232, 236), xl + 2, 1012 + i * 29, left=True, maxw=660)
+    return s
+
+
+def set_primer_velika():
+    v = 'set-primer'
+    s = Sloj()
+    x0 = ravno(v, 478)                                   # plava traka levo
+    traka(s, v, x0, 712, 1172, (36, 102, 204))
+    uspravno(s, "ACRYL PRIMER", 74, (14, 30, 72), ravno(v, 446), 945, maxh=430)
+    xl = ravno(v, 496)
+    xd = ravno(v, 792)
+    Wt = (246, 246, 248)
+    s.text("SET", DX, 100, Wt, xl, 776, left=True)
+    s.text("ACRYL PRIMER", DX, 40, Wt, xl + 2, 846, left=True, maxw=xd - xl)
+    s.text("PODKŁAD AKRYLOWY", DX, 30, Wt, xl + 2, 900, left=True, maxw=xd - xl)
+    s.rect(xl - 4, 920, ravno(v, 812), 952, (136, 190, 72))
+    desno_boja(s, ["4:1 HS"], xd, 937, 0, 26, (238, 244, 228), DX)
+    desno(s, ["Акриловый грунт | Akrylový plnič", "Akrylový základný náter", "Acrylgrundierung | Base acrílica",
+              "Akrilni filer | Imprimación acrílica", "Akrilo gruntas | Apprêt acrylique"], xd, 982, 26, 19)
+    return s
+
+
+def set_primer_mala():
+    """herter u malom limenci pod poklopcem (natpis kao na staroj fotografiji: HIGH BUILD PRIMER, UTWARDZACZ, 4:1)"""
+    v = 'set-primer-mala'
+    s = Sloj()
+    s.rect(0, 274, 1254, 279, (0, 103, 214))            # plava linija ispod loga
+    xl = ravno(v, 528)
+    xd = ravno(v, 752)
+    Wt = (246, 246, 248)
+    s.text("HARDENER", DX, 27, Wt, xl, 300, left=True, maxw=xd - xl)
+    s.text("FOR HIGH BUILD", DX, 16, Wt, xl + 1, 327, left=True, maxw=xd - xl)
+    s.text("ACRYL PRIMER", DX, 25, Wt, xl, 352, left=True, maxw=xd - xl)
+    s.text("UTWARDZACZ", DX, 24, Wt, xl, 381, left=True, maxw=xd - xl)
+    s.text("DO PODKŁADU AKRYLOWEGO", DX, 11, Wt, xl + 1, 403, left=True, maxw=xd - xl)
+    s.rect(xl - 4, 414, ravno(v, 770), 434, (205, 212, 222))
+    desno_boja(s, ["4:1"], xd, 424, 0, 17, (24, 24, 30), DX)
+    desno(s, ["Отвердитель для акрилового грунта", "Tužidlo do akrylového plniče", "Härter für Acrylgrundierung",
+              "Endurecedor para bases acrílicas"], xd, 450, 13, 10.5)
+    return s
+
+
+def logo_sa_velike(base, sirina):
+    """RANAL logo isečen sa velike limenke istog šablona (crvena slova + ®), umanjen"""
+    a = np.asarray(base).astype(np.float32)[600:696, 490:790]
+    crv = a[..., 0] - np.maximum(a[..., 1], a[..., 2])
+    al = np.clip((crv - 25) / 140, 0, 1) * (a[..., 3] / 255)
+    im = np.zeros(a.shape, np.float32)
+    im[..., 0], im[..., 1], im[..., 2] = 238, 46, 50
+    im[..., 3] = al * 255
+    g = Image.fromarray(im.astype(np.uint8), 'RGBA')
+    g = g.crop(g.getbbox())
+    return g.resize((sirina, int(g.size[1] * sirina / g.size[0])), Image.LANCZOS)
+
+
+def set_primer():
+    base = Image.open(S + 'sablon-ranal-set-primer.webp').convert('RGBA')
+    out = napravi('set-primer', set_primer_velika(), base)
+    mala = napravi('set-primer-mala', set_primer_mala(), base, poklopac=True)
+    lg = np.asarray(logo_sa_velike(base, 128)).astype(np.float32)
+    lg[..., :3] = lg[..., :3] * 0.86 + np.array([215, 218, 225], np.float32) * 0.14
+    lg[..., 3] *= 0.92
+    lg = Image.fromarray(lg.astype(np.uint8), 'RGBA')
+    m = np.asarray(mala).astype(np.float32); o = np.asarray(out).astype(np.float32)
+    ys = np.arange(N)[:, None]
+    gore = (ys < 520)[..., None]
+    o = np.where(gore, m, o)
+    out = Image.fromarray(o.astype(np.uint8), 'RGBA')
+    out.alpha_composite(lg, (int(CYL['set-primer-mala']["cx"] - lg.size[0] / 2) - 2, 228))
+    return out
+
+
+def repair_box():
+    v = 'repair-box'
+    s = Sloj()
+    x0 = ravno(v, 474)                                   # narandžasta traka levo
+    traka(s, v, x0, 682, 1168, (250, 130, 56))
+    uspravno(s, "ADDS PRODUCTS", 60, (22, 26, 52), ravno(v, 428), 925, maxh=470)
+    xl = ravno(v, 492)
+    xd = ravno(v, 852)
+    Wt = (246, 246, 248)
+    s.text("REPAIR BOX", DX, 66, Wt, xl, 868, left=True, maxw=xd - xl)
+    s.text("ZESTAW NAPRAWCZY", DX, 36, Wt, xl + 2, 924, left=True, maxw=xd - xl)
+    s.rect(xl - 4, 946, ravno(v, 868), 974, (118, 52, 168))
+    desno(s, ["Ремонтный комплект | Opravárenská sada", "Sada na opravu | Reparaturset", "Ремонтний комплект | Set za popravak",
+              "Kit de reparação | Kit de reparación", "Kit de réparation | Komplektas remontui"], xd, 1000, 27, 19)
+    return s
+
+
+def desno_boja(s, redovi, x_desno, y0, korak, px, boja, font=R):
+    for i, t in enumerate(redovi):
+        sl = Sloj()
+        sl.text(t, font, px, boja, 10, 100, left=True)
+        g = sl.im.crop(sl.im.getbbox())
+        s.im.alpha_composite(g, (int(x_desno * SC - g.size[0]), int((y0 + i * korak) * SC - g.size[1] / 2)))
+
+
 if __name__ == '__main__':
     sacuvaj(napravi('professional', professional_lak("2:1 HS")), 'ranal-professional-clear-coat-hs.webp')
     sacuvaj(napravi('herter', herter("FOR ACRYL CLEAR COAT", "2:1 VHS", HERTER_LAK_PREVODI)), 'ranal-professional-herter-vhs.webp')
@@ -273,3 +425,6 @@ if __name__ == '__main__':
     sacuvaj(napravi('kit-zuti', kit_zuti("ALU"), prebojaj_traku(kz, (84, 90, 104))), 'ranal-kit-alu.webp')
     sacuvaj(napravi('kit-zuti', kit_zuti("GLASS MICRO"), prebojaj_traku(kz, (74, 178, 166))), 'ranal-kit-glass-micro.webp')
     sacuvaj(napravi('kit-professional', kit_professional()), 'ranal-kit-professional-3u1.webp')
+    sacuvaj(napravi('kit-uni', kit_uni()), 'ranal-kit-uni.webp')
+    sacuvaj(set_primer(), 'ranal-set-acryl-primer-4-1-hs.webp')
+    sacuvaj(napravi('repair-box', repair_box()), 'ranal-repair-box.webp')

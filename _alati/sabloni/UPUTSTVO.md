@@ -154,6 +154,7 @@ ChatGPT ne ume providnu pozadinu: tražiti jednobojnu svetlosivu („Plain solid
 - Professional: „PROFESSIONAL“ u okviru na širokoj zlatnoj traci (654–738), naziv na užoj (750–792), odnos zlatno, prevodi beli; herter: PROFESSIONAL / HARDENER / FOR ... na zlatnoj traci 610–760
 - dno limenke prebojeno (`prebojaj_dno`) kad proizvod ima drugu boju (prajmer: plavo); setovi (`set_dve`): mala limenka levo, velika desno
 - kitovi: `sablon-ranal-kit-zuti.webp` (b [[430,95],[1062,180]]; ljubičasta traka se preboji `prebojaj_traku` za Alu i Glass Micro), `sablon-ranal-kit-professional.webp` (zlatna traka 765–838, b [[730,150],[1073,163]]); Eco herter `sablon-ranal-eco-herter.webp` (b [[177,20],[1217,86]])
+- Uni kit `sablon-ranal-kit-uni.webp` (b [[737,137],[1151,159]]), Set Acryl Primer `sablon-ranal-set-primer.webp` (velika b [[596,35],[1174,63]], mala limenka pod poklopcem cx 637 r 146 b [[200,8],[510,12]], tekst male limenke malo izbledi zbog poklopca), Repair Box `sablon-ranal-repair-box.webp` (b [[668,53],[1160,78]]); uspravne trake levo (`traka()`) se crtaju u ravnom crtežu do `ravno(vrsta, x_na_slici)`
 
 ## Pravila
 1. Pre upisa pogledati staru sliku proizvoda (originalni nemački/engleski tekst, broj artikla).
