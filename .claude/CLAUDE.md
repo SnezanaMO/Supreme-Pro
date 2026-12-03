@@ -23,7 +23,7 @@ Sajt prodavnice auto-boja i opreme „Supreme & Pro“ (Podgorica). Statični HT
 - Izgled: svetla tema, font Manrope (Google Fonts), podnožje u jednom redu, proizvođači kao tanka traka. Prave fotografije radnje: spolja (Kontakt), pult (O nama), police (naslovna), svaka u 3 veličine.
 - Forme NE šalju poruke (nema servera za slanje): posle provere pokažu „Slanje poruka preko sajta trenutno nije dostupno“ + telefon +382 67 725 776 i info@supremeandpro.me (`main.js`, `form[data-form="upit"]`). Polja imaju zaštitu od nedozvoljenih znakova (`data-guard`), telefon samo cifre i + na početku. Zaglavlje ima CSP zaštitu (u build.py).
 - Deljenje linka (Viber, WhatsApp, Facebook): og:image sa logom, og:url na supremeandpro.me.
-- Proizvodi (25.11.): 240 kartica, 26 proizvođača (najviše Master 39, 4CR 35, Sprint 22, Mirka 20), 44 kartice još bez slike. Boje mogu imati posebnu cenu; trake, 4185/4190 i Bumper Paint 700 su jedna kartica sa izborom.
+- Proizvodi (3.12.): 310 kartica, 28 proizvođača (najviše 4cr 61, master 39, crs 24, sprint 22), 98 kartica bez slike. Boje mogu imati posebnu cenu; trake, 4185/4190 i Bumper Paint 700 su jedna kartica sa izborom.
 
 ## Istorija rada (šta je urađeno)
 - 20.11.: ceo redizajn (svetla tema, nov raspored svih strana, Manrope), sav tekst i nazivi proizvoda na crnogorskom, nova strana O nama, radno vreme po danima.
@@ -126,6 +126,16 @@ Kako radimo jednu sliku (redom):
   - Ostalo: Performance herter (nema sliku ni broj; za K9590 je „VOC Performance Härter 15-30“, pitati), U7560 / U7580 / K9140 (široka limenka, zeleni; korisnica šalje ChatGPT šablon, kratki prompt „Same can as in the image...“ sa slikom standox-u7560.png).
   - Pravilo korisnice: šta je na slici, to je u prodavnici → artikal mora da odgovara slici. „7580 Aditiv“ treba da postane U7580 VOC Nonstop prajmer filer (postoji 1 L); za U7560 pitati boju (bela/siva) i pakovanje (nađeno samo 3,5 L).
   - Pitanja: pakovanje Easy Herter 30-40.
+
+## Cene po tabeli klijenta (3.12.)
+- Klijent vratio Excel (pravljen 23.11., commit c713950) sa trenutnim cenama i ~110 novih redova bez šifre. Skripta u scratchpad-u `azuriraj_cene.py` (cene po šifri + pakovanju, „obrisi“ = brisanje, „nema“/„na upit“/prazno = Na upit).
+- Obrisana 3M zaštitna traka 50 m (24/36/48). Dodato 70 kartica (novi proizvođači KCC i Norton u SP_BRANDS; traka proizvođača na naslovnoj NIJE menjana). Iste stvari u više boja/veličina = jedna kartica (4CR 3610 sunđer, 7425 sprej, CRS obostrana spužva, Structure sprej, Norton Cyclonic, KCC Plastobit, rukavice, odijelo, polumaska 3M 6200/6300, infracrvena lampa). Duplikati iz novih redova nisu dodavani (predfilter 3M, 4330, 7445, 7460, CRS traka za linije, CRS dupla 9 mm, CRS magična krpa = mikrofiber krpa, PPG 9-070, Atlas trake).
+- 4CR krep traka: 18 / 24 / 36 mm; 4CR 5185 dupla traka 6 / 9 / 12 mm; CRS dupla 6 / 9 / 12 mm; Smirdex rezna ploča 115×1 / 125×1 / 180×1,6.
+- Gumena špahtla i gumeni disk 3804 prebačeni na 4CR (nove šifre `2712-gumena-spahtla-4cr`, `3804-gumeni-disk-za-skidanje-naljepnica-4cr`, stare su aliasi).
+- Profi Plus papir: klijent je redove označio dimenzijama drugim redom nego šifre → cene upisane po DIMENZIJI iz opisa kartice.
+- 3M sunđeri: kartica sa zelenom slikom 50487 = 19,70 (klijent ga vodi kao nov red); „F150 bijeli“ 8,50 je nova kartica; plavi 50388 = „F150 sunđer za poliranje plavi“ 8,50. Trizact: P1000/P3000/P5000/P6000 7,30; kartica -2 je P1500 (opis) 4,90; P8000 nova kartica 7,90.
+- CRS: red „Bumper sprej 1L“ (18,90) je nova kartica „Bumper boja 1 L“ (crna, antracit); Bumper Paint 700 sprej 400 ml bez cene.
+- PITANO korisnicu (čeka odgovor): H67 1L napisano 2,2 € (ostala stara 16,59); Master Herter 500 2,5 L za dve od tri kartice 14,80 (kao 1 L; prva 29,50); Atlas zelena 36 mm 1,90 u redu sa šifrom, 2,30 u novim redovima (upisano 1,90); Ranal `set-acryl-primer-ranal` klijent nazvao „Epokidni prajmer 3+1 set“ (naziv i slika nisu menjani, cena 19,70 upisana); da li „nema“ u ceni znači da artikal više ne drže (0451-1, Duck Tape, G3 Wax, Fidea kantice, P50, Scotch-Brite blok, Galaxy raspa kocka, P909, Korund papir, Viskovit krpa, K9140; Master sunđeri i Rupes RX253A/blanja bez cene i naziva).
 
 ## SEO (26.11.)
 - Ključne reči korisnice: boje i lakovi, auto boje, boje za auta, boje i lakovi Kico, oprema za farbanje auta (u naslovima, opisima, keywords i u podacima o radnji kao `alternateName`).
