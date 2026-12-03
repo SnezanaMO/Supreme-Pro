@@ -137,7 +137,7 @@ Kako radimo jednu sliku (redom):
 - CRS: red „Bumper sprej 1L“ (18,90) je nova kartica „Bumper boja 1 L“ (crna, antracit); Bumper Paint 700 sprej 400 ml bez cene.
 - Korisnica: gde u tabeli piše „nema“ ili „obrisi“ → artikal UKLONITI. Uklonjeno: 4CR 0451-1, Duck Tape (i brend), Farécla G3 Wax, Fidea limene kantice, Sprint P50, Mirka Scotch-Brite blok i Galaxy raspa kocka, Nexa P909, Smirdex korund papir, Spontex Viskovit krpa (i brend), Standox K9140; njihove slike obrisane. (Master sunđeri i Rupes RX253A/blanja imaju prazno, nisu „nema“ → ostali, bez cene.)
 - NELOGIČNA CENA → na SAJTU umesto cene piše „PROVJERI CIJENU“ (želja korisnice, da radnja vidi i proveri): u products.js `"price": "provjeri"` (main.js `formatPrice`, build.py `price_txt`, Excel piše „PROVJERI CIJENU“). Sada: Sprint H67 1L (u tabeli 2,2), Master Unihard 500 normal i brzi 2,5 L (14,80 kao 1 L; spori 29,50), Atlas zelena 36 mm (1,90 i 2,30). Kad radnja javi cenu, upisati broj.
-- PITANO korisnicu (čeka odgovor): Ranal `set-acryl-primer-ranal` klijent nazvao „Epokidni prajmer 3+1 set“ (naziv i slika nisu menjani, cena 19,70 upisana).
+- Ranal `set-acryl-primer-ranal`: klijent nazvao „Epokidni prajmer 3+1 set“, a stara fotografija kaže SET ACRYL PRIMER 4:1 HS (akrilni; Ranal epoksidni postoji samo 1:1 i 2:1). Korisnica: njihov naziv u zagradi na kartici da provere → „Set Acryl Primer (Epoksidni prajmer 3+1 set)“. Kad radnja proveri limenku, skinuti zagradu ili promeniti naziv i sliku.
 
 ## SEO (26.11.)
 - Ključne reči korisnice: boje i lakovi, auto boje, boje za auta, boje i lakovi Kico, oprema za farbanje auta (u naslovima, opisima, keywords i u podacima o radnji kao `alternateName`).
