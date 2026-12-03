@@ -65,7 +65,7 @@ Kako radimo jednu sliku (redom):
   - 1 L: `4cr-herter-0407-1-1l.webp` (extra kurz), `-0407-2-1l` (kurz), `-0407-3-1l` (standard); 250 ml: `4cr-herter-0407-2-250ml.webp`, `-0407-3-250ml`; `4cr-0610-1l.webp` (Silikonentferner).
   - Šabloni: `sablon-4cr-limenka-1l-srebrna.webp`, `sablon-4cr-limenka-250ml-srebrna.webp`.
 - 4CR 1155 zaštitna folija (`4cr-kesa-1155.webp`) i 5122 Glass Primer 30 ml (`4cr-flasica-5122.webp`): gotovo.
-- 4CR 0410 (`4cr-flasa-0410.webp`) i 0451-1: kartica uklonjena 3.12. (u tabeli „nema“).
+- 4CR 0410 (`4cr-flasa-0410.webp`) gotovo; 0451-1: kartica uklonjena 3.12. (u tabeli „nema“).
 - Slike poslate DOK radim stižu samo kao prikaz u poruci, bez fajla: tada odmah reci korisnici da ih pošalje ponovo.
 - PRAVILO KORISNICE ZA SVE SLIKE: slova (naziv, prevodi, broj, pakovanje) UVEK prate oblik ambalaže, nikad ravan tekst. Na limenkama, flašama, sprejevima i kartušama savijati po valjku (`"cyl"` u sablon_tekst.py, vidi UPUTSTVO.md). Ravna površina (npr. kesa 1155) ostaje ravna.
 - ChatGPT NE pravi providnu pozadinu. U promptovima traži „Plain solid light gray background, no shadow, no gradient, no floor“; pozadinu uklanjam ja (flood fill od ivica po jednobojnoj boji, pa blago omekšati alfa ivicu).
