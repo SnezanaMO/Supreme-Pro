@@ -15,9 +15,10 @@ logo = Image.open('images/Supreme&Pro-logo.png').convert('RGBA')
 # (okvir natpisa za brisanje, širina loga, sredina loga x, y, nagib u stepenima)
 # sredina x = tačno sredina prednje strane pulta (levi pult x 108–351, desni 453–647, bez bočne strane);
 # nagib kao ivice pulta na toj visini (gornja zelena ivica i donja ivica, perspektiva)
+# oba loga iste veličine (korisnica); sredina po visini na istom delu pulta (31% od gornje ivice)
 PULTOVI = [
-    ((150, 300, 335, 340), 172, 229.5, 320.5, 1.6),
-    ((481, 291, 626, 326), 134, 550.0, 308.5, 2.1),
+    ((150, 300, 335, 340), 128, 229.5, 320.5, 1.6),
+    ((481, 291, 626, 326), 128, 550.0, 308.5, 2.1),
 ]
 
 for (x0, y0, x1, y1), w, cx, cy, ugao in PULTOVI:
