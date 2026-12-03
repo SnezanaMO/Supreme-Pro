@@ -24,8 +24,12 @@ CYL = {
     'professional': {"cx": 626, "r": 358, "b": [[160, 26], [1217, 108]]},
     'eco': {"cx": 628, "r": 365, "b": [[160, 26], [1217, 108]]},
     'herter': {"cx": 627.5, "r": 270, "b": [[609, 36], [1217, 61]]},
+    'eco-herter': {"cx": 627.5, "r": 244.5, "b": [[177, 20], [1217, 86]]},
+    'kit-zuti': {"cx": 625.5, "r": 568.5, "b": [[430, 95], [1062, 180]]},
+    'kit-professional': {"cx": 625.5, "r": 572.5, "b": [[730, 150], [1073, 163]]},
 }
-TELO = {'professional': (150, 1160), 'eco': (150, 1160), 'herter': (150, 1165)}
+TELO = {'professional': (150, 1160), 'eco': (150, 1160), 'herter': (150, 1165), 'eco-herter': (150, 1170),
+        'kit-zuti': (400, 1000), 'kit-professional': (420, 1030)}
 
 LAK_PREVODI = ["AKRYLOWY LAKIER BEZBARWNY", "АКРИЛОВЫЙ БЕСЦВЕТНЫЙ ЛАК", "AKRYLOVÝ BEZBARVÝ LAK", "AKRYLOVÝ BEZFAREBNÝ LAK",
                "ACRYL KLARLACK", "ESMALTE ACRÍLICO INCOLOR", "AKRILNI BEZBOJNI LAK", "LACA ACRÍLICA TRANSPARENTE",
@@ -158,6 +162,97 @@ def sacuvaj(im, izlaz):
     print('sačuvano', OUT + izlaz)
 
 
+KIT_PREVODI = ["Полиэфирная шпатлевка | Polyesterový tmel | Polyesterspachtel | Поліефірна шпаклівка",
+               "Massa poliéster | Poliesterinis glaistas | Poliesterski kit | Masilla de poliéster | Mastic polyester"]
+
+
+def kit_zuti(naziv):
+    """Profi / Alu / Glass Micro: žuta limenka, uspravno FILLER na žutom, naziv i prevodi na crnom"""
+    s = Sloj()
+    s.rect(200, 588, 340, 965, (250, 214, 22))
+    u = Sloj()
+    u.text("FILLER", DX, 104, (20, 20, 22), X, X)
+    g = u.im.crop(u.im.getbbox()).rotate(90, expand=True)
+    s.im.alpha_composite(g, (int(272 * SC - g.size[0] / 2), int(790 * SC - g.size[1] / 2)))
+    s.text(naziv, DX, 56, (246, 246, 248), 362, 686, left=True)
+    s.text("POLYESTER FILLER", DX, 29, (246, 246, 248), 364, 735, left=True)
+    s.text("SZPACHLÓWKA POLIESTROWA", DX, 29, (246, 246, 248), 364, 771, left=True, maxw=680)
+    for i, t in enumerate(KIT_PREVODI):
+        s.text(t, R, 15, (232, 232, 236), 364, 802 + i * 18, left=True, maxw=720)
+    return s
+
+
+def kit_professional():
+    s = Sloj()
+    # zlatna traka na šablonu: sredina 763–839
+    kutija(s, "PROFESSIONAL", 34, 801, 460)
+    s.text("POLYESTER FILLER", DX, 28, GOLD, X, 860, maxw=520)
+    s.text("3 in 1", DX, 60, GOLD, 575, 920)
+    for i, t in enumerate(["FINISHING", "FILLING", "REINFORCING"]):
+        s.text(t, DX, 16, GOLD, 680, 902 + i * 19, left=True)
+    for i, t in enumerate(["Полиэфирная шпатлевка | Szpachla poliestrowa | Polyesterový tmel | Polyesterikitti | Поліефірна шпаклівка",
+                           "Massa poliéster | Poliesterinis glaistas | Poliesterski kit | Masilla de poliéster | Mastic polyester"]):
+        s.text(t, R, 14, WH, X, 968 + i * 18, maxw=720)
+    return s
+
+
+def desno(s, redovi, x_desno, y0, korak, px):
+    for i, t in enumerate(redovi):
+        sl = Sloj()
+        sl.text(t, R, px, (236, 236, 240), 10, 100, left=True)
+        g = sl.im.crop(sl.im.getbbox())
+        s.im.alpha_composite(g, (int(x_desno * SC - g.size[0]), int((y0 + i * korak) * SC - g.size[1] / 2)))
+
+
+def eco_herter():
+    s = Sloj()
+    u = Sloj()
+    u.text("HARDENER", DX, 56, (70, 175, 230), X, X)
+    g = u.im.crop(u.im.getbbox()).rotate(90, expand=True)
+    s.im.alpha_composite(g, (int(418 * SC - g.size[0] / 2), int(790 * SC - g.size[1] / 2)))
+    Wt = (246, 246, 248)
+    s.text("FOR", DX, 24, Wt, 462, 448, left=True)
+    s.text("ECO", DX, 86, Wt, 460, 515, left=True)
+    s.text("ACRYL CLEAR COAT", DX, 27, Wt, 462, 580, left=True, maxw=380)
+    s.text("UTWARDZACZ", DX, 33, Wt, 462, 632, left=True)
+    s.text("DO AKRYLOWEGO LAKIERU", DX, 18, Wt, 462, 667, left=True)
+    s.text("BEZBARWNEGO", DX, 18, Wt, 462, 690, left=True)
+    s.rect(455, 712, 860, 746, (205, 212, 222))
+    s.text("2:1", DX, 26, (24, 24, 30), 828, 729)
+    desno(s, ["Отвердитель для акрилового лака", "Tužidlo do akrylového laku", "Tvrdidlo pre akrylový lak", "Härter für Acryllack",
+              "Endurecedor para verniz acrílico", "Endurecedor para laca acrílica", "Durcisseur pour vernis acrylique",
+              "Akrilinis kietiklis"], 848, 784, 27, 18)
+    return s
+
+
+def eco_prajmer():
+    s = Sloj()
+    Wt = (246, 246, 248)
+    s.text("ECO", DX, 118, Wt, 340, 545, left=True)
+    s.text("ACRYL PRIMER", DX, 52, Wt, 344, 637, left=True, maxw=560)
+    s.text("PODKŁAD AKRYLOWY", DX, 30, Wt, 344, 690, left=True)
+    s.rect(330, 712, 930, 742, (226, 46, 50))
+    s.text("5:1", DX, 26, Wt, 900, 727)
+    desno(s, ["Акриловый грунт | Akrylový plnič", "Akrylový základný náter", "Acrylgrundierung | Akril Grunti",
+              "Акриловий грунт | Base acrílica", "Akrilni filer | Imprimación acrílica", "Primaire acrylique | Akrilo gruntas"],
+          915, 784, 27, 20)
+    u = Sloj()
+    u.text("ACRYL PRIMER", DX, 58, (70, 175, 230), X, X)
+    g = u.im.crop(u.im.getbbox()).rotate(90, expand=True)
+    s.im.alpha_composite(g, (int(300 * SC - g.size[0] / 2), int(800 * SC - g.size[1] / 2)))
+    return s
+
+
+def prebojaj_traku(base, rgb):
+    """ljubičasta traka žute limenke kita -> boja drugog kita (Alu siva, Glass Micro tirkizna)"""
+    a = np.asarray(base).astype(np.float32)
+    m = (a[..., 0] > 60) & (a[..., 2] > 110) & (a[..., 1] < 90) & (a[..., 2] > a[..., 1] + 50) & (a[..., 3] > 0)
+    L = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
+    k = L / np.median(L[m])
+    a[..., :3][m] = np.clip(np.array(rgb, np.float32)[None, :] * k[m][:, None], 0, 255)
+    return Image.fromarray(a.astype(np.uint8), 'RGBA')
+
+
 if __name__ == '__main__':
     sacuvaj(napravi('professional', professional_lak("2:1 HS")), 'ranal-professional-clear-coat-hs.webp')
     sacuvaj(napravi('herter', herter("FOR ACRYL CLEAR COAT", "2:1 VHS", HERTER_LAK_PREVODI)), 'ranal-professional-herter-vhs.webp')
@@ -168,3 +263,13 @@ if __name__ == '__main__':
     set_dve(napravi('professional', professional_prajmer(), pv),
             napravi('herter', herter("FOR ACRYL PRIMER", "3:1 HS", HERTER_PRAJMER_PREVODI), ph),
             'ranal-professional-acryl-primer-set.webp')
+    # Eco Acryl Primer 5:1 sa herterom: kao na staroj fotografiji (Eco prajmer + Professional herter 3:1 HS)
+    set_dve(napravi('eco', eco_prajmer()),
+            napravi('herter', herter("FOR ACRYL PRIMER", "3:1 HS", HERTER_PRAJMER_PREVODI), ph),
+            'ranal-eco-acryl-primer-set.webp')
+    sacuvaj(napravi('eco-herter', eco_herter()), 'ranal-eco-herter.webp')
+    kz = Image.open(S + 'sablon-ranal-kit-zuti.webp').convert('RGBA')
+    sacuvaj(napravi('kit-zuti', kit_zuti("PROFI"), kz), 'ranal-kit-profi.webp')
+    sacuvaj(napravi('kit-zuti', kit_zuti("ALU"), prebojaj_traku(kz, (84, 90, 104))), 'ranal-kit-alu.webp')
+    sacuvaj(napravi('kit-zuti', kit_zuti("GLASS MICRO"), prebojaj_traku(kz, (74, 178, 166))), 'ranal-kit-glass-micro.webp')
+    sacuvaj(napravi('kit-professional', kit_professional()), 'ranal-kit-professional-3u1.webp')
