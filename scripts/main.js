@@ -36,6 +36,7 @@
   }
 
   function formatPrice(n) {
+    if (n === "provjeri") return "PROVJERI CIJENU";
     return typeof n === "number" && n > 0 ? n.toFixed(2).replace(".", ",") + " €" : "Na upit";
   }
 

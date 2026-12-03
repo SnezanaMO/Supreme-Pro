@@ -3,7 +3,7 @@ import sys, os, re
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSS_V = "20261123f"
-JS_V = "20261203d"
+JS_V = "20261203e"
 
 def svg(paths, size=18, sw="1.8", cls=""):
     c = f' class="{cls}"' if cls else ""
@@ -1212,6 +1212,8 @@ BRANDS, CATS = _js_obj("SP_BRANDS"), _js_obj("SP_CATEGORIES")
 E = lambda t: _html.escape(str(t), quote=True)
 
 def price_txt(n):
+    if n == "provjeri":
+        return "PROVJERI CIJENU"
     return (f"{n:.2f}".replace(".", ",") + " €") if isinstance(n, (int, float)) and n > 0 else "Na upit"
 
 def price_of(p, si, ci):

@@ -57,7 +57,7 @@ for p in products_sorted:
         has_img = bool(v.get('img') or any(x.get('img') for x in p['v']))
         vals = [brand_label(p['brand']), p['name'], v['size'] or '',
                 ', '.join(c['n'] for c in p.get('colors', [])), CATS.get(p['cat'], p['cat']),
-                'Ima' if has_img else 'Nema', v['price'] if v['price'] is not None else 'na upit', None, p['id']]
+                'Ima' if has_img else 'Nema', ('PROVJERI CIJENU' if v['price'] == 'provjeri' else v['price']) if v['price'] is not None else 'na upit', None, p['id']]
         for col, val in enumerate(vals, 1):
             c = wp.cell(row=r, column=col, value=val)
             c.border = BORDER
