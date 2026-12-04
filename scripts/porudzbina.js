@@ -170,12 +170,12 @@
   }
 
   /* tekst porudžbine za radnju (polje „porudzbina“ mejla): broj, pa za svaki artikal
-     količina ispred naziva, ispod izabrano pakovanje/granulacija i boja; bez cena (želja korisnice) */
+     količina ispred naziva („2 × …“), ispod izabrano pakovanje/granulacija i boja; bez cena (želja korisnice) */
   function orderText(list, no) {
     var lines = ["Kreirana je porudžbina", "br. " + no];
     list.forEach(function (it) {
       var p = SP.byId[it.id];
-      lines.push("", it.q + " kom  " + p.name + " (" + SP.brandLabel(p.brand) + ")");
+      lines.push("", it.q + " × " + p.name + " (" + SP.brandLabel(p.brand) + ")");
       if (it.sz) lines.push(SP.optOf(p)[0] + ": " + it.sz);
       if (it.cn) lines.push("Boja: " + it.cn);
     });
