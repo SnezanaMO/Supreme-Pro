@@ -1,28 +1,41 @@
-# supremeandpro.me DOK JE SAJT U IZRADI: svaka adresa prikazuje stranicu „Sajt je u izradi“.
-# U folderu /var/www/supremeandpro.me/html su samo fajlovi iz foldera u-izradi
-# (index.html, images/logo.png, images/og-image.png, favicon.ico, icon-192.png, apple-touch-icon.png).
-# Kad sajt bude spreman, ovo podešavanje se zameni sa supremeandpro.me.nginx.
-# HTTPS (port 443 i sertifikat) dodaje certbot --nginx.
+# nginx za supremeandpro.me dok je sajt „u izradi“ (fajl: /etc/nginx/sites-available/supremeandpro.me-u-izradi)
+# Za svaku adresu prikazuje stranu „Sajt je u izradi“ iz /var/www/supremeandpro.me/u-izradi.
+# Pravi sajt ostaje u /var/www/supremeandpro.me/html (fajl podešavanja supremeandpro.me).
+# Uključen je uvek SAMO JEDAN od ta dva fajla (link u /etc/nginx/sites-enabled/).
+# Sertifikat je isti kao za pravi sajt (certbot, /etc/letsencrypt/live/supremeandpro.me).
+
 server {
     listen 80;
     listen [::]:80;
     server_name supremeandpro.me www.supremeandpro.me;
+    return 301 https://$host$request_uri;
+}
 
-    root /var/www/supremeandpro.me/html;
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name supremeandpro.me www.supremeandpro.me;
+
+    ssl_certificate /etc/letsencrypt/live/supremeandpro.me/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/supremeandpro.me/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    root /var/www/supremeandpro.me/u-izradi;
     index index.html;
     charset utf-8;
 
-    # skriveni fajlovi (.git, .htaccess...) se ne daju; .well-known treba za certbot
+    # skriveni fajlovi se ne prikazuju
     location ~ /\.(?!well-known/) {
         deny all;
     }
 
-    # stranica „u izradi“ se ne pamti u pregledaču, da posetioci odmah vide pravi sajt kad se postavi
+    # strana „u izradi“ se ne pamti u pregledaču (da se pravi sajt vidi odmah kad se uključi)
     location = /index.html {
         add_header Cache-Control "no-cache";
     }
 
-    # postojeći fajl (slika, ikonica), a sve ostalo: stranica „u izradi“
+    # postojeći fajl (logo, ikonice) ili strana „u izradi“ za bilo koju adresu
     location / {
         try_files $uri /index.html;
     }
