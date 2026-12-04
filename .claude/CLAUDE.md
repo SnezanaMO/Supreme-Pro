@@ -76,7 +76,7 @@ Kako radimo jednu sliku (redom):
 - PRAVILO KORISNICE ZA SVE SLIKE: slova (naziv, prevodi, broj, pakovanje) UVEK prate oblik ambalaže, nikad ravan tekst. Na limenkama, flašama, sprejevima i kartušama savijati po valjku (`"cyl"` u sablon_tekst.py, vidi UPUTSTVO.md). Ravna površina (npr. kesa 1155) ostaje ravna.
 - ChatGPT NE pravi providnu pozadinu. U promptovima traži „Plain solid light gray background, no shadow, no gradient, no floor“; pozadinu uklanjam ja (flood fill od ivica po jednobojnoj boji, pa blago omekšati alfa ivicu).
 - Napomena: 4330 nije u limenci sa poklopcem kao 4185/4215, nego u limenci sa izlivnikom (oblik kao herter 1 L).
-- 4.12.: korisnica na SVOM računaru obrisala pomoćne fascikle (`_alati` i sl.); šabloni su i dalje na GitHub-u u `_alati/sabloni/` (59 fajlova) — NIKAD ih ne brisati iz repozitorijuma.
+- 4.12.: korisnica na SVOM računaru obrisala pomoćne fascikle (`_alati` i sl.); šabloni su i dalje na GitHub-u u `_alati/sabloni/` (58 šablona + alati) — NIKAD ih ne brisati iz repozitorijuma.
 - Korisnica sama bira artikal i šalje šablon. NE pravi šablone sam i ne piši promptove dok ne kaže za koji artikal.
 - Trake: SVE GOTOVE (Duck Tape uklonjen 3.12.).
   - Ista traka istog proizvođača = JEDNA kartica sa dimenzijama (pakovanja „25 mm“, „36 mm“, „48 mm“): `traka-zuta-80-c-smirdex` (25/48), `traka-80-c-atlas` (25/48), `traka-zelena-atlas` (25/36), `zastitna-traka-50m-3m` (24/36/48), `dupla-traka-crs` (6/9). Stari id-evi su aliasi.
