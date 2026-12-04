@@ -76,10 +76,10 @@
   var sizesList = p.v.map(function (v) { return v.size; }).filter(Boolean);
 
   var opt = SP.optOf(p);
-  /* sličice samo kad pakovanja imaju različite slike (granulacije imaju istu sliku) */
+  /* sličice samo kad pakovanja imaju različite slike i nema ih previše (granulacije: samo dugmad) */
   var distinctImgs = p.v.map(function (v, i) { return SP.variantImage(p, i); })
     .filter(function (x, i, a) { return x && a.indexOf(x) === i; }).length;
-  var thumbs = multi && distinctImgs > 1
+  var thumbs = multi && distinctImgs > 1 && p.v.length <= 4
     ? '<div class="pd__thumbs" role="group" aria-label="' + esc(opt[2]) + '">' +
       p.v
         .map(function (v, i) {

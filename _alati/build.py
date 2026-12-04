@@ -2,8 +2,8 @@
 import sys, os, re
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS_V = "20261204d"
-JS_V = "20261204d"
+CSS_V = "20261204e"
+JS_V = "20261204e"
 
 def svg(paths, size=18, sw="1.8", cls=""):
     c = f' class="{cls}"' if cls else ""
