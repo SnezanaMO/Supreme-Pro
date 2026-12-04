@@ -8,7 +8,7 @@ POLJA = [("forma",30,"Forma"),("ime",60,"Ime i prezime"),("telefon",16,"Telefon"
  ("kod",20,"Kod boje"),("kolicina",15,"Količina"),("dodatno",100,"Uz boju treba"),("pitanje",1000,"Poruka"),
  ("napomena",1000,"Napomena"),("porudzbina",10000,"Porudžbina")]
 boja = sys.argv[1] if len(sys.argv) > 1 else "#a51d24"
-sajt = {"posiljalac":"sajt@supremeandpro.me","primalac":"info@supremeandpro.me","naslov":"Poruka sa sajta supremeandpro.me","dugo_polje":"porudzbina","min_sekundi":3,"boja":boja,"adresa":"file:///home/user/Supreme-Pro",
+sajt = {"posiljalac":"sajt@supremeandpro.me","primalac":"info@supremeandpro.me","naslov":"Poruka sa sajta supremeandpro.me","dugo_polje":"porudzbina","min_sekundi":3,"boja":boja,
         "polja":{i:(d,n) for i,d,n in POLJA}}
 
 spisak = "\n".join([
@@ -34,6 +34,8 @@ for ime, podaci in FORME.items():
     cisto = fm.proveri(sajt, p)
     email = cisto.get("email","")
     tel = fm.TELEFON_UKRASI.sub("", cisto["telefon"])
-    open("mejl-%s.html" % ime, "w", encoding="utf-8").write(fm.napravi_html("supremeandpro.me", sajt, cisto, tel, email))
+    # za probu: sličice sa diska (na serveru program ih ugrađuje u mejl kao prilog sa Content-ID)
+    src = lambda put: "file:///home/user/Supreme-Pro" + put
+    open("mejl-%s.html" % ime, "w", encoding="utf-8").write(fm.napravi_html("supremeandpro.me", sajt, cisto, tel, email, src))
     msg = fm.napravi_mejl("supremeandpro.me", sajt, cisto)
     print(ime, "| Od:", msg["From"], "| Naslov:", msg["Subject"])

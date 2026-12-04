@@ -24,6 +24,8 @@ FOLDER = "/etc/forma-mail"
 NAJVISE_BAJTOVA = 65536      # nginx svakako propusta manje (client_max_body_size)
 NAJVISE_ISTOVREMENO = 4      # najvise istovremenih slanja
 SMTP_TIMEOUT = 20
+NAJVISE_SLIKA = 60           # najvise sličica u jednom mejlu
+NAJVISE_BAJTOVA_SLIKE = 150000
 OBAVEZNA = ("ime", "telefon")
 SKRIVENO_POLJE = "website"   # honeypot: covek ga ne vidi, bot ga popuni
 POLJE_VREME = "vreme"        # milisekunde od otvaranja stranice do slanja
@@ -39,7 +41,9 @@ EMAIL = re.compile(
 IME_SAJTA = re.compile(r"[a-z0-9.-]{1,100}")
 BOJA = re.compile(r"#[0-9a-fA-F]{6}")
 STAVKA = re.compile(r"(\d{1,4}) ?[×x]\s+(\S.*)")
-# sličica uz stavku: samo putanja na istom sajtu (bez "..", samo slova, brojevi, / _ . -)
+# sličica uz stavku: samo putanja na istom sajtu (bez "..", samo slova, brojevi, / _ . -).
+# Sličica se UGRAĐUJE u mejl (prilog sa Content-ID), čita se iz fascikle sajta na disku
+# (koren u .conf, podrazumevano /var/www/<sajt>/html), pa je programi za poštu prikazuju odmah.
 SLIKA = re.compile(r"Slika: (/(?![/.])(?!.*(?:\.\.|//))[A-Za-z0-9/_.-]{1,200}\.(?:jpg|png|webp))")
 
 
@@ -90,6 +94,7 @@ def ucitaj_sajt(putanja):
         "dugo_polje": f.get("dugo_polje", "poruka").strip(),
         "min_sekundi": float(f.get("min_sekundi", "3")),
         "boja": f.get("boja", "#c8963e").strip(),
+        "koren": f.get("koren", "").strip(),
         "polja": {},
     }
     if not BOJA.fullmatch(sajt["boja"]):
@@ -183,13 +188,43 @@ def tamna(boja):
     return 1.05 / (svetlina + 0.05) > (svetlina + 0.05) / 0.0645
 
 
-def dugi_tekst(tekst, boja, font, adresa=""):
+def ugradjene_slike(koren):
+    # vraca (slike, src): src(putanja) ugradi sličicu i vrati "cid:...", ili "" ako je nema
+    slike = {}
+    koren = os.path.realpath(koren)
+
+    def src(putanja):
+        if putanja in slike:
+            return "cid:" + slike[putanja][0][1:-1]
+        if len(slike) >= NAJVISE_SLIKA:
+            return ""
+        pun = os.path.realpath(os.path.join(koren, putanja.lstrip("/")))
+        if not pun.startswith(koren + os.sep):
+            return ""
+        try:
+            with open(pun, "rb") as fajl:
+                podaci = fajl.read(NAJVISE_BAJTOVA_SLIKE + 1)
+        except OSError:
+            return ""
+        if not podaci or len(podaci) > NAJVISE_BAJTOVA_SLIKE:
+            return ""
+        podtip = {"jpg": "jpeg", "png": "png", "webp": "webp"}[putanja.rsplit(".", 1)[1]]
+        cid = make_msgid(domain="slika.local")
+        slike[putanja] = (cid, podaci, podtip)
+        return "cid:" + cid[1:-1]
+    return slike, src
+
+
+def dugi_tekst(tekst, boja, font, slika_src=None):
     # pasusi odvojeni praznim redom; pasus koji pocinje sa "2 × ..." je stavka.
     # Ako ima stavki (porudzbina): tekst pre prve stavke je naslov, stavke su spisak
-    # za pakovanje (kolicina u kockici, naziv, ispod pakovanje i boja).
+    # za pakovanje (kolicina, sličica, naziv, ispod pakovanje i boja).
     # Vraca (html, ima_stavke).
     pasusi = [p.split("\n") for p in tekst.split("\n\n")]
     ima = any(STAVKA.fullmatch(p[0]) for p in pasusi)
+    # kolona za sličice postoji ako bar jedna stavka ima red "Slika:" (onda je imaju svi redovi, da budu poravnati)
+    kolona_slika = bool(slika_src) and any(
+        STAVKA.fullmatch(p[0]) and any(SLIKA.fullmatch(r.strip()) for r in p[1:]) for p in pasusi)
     if not ima:
         # obican tekst (npr. kabine.me): isto kao ranije, novi red = <br>
         return e(tekst).replace("\n", "<br>"), False
@@ -206,28 +241,33 @@ def dugi_tekst(tekst, boja, font, adresa=""):
             continue
         posle = True
         slika = ""
+        vec = False
         ostalo = []
         for r in redovi[1:]:
             m = SLIKA.fullmatch(r.strip())
             if m:
-                if adresa and not slika:
-                    slika = m.group(1)
+                if kolona_slika and not vec:
+                    vec = True
+                    slika = slika_src(m.group(1))
             elif r.strip():
                 ostalo.append(r)
         detalji = "".join('<div style="font-size:14px;line-height:1.5;color:#5f554b;margin-top:2px;">'
                           + e(r) + "</div>" for r in ostalo)
         celija_slike = (
             '<td style="width:58px;padding:12px 0 12px 12px;border-top:1px solid #e7dfd3;vertical-align:middle;">'
-            '<img src="' + e(adresa + slika) + '" width="56" height="56" alt="" style="display:block;width:56px;'
-            'height:56px;object-fit:contain;border:1px solid #e7dfd3;border-radius:8px;background:#ffffff;"></td>'
-            if slika else "")
+            + ('<img src="' + e(slika) + '" width="56" height="56" alt="" style="display:block;width:56px;'
+               'height:56px;object-fit:contain;border:1px solid #e7dfd3;border-radius:8px;background:#ffffff;">'
+               if slika else
+               '<div style="width:56px;height:56px;border:1px solid #e7dfd3;border-radius:8px;background:#ffffff;"></div>')
+            + "</td>"
+            if kolona_slika else "")
         redovi_spiska.append(
             '<tr><td style="width:1%;padding:14px 0;border-top:1px solid #e7dfd3;vertical-align:middle;'
             'white-space:nowrap;color:#2a2520;">'
             '<span style="font-size:30px;line-height:1;font-weight:bold;vertical-align:middle;">' + e(stavka.group(1)) + "</span>"
             '<span style="font-size:16px;line-height:1;color:#5f554b;padding-left:5px;vertical-align:middle;">\u00d7</span></td>'
             + celija_slike +
-            '<td style="padding:14px 0 14px ' + ("12px" if slika else "16px") + ';border-top:1px solid #e7dfd3;vertical-align:middle;">'
+            '<td style="padding:14px 0 14px ' + ("12px" if kolona_slika else "16px") + ';border-top:1px solid #e7dfd3;vertical-align:middle;">'
             '<div style="font-size:16px;line-height:1.35;font-weight:bold;color:#2a2520;">'
             + e(stavka.group(2).strip()) + "</div>" + detalji + "</td></tr>")
     spisak = ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:'
@@ -235,7 +275,7 @@ def dugi_tekst(tekst, boja, font, adresa=""):
     return '<div style="font-family:' + font + ';">' + "".join(delovi) + "</div>" + spisak, True
 
 
-def napravi_html(ime_sajta, sajt, cisto, telefon, email):
+def napravi_html(ime_sajta, sajt, cisto, telefon, email, slika_src=None):
     boja = sajt["boja"]
     if tamna(boja):
         zaglavlje, naziv_boja, podnaslov_boja, slova_dugmeta = boja, "#ffffff", "#f6dcdd", "#ffffff"
@@ -264,7 +304,7 @@ def napravi_html(ime_sajta, sajt, cisto, telefon, email):
     dugo = sajt["dugo_polje"]
     poruka = ""
     if dugo and cisto[dugo]:
-        sadrzaj, stavke = dugi_tekst(cisto[dugo], boja, font, sajt.get("adresa") or "https://" + ime_sajta)
+        sadrzaj, stavke = dugi_tekst(cisto[dugo], boja, font, slika_src)
         poruka = (
             '<tr><td style="padding:8px 28px 28px;font-family:' + font + ';">'
             '<div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#6f6459;'
@@ -339,10 +379,16 @@ def napravi_mejl(ime_sajta, sajt, cisto):
         redovi += ["", sajt["polja"][dugo][1] + ":", tekst]
     msg.set_content("\n".join(redovi) + "\n", subtype="plain", charset="utf-8")
 
-    # uredna verzija (HTML)
+    # uredna verzija (HTML); sličice porudžbine su ugrađene u mejl (multipart/related)
     telefon = TELEFON_UKRASI.sub("", cisto["telefon"])
-    msg.add_alternative(napravi_html(ime_sajta, sajt, cisto, telefon, email),
+    slike, slika_src = ugradjene_slike(sajt.get("koren") or os.path.join("/var/www", ime_sajta, "html"))
+    msg.add_alternative(napravi_html(ime_sajta, sajt, cisto, telefon, email, slika_src),
                         subtype="html", charset="utf-8")
+    if slike:
+        html_deo = msg.get_payload()[1]
+        for putanja, (cid, podaci, podtip) in slike.items():
+            html_deo.add_related(podaci, maintype="image", subtype=podtip, cid=cid,
+                                 disposition="inline", filename=os.path.basename(putanja))
     return msg
 
 
