@@ -651,6 +651,8 @@ def extract_meta(src):
     block = src[start:end]
     title = block[len("<title>"):block.index("</title>")]
     meta = block[block.index("</title>") + len("</title>"):].strip("\n")
+    # kanonsku adresu dodaje build (canonical()): stara se ne prenosi, inače se ponavlja pri svakom pokretanju
+    meta = re.sub(r'[ \t]*<link rel="canonical"[^\n]*\n(?:[ \t]*\n)*', "", meta)
     return title, meta.rstrip()
 
 sample_title, sample_meta = extract_meta(sample_meta_src)
@@ -1190,10 +1192,9 @@ OG_BLOCK = (
     '    <meta name="twitter:card" content="summary_large_image" />\n'
 )
 
-# PRIVREMENO (4.12., korisnica): dok sajt nije na supremeandpro.me, slika i adresa za deljenje linka
-# (Viber, WhatsApp, Facebook) idu na GitHub Pages, jer na supremeandpro.me još nema nove slike.
-# PRE POSTAVLJANJA NA SERVER: SHARE_URL = SITE_URL (kanonske adrese, sitemap i podaci za Google ostaju na SITE_URL).
-SHARE_URL = "https://snezanamo.github.io/Supreme-Pro/"
+# Adresa za deljenje linka (Viber, WhatsApp, Facebook): supremeandpro.me (4.12., sajt ide na server).
+# Privremeno je bila GitHub Pages ("https://snezanamo.github.io/Supreme-Pro/"), dok sajt nije bio na serveru.
+SHARE_URL = SITE_URL
 
 def share_urls(html):
     for prop in ("og:url", "og:image"):
