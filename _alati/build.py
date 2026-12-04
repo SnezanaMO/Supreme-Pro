@@ -1090,7 +1090,7 @@ porudzbina_main = f"""
     <main id="sadrzaj">
       <section class="container order-head">
         <h1 class="display page-title">Vaša <em>porudžbina</em></h1>
-        <p class="lead">Izaberite proizvode u katalogu i pošaljite nam spisak. Pripremićemo artikle, da ne čekate kad dođete u radnju.</p>
+        <p class="lead">Ukoliko ne čekate pravljenje boje, već vam je potreban samo materijal, izaberite proizvode u katalogu i pošaljite nam spisak. Pripremićemo artikle, da ne biste čekali kad dođete u radnju.</p>
       </section>
 
       <section class="container order-layout">
