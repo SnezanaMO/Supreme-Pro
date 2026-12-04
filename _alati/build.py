@@ -1102,6 +1102,16 @@ OG_BLOCK = (
     '    <meta name="twitter:card" content="summary_large_image" />\n'
 )
 
+# PRIVREMENO (4.12., korisnica): dok sajt nije na supremeandpro.me, slika i adresa za deljenje linka
+# (Viber, WhatsApp, Facebook) idu na GitHub Pages, jer na supremeandpro.me još nema nove slike.
+# PRE POSTAVLJANJA NA SERVER: SHARE_URL = SITE_URL (kanonske adrese, sitemap i podaci za Google ostaju na SITE_URL).
+SHARE_URL = "https://snezanamo.github.io/Supreme-Pro/"
+
+def share_urls(html):
+    for prop in ("og:url", "og:image"):
+        html = html.replace(f'<meta property="{prop}" content="{SITE_URL}', f'<meta property="{prop}" content="{SHARE_URL}')
+    return html
+
 def og(html):
     html = html.replace('    <meta property="og:image" content="./images/Supreme&amp;pro.png" />\n', OG_BLOCK)
     html = html.replace('<meta property="og:url" content="https://supremeandpro.me/', '<meta property="og:url" content="' + SITE_URL)
@@ -1202,7 +1212,7 @@ for fname, title, meta, scripts, main in PAGES:
         html = html.replace("</title>\n", "</title>\n" + canonical(fname), 1)
     if fname in ("index.html", "o-nama.html", "kontakt.html"):
         html = html.replace("  </head>", ld_json(RADNJA) + "  </head>", 1)
-    html = clean_links(html)
+    html = share_urls(clean_links(html))
     with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
         f.write(html)
     print("napisano", fname, len(html))
@@ -1348,7 +1358,7 @@ for p in PRODUCTS:
                 .replace("@@STATIC@@", product_static(p, brand, cat1)))
     html = html.replace("</title>\n", "</title>\n" + canonical(fname), 1)
     html = html.replace("  </head>", product_ld(p, brand, cat1, url) + "  </head>", 1)
-    html = clean_links(html)
+    html = share_urls(clean_links(html))
     with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
         f.write(html)
 print("napisano strana proizvoda:", len(PRODUCTS))
