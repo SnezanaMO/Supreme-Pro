@@ -6,8 +6,9 @@ server {
     listen [::]:80;
     server_name supremeandpro.me www.supremeandpro.me;
 
-    root /var/www/supremeandpro.me;
+    root /var/www/supremeandpro.me/html;
     index index.html;
+    error_page 404 /404.html;
     charset utf-8;
 
     # stare adrese sa .html vode na adrese bez .html (/kontakt.html -> /kontakt, /index.html -> /)

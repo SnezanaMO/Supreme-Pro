@@ -3895,6 +3895,29 @@ a.contact-card:hover .contact-card__go {
   display: none;
 }
 
+/* 404: stranica nije pronađena */
+.nf {
+  padding-block: clamp(28px, 5vw, 64px) clamp(72px, 9vw, 128px);
+}
+
+.nf__box {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.nf__box .hero-search {
+  max-width: 480px;
+  margin-top: 6px;
+}
+
+.nf__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
 .order-empty__icon {
   display: grid;
   place-items: center;

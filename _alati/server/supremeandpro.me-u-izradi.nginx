@@ -1,0 +1,29 @@
+# supremeandpro.me DOK JE SAJT U IZRADI: svaka adresa prikazuje stranicu „Sajt je u izradi“.
+# U folderu /var/www/supremeandpro.me/html su samo fajlovi iz foldera u-izradi
+# (index.html, images/logo.png, images/og-image.png, favicon.ico, icon-192.png, apple-touch-icon.png).
+# Kad sajt bude spreman, ovo podešavanje se zameni sa supremeandpro.me.nginx.
+# HTTPS (port 443 i sertifikat) dodaje certbot --nginx.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name supremeandpro.me www.supremeandpro.me;
+
+    root /var/www/supremeandpro.me/html;
+    index index.html;
+    charset utf-8;
+
+    # skriveni fajlovi (.git, .htaccess...) se ne daju; .well-known treba za certbot
+    location ~ /\.(?!well-known/) {
+        deny all;
+    }
+
+    # stranica „u izradi“ se ne pamti u pregledaču, da posetioci odmah vide pravi sajt kad se postavi
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+
+    # postojeći fajl (slika, ikonica), a sve ostalo: stranica „u izradi“
+    location / {
+        try_files $uri /index.html;
+    }
+}

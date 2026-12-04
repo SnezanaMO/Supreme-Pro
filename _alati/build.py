@@ -2,8 +2,8 @@
 import sys, os, re
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS_V = "20261204f"
-JS_V = "20261204f"
+CSS_V = "20261204g"
+JS_V = "20261204g"
 
 def svg(paths, size=18, sw="1.8", cls=""):
     c = f' class="{cls}"' if cls else ""
@@ -1167,6 +1167,38 @@ porudzbina_main = f"""
     </main>
 """
 
+# ======================================================================
+# 404: stranica nije pronađena (nginx `error_page 404 /404.html;`, .htaccess `ErrorDocument 404 /404.html`).
+# Otvara se na bilo kojoj adresi (i /a/b/c), zato dobija <base href="/"> da stilovi, slike i linkovi rade.
+# ======================================================================
+nf_title = "Stranica nije pronađena | Supreme &amp; Pro"
+nf_meta = """    <meta name="description" content="Tražena stranica ne postoji. Pogledajte katalog auto boja, lakova i opreme za farbanje auta Supreme &amp; Pro, Podgorica." />
+    <meta name="robots" content="noindex, follow" />"""
+
+nf_main = f"""
+    <main id="sadrzaj">
+      <section class="container nf">
+        <div class="order-empty nf__box">
+          <span class="order-empty__icon">{ic("search", 40, "1.6")}</span>
+          <p class="eyebrow">Greška 404</p>
+          <h1 class="title-md">Stranica nije pronađena</h1>
+          <p class="text">Stranica koju tražite ne postoji ili je premještena. Možda je adresa pogrešno upisana.</p>
+          <form class="hero-search" action="proizvodi.html" method="get" role="search">
+            <label class="sr-only" for="nf-pretraga">Pretraga kataloga</label>
+            {ic("search", 20, "2")}
+            <input id="nf-pretraga" name="q" type="search" maxlength="60" data-guard="search" placeholder="Pretražite proizvode" autocomplete="off" />
+            <button class="btn btn--red btn--sm" type="submit">Traži</button>
+          </form>
+          <div class="nf__links">
+            <a class="btn btn--red" href="proizvodi.html">Katalog proizvoda{ic("arrow")}</a>
+            <a class="btn btn--line" href="index.html">Naslovna</a>
+            <a class="btn btn--line" href="kontakt.html">Kontakt</a>
+          </div>
+        </div>
+      </section>
+    </main>
+"""
+
 PAGES = [
     ("index.html", "Auto boje i lakovi Podgorica | Supreme &amp; Pro", index_meta, ["products.js", "main.js", "home.js"], index_main),
     ("proizvodi.html", "Auto boje, lakovi i oprema za farbanje auta | Supreme &amp; Pro", catalog_meta, ["products.js", "main.js", "catalog.js"], catalog_main),
@@ -1175,6 +1207,7 @@ PAGES = [
     ("o-nama.html", onama_title, onama_meta, ["products.js", "main.js"], onama_main),
     ("kontakt.html", kontakt_title, kontakt_meta, ["main.js"], kontakt_main),
     ("porudzbina.html", porudzbina_title, porudzbina_meta, ["products.js", "main.js", "porudzbina.js"], porudzbina_main),
+    ("404.html", nf_title, nf_meta, ["products.js", "main.js"], nf_main),
 ]
 
 ACTIVE = {"proizvod.html": "proizvodi.html"}
@@ -1300,11 +1333,15 @@ RADNJA = {
 
 for fname, title, meta, scripts, main in PAGES:
     html = pictures(og(cg(head(title, meta, scripts) + header(ACTIVE.get(fname, fname)) + main + footer())))
-    if fname != "proizvod.html":
+    if fname not in ("proizvod.html", "404.html"):
         html = html.replace("</title>\n", "</title>\n" + canonical(fname), 1)
     if fname in ("index.html", "o-nama.html", "kontakt.html"):
         html = html.replace("  </head>", ld_json(RADNJA) + "  </head>", 1)
     html = share_urls(clean_links(html))
+    if fname == "404.html":
+        # sve adrese od korena sajta; skok na sadržaj bi sa <base> vodio na naslovnu, pa ga nema
+        html = html.replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n    <base href="/" />', 1)
+        html = html.replace('    <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>\n\n', "", 1)
     with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
         f.write(html)
     print("napisano", fname, len(html))
@@ -1477,6 +1514,7 @@ HTACCESS = """# Supreme & Pro: adrese strana bez .html (supremeandpro.me/proizvo
 # Pravi ga _alati/build.py. Ovaj fajl MORA na server (u isti folder gde je index.html).
 Options -MultiViews
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 RewriteEngine On
 
 # stare adrese sa .html trajno vode na nove (i Google ih tako upamti)

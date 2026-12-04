@@ -2,6 +2,7 @@
 # Pravi ga _alati/build.py. Ovaj fajl MORA na server (u isti folder gde je index.html).
 Options -MultiViews
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 RewriteEngine On
 
 # stare adrese sa .html trajno vode na nove (i Google ih tako upamti)
