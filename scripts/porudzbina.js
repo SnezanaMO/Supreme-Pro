@@ -126,11 +126,25 @@
 
   var clearBtn = document.getElementById("order-clear");
   if (clearBtn) {
+    /* dva klika: prvi pita, drugi (u roku od 4 sekunde) briše sve */
+    var clearLabel = clearBtn.textContent;
     clearBtn.addEventListener("click", function () {
-      if (window.confirm("Da li želite da uklonite sve proizvode iz porudžbine?")) {
+      if (clearBtn.dataset.ask === "1") {
+        clearTimeout(clearBtn._t);
+        clearBtn.dataset.ask = "";
+        clearBtn.textContent = clearLabel;
         SP.order.set([]);
         render();
+        var link = document.getElementById("order-empty-link");
+        if (link) link.focus();
+        return;
       }
+      clearBtn.dataset.ask = "1";
+      clearBtn.textContent = "Pritisnite ponovo da uklonite sve";
+      clearBtn._t = setTimeout(function () {
+        clearBtn.dataset.ask = "";
+        clearBtn.textContent = clearLabel;
+      }, 4000);
     });
   }
 

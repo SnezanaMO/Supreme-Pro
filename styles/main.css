@@ -4008,7 +4008,8 @@ a.contact-card:hover .contact-card__go {
   text-underline-offset: 3px;
 }
 
-.order-clear:hover {
+.order-clear:hover,
+.order-clear[data-ask="1"] {
   color: var(--red);
 }
 
