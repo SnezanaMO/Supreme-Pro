@@ -39,7 +39,7 @@
     var has = SP.hasPrice(v);
     var url = itemUrl(p, it);
     var meta = [];
-    if (it.sz) meta.push("Pakovanje: " + it.sz);
+    if (it.sz) meta.push(SP.optOf(p)[0] + ": " + it.sz);
     if (it.cn) meta.push("Boja: " + it.cn);
     return (
       '<li class="oline" data-i="' + i + '">' +
@@ -159,27 +159,26 @@
     if (e.persisted) render();
   });
 
-  /* tekst porudžbine: spisak artikala i ukupno (ide u polje „porudzbina“ mejla radnji) */
-  function orderText(list) {
-    var lines = [];
-    list.forEach(function (it, i) {
+  /* broj porudžbine: SP-danmesec-satminut-slučajan broj, npr. SP-0412-1530-27 */
+  function orderNo() {
+    var d = new Date();
+    var two = function (n) {
+      return (n < 10 ? "0" : "") + n;
+    };
+    return "SP-" + two(d.getDate()) + two(d.getMonth() + 1) + "-" + two(d.getHours()) + two(d.getMinutes()) +
+      "-" + two(Math.floor(Math.random() * 100));
+  }
+
+  /* tekst porudžbine za radnju (polje „porudzbina“ mejla): broj, pa za svaki artikal
+     količina ispred naziva, ispod izabrano pakovanje/granulacija i boja; bez cena (želja korisnice) */
+  function orderText(list, no) {
+    var lines = ["Kreirana je porudžbina", "br. " + no];
+    list.forEach(function (it) {
       var p = SP.byId[it.id];
-      var v = SP.variantOf(p, it.s, it.c);
-      lines.push(i + 1 + ". " + p.name + " (" + SP.brandLabel(p.brand) + ")");
-      var d = [];
-      if (it.sz) d.push("pakovanje " + it.sz);
-      if (it.cn) d.push("boja " + it.cn);
-      if (d.length) lines.push("   " + d.join(", "));
-      if (SP.hasPrice(v)) {
-        lines.push("   Količina: " + it.q + " × " + SP.formatPrice(v.price) + " = " + SP.formatPrice(round2(v.price * it.q)));
-      } else {
-        lines.push("   Količina: " + it.q + " (cijena: " + SP.formatPrice(v.price) + ")");
-      }
+      lines.push("", it.q + " kom  " + p.name + " (" + SP.brandLabel(p.brand) + ")");
+      if (it.sz) lines.push(SP.optOf(p)[0] + ": " + it.sz);
+      if (it.cn) lines.push("Boja: " + it.cn);
     });
-    var t = totals(list);
-    lines.push("");
-    if (t.sum > 0) lines.push("Ukupno" + (t.ask ? " za artikle sa cijenom" : "") + ": " + SP.formatPrice(t.sum));
-    if (t.ask) lines.push("Artikli bez cijene na sajtu: " + t.ask);
     return lines.join("\n");
   }
 
@@ -233,7 +232,8 @@
       return el ? el.value.trim() : "";
     };
     var f = { ime: val("o-ime"), telefon: val("o-telefon"), email: val("o-email"), firma: val("o-firma"), napomena: val("o-napomena") };
-    var text = orderText(list);
+    var no = orderNo();
+    var text = orderText(list, no);
     document.getElementById("o-spisak").value = text; /* skriveno polje „porudzbina“ */
     var old = form.querySelector(".form-note");
     if (old) old.hidden = true;
@@ -244,6 +244,8 @@
         SP.formBusy(form, false);
         form.reset();
         done = true;
+        var noEl = document.getElementById("order-no");
+        if (noEl) noEl.textContent = no;
         SP.order.set([]);
         render();
         doneEl.focus();

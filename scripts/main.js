@@ -63,9 +63,23 @@
     return page("proizvod-" + encodeURIComponent(p.id));
   }
 
+  /* šta se bira na kartici: pakovanje (podrazumevano), granulacija, veličina...
+     [naziv, „Izaberite …“, množina] — products.js polje "opt" */
+  var OPTS = {
+    pakovanje: ["Pakovanje", "pakovanje", "Pakovanja"],
+    granulacija: ["Granulacija", "granulaciju", "Granulacije"],
+    velicina: ["Veličina", "veličinu", "Veličine"],
+    sirina: ["Širina", "širinu", "Širine"],
+    dimenzija: ["Dimenzija", "dimenziju", "Dimenzije"],
+    model: ["Model", "model", "Modeli"]
+  };
+  function optOf(p) {
+    return OPTS[p && p.opt] || OPTS.pakovanje;
+  }
+
   function inquiryUrl(p, variant, qty, color) {
     var text = p.name + " (" + brandLabel(p.brand) + ")";
-    if (variant && variant.size) text += ", pakovanje " + variant.size;
+    if (variant && variant.size) text += ", " + optOf(p)[1] + " " + variant.size;
     if (color) text += ", boja " + color;
     if (qty && qty > 1) text += ", količina " + qty;
     return page("kontakt") + "?proizvod=" + encodeURIComponent(text);
@@ -181,9 +195,22 @@
       : noImageHTML();
 
     var sizes = "";
-    if (p.v.length > 1) {
+    var opt = optOf(p);
+    if (p.v.length > 4) {
+      /* mnogo izbora (npr. granulacije): padajuća lista umesto dugmadi */
       sizes =
-        '<div class="card__sizes" role="group" aria-label="Pakovanje">' +
+        '<div class="card__sizes card__sizes--select"><label class="size-select">' +
+        '<span class="size-select__label">' + esc(opt[0]) + "</span>" +
+        '<select aria-label="' + esc(opt[0]) + '">' +
+        p.v
+          .map(function (v, i) {
+            return '<option value="' + i + '">' + esc(v.size || "—") + "</option>";
+          })
+          .join("") +
+        "</select></label></div>";
+    } else if (p.v.length > 1) {
+      sizes =
+        '<div class="card__sizes" role="group" aria-label="' + esc(opt[0]) + '">' +
         p.v
           .map(function (v, i) {
             return (
@@ -195,7 +222,7 @@
         "</div>";
     } else if (v0.size) {
       sizes =
-        '<div class="card__sizes" aria-label="Pakovanje"><span class="size-static">' +
+        '<div class="card__sizes" aria-label="' + esc(opt[0]) + '"><span class="size-static">' +
         esc(v0.size) + "</span></div>";
     }
 
@@ -250,27 +277,41 @@
       var isColor = btn.classList.contains("swatch");
       if (isColor) card.dataset.c = btn.dataset.cidx;
       else card.dataset.s = btn.dataset.idx;
-      var si = Number(card.dataset.s) || 0;
-      var ci = Number(card.dataset.c) || 0;
-      var v = variantOf(p, si, ci);
 
       card.querySelectorAll(isColor ? ".swatch" : ".size-btn").forEach(function (b) {
         var on = b === btn;
         b.classList.toggle("is-active", on);
         b.setAttribute("aria-pressed", on);
       });
-
-      var imgEl = card.querySelector(".card__media img");
-      var src = productImage(p, si, ci);
-      if (imgEl && src) setImg(imgEl, src);
-
-      var nameEl = card.querySelector(".card__color-name");
-      if (nameEl) nameEl.textContent = colorName(p, ci);
-
-      var priceEl = card.querySelector(".price");
-      priceEl.textContent = formatPrice(v.price);
-      priceEl.classList.toggle("is-ask", !hasPrice(v));
+      refreshCard(card, p);
     });
+    container.addEventListener("change", function (e) {
+      var sel = e.target.closest(".size-select select");
+      if (!sel || !container.contains(sel)) return;
+      var card = sel.closest(".card");
+      var p = byId[card.dataset.id];
+      if (!p) return;
+      card.dataset.s = sel.value;
+      refreshCard(card, p);
+    });
+  }
+
+  /* slika, boja i cena na kartici posle izbora */
+  function refreshCard(card, p) {
+    var si = Number(card.dataset.s) || 0;
+    var ci = Number(card.dataset.c) || 0;
+    var v = variantOf(p, si, ci);
+
+    var imgEl = card.querySelector(".card__media img");
+    var src = productImage(p, si, ci);
+    if (imgEl && src) setImg(imgEl, src);
+
+    var nameEl = card.querySelector(".card__color-name");
+    if (nameEl) nameEl.textContent = colorName(p, ci);
+
+    var priceEl = card.querySelector(".price");
+    priceEl.textContent = formatPrice(v.price);
+    priceEl.classList.toggle("is-ask", !hasPrice(v));
   }
 
   /* ---------- porudžbina: lista proizvoda koju kupac šalje radnji ---------- */
@@ -559,6 +600,7 @@
     setImg: setImg,
     priceOf: priceOf,
     variantOf: variantOf,
+    optOf: optOf,
     colorHasOwnPrice: colorHasOwnPrice,
     resolve: resolve,
     bindCards: bindCards,

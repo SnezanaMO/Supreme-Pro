@@ -75,13 +75,17 @@
   var firstImg = SP.productImage(p, 0, state.color);
   var sizesList = p.v.map(function (v) { return v.size; }).filter(Boolean);
 
-  var thumbs = multi
-    ? '<div class="pd__thumbs" role="group" aria-label="Pakovanja">' +
+  var opt = SP.optOf(p);
+  /* sličice samo kad pakovanja imaju različite slike (granulacije imaju istu sliku) */
+  var distinctImgs = p.v.map(function (v, i) { return SP.variantImage(p, i); })
+    .filter(function (x, i, a) { return x && a.indexOf(x) === i; }).length;
+  var thumbs = multi && distinctImgs > 1
+    ? '<div class="pd__thumbs" role="group" aria-label="' + esc(opt[2]) + '">' +
       p.v
         .map(function (v, i) {
           var img = SP.variantImage(p, i);
           return (
-            '<button type="button" class="pd-thumb" data-idx="' + i + '" aria-label="Prikaži pakovanje ' + esc(v.size) + '">' +
+            '<button type="button" class="pd-thumb" data-idx="' + i + '" aria-label="Prikaži ' + esc(opt[1]) + " " + esc(v.size) + '">' +
             (img ? '<img ' + SP.imgAttrs(img, "40px") + ' alt="">' : "") +
             "<span>" + esc(v.size || "—") + "</span></button>"
           );
@@ -91,7 +95,7 @@
     : "";
 
   var variants = multi
-    ? '<div><span class="field-title">Izaberite pakovanje</span><div class="variants">' +
+    ? '<div><span class="field-title">Izaberite ' + esc(opt[1]) + '</span><div class="variants">' +
       p.v
         .map(function (v, i) {
           return (
@@ -108,7 +112,7 @@
     ["Kategorija", catSingular],
     ["Šifra / naziv", p.name]
   ];
-  if (sizesList.length) specRows.push(["Pakovanja", sizesList.join(" · ")]);
+  if (sizesList.length) specRows.push([opt[2], sizesList.join(" · ")]);
   if (colored) specRows.push(["Boje", p.colors.map(function (c) { return c.n; }).join(" · ")]);
   p.v.forEach(function (v, si) {
     if (SP.colorHasOwnPrice(p)) {
@@ -217,9 +221,9 @@
     if (imgEl) {
       var src = SP.productImage(p, state.sel, state.color);
       if (src) SP.setImg(imgEl, src);
-      imgEl.alt = p.name + (v.size ? ", pakovanje " + v.size : "") + (cName ? ", boja " + cName : "");
+      imgEl.alt = p.name + (v.size ? ", " + opt[1] + " " + v.size : "") + (cName ? ", boja " + cName : "");
     }
-    if (sizeTag) sizeTag.textContent = v.size ? "Pakovanje " + v.size : "";
+    if (sizeTag) sizeTag.textContent = v.size ? opt[0] + " " + v.size : "";
     var cEl = document.getElementById("pd-color-name");
     if (cEl) cEl.textContent = cName;
     root.querySelectorAll(".color-btn").forEach(function (b) {

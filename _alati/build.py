@@ -2,8 +2,8 @@
 import sys, os, re
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS_V = "20261204c"
-JS_V = "20261204c"
+CSS_V = "20261204d"
+JS_V = "20261204d"
 
 def svg(paths, size=18, sw="1.8", cls=""):
     c = f' class="{cls}"' if cls else ""
@@ -1112,6 +1112,7 @@ porudzbina_main = f"""
         <div class="order-empty order-done" id="order-done" hidden tabindex="-1">
           <span class="order-empty__icon">{ic("check", 40, "1.8")}</span>
           <h2 class="title-md">Porudžbina je poslata</h2>
+          <p class="text">Broj porudžbine: <strong id="order-no"></strong></p>
           <p class="text">Hvala! Pripremićemo artikle, da ne biste čekali kad dođete u radnju.</p>
           <a class="btn btn--red" href="proizvodi.html">Nazad na katalog{ic("arrow")}</a>
         </div>
@@ -1350,13 +1351,17 @@ def short(t, n=150):
 def product_page_url(p):
     return f"proizvod-{p['id']}.html"
 
+# naziv izbora na kartici (products.js "opt"), isto kao OPTS u main.js
+OPT_PLURAL = {"granulacija": "Granulacije", "velicina": "Veličine", "sirina": "Širine",
+              "dimenzija": "Dimenzije", "model": "Modeli"}
+
 def product_static(p, brand, cat1):
     img = first_img(p)
     sizes = [v["size"] for v in p["v"] if v.get("size")]
     p0 = price_of(p, 0, 0)
     rows = [("Proizvođač", brand), ("Kategorija", cat1), ("Šifra / naziv", p["name"])]
     if sizes:
-        rows.append(("Pakovanja", " · ".join(sizes)))
+        rows.append((OPT_PLURAL.get(p.get("opt"), "Pakovanja"), " · ".join(sizes)))
     if p.get("colors"):
         rows.append(("Boje", " · ".join(c["n"] for c in p["colors"])))
     own = p.get("colors") and any(isinstance(c.get("prices"), list) or "price" in c for c in p["colors"])

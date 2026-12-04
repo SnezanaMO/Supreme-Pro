@@ -1407,6 +1407,67 @@ a.brand-name:hover {
   border-color: var(--ink);
 }
 
+/* izbor granulacije na kartici: padajuća lista (kad ima više od 4 izbora) */
+.card__sizes--select {
+  display: block;
+  width: 100%;
+}
+
+.size-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 32px 0 10px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.size-select::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -6px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.size-select__label {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.size-select select {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.size-select:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 .size-btn.is-active {
   background: var(--ink);
   border-color: var(--ink);
