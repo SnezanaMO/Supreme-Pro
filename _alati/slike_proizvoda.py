@@ -10,6 +10,12 @@ Svaka slika proizvoda postoji u tri WebP verzije:
 Slika se nikad ne povećava preko svoje prave veličine.
 Pregledač sam bira verziju (srcset): na karticama kataloga skoro uvek 400, na strani proizvoda veću.
 
+Za mejl porudžbine postoji i mala kvadratna JPG sličica (beli fon, 112 x 112 px; u mejlu se prikazuje 56 px):
+  images/proizvodi/mejl/<ime>.jpg
+JPG, a ne WebP, jer Outlook ne prikazuje WebP. Alat je pravi sam od verzije 1200.
+images/proizvodi/mejl/bez-slike.jpg (siva ikonica limenke) ide uz artikal bez slike, da kolone u mejlu
+budu poravnate; napravljena jednom, alat je ne dira.
+
 Originali se NE čuvaju (želja korisnice 4.12.: u folderu samo slike koje sajt koristi i šabloni).
 Najveća verzija je images/proizvodi/1200/<ime>.webp: ako treba ponovo raditi sliku, polazi se od nje.
 
@@ -44,8 +50,13 @@ def slug(name):
     return re.sub(r'-{2,}', '-', s).strip('-.')
 
 
+MEJL = 112          # sličica za mejl porudžbine (kvadrat, px)
+MEJL_DIR = f'{DIR}/mejl'
+MEJL_ZADRZI = {'bez-slike.jpg'}   # sličica za artikal bez slike (porudzbina.js)
+
 for w in SIZES:
     os.makedirs(f'{DIR}/{w}', exist_ok=True)
+os.makedirs(MEJL_DIR, exist_ok=True)
 
 # 1) nove/promenjene slike snimljene direktno u images/proizvodi/
 nove = {}
@@ -107,6 +118,26 @@ for s in sorted(koriste):
         if not os.path.exists(f'{DIR}/{w}/{s}.webp'):
             print('NEDOSTAJE:', f'{DIR}/{w}/{s}.webp')
 
+# 4b) mala JPG sličica za mejl porudžbine (nova ili kad je slika menjana posle nje)
+mejl_novih = 0
+for s in sorted(koriste):
+    izvor = f'{DIR}/1200/{s}.webp'
+    cilj = f'{MEJL_DIR}/{s}.jpg'
+    if not os.path.exists(izvor):
+        continue
+    if os.path.exists(cilj) and os.path.getmtime(cilj) >= os.path.getmtime(izvor):
+        continue
+    im = Image.open(izvor).convert('RGBA')
+    unutra = MEJL - 8
+    k = min(unutra / im.size[0], unutra / im.size[1])
+    im = im.resize((max(1, round(im.size[0] * k)), max(1, round(im.size[1] * k))), Image.LANCZOS)
+    fon = Image.new('RGB', (MEJL, MEJL), (255, 255, 255))
+    fon.paste(im, ((MEJL - im.size[0]) // 2, (MEJL - im.size[1]) // 2), im)
+    fon.save(cilj, 'JPEG', quality=85, optimize=True)
+    mejl_novih += 1
+if mejl_novih:
+    print('sličica za mejl napravljeno:', mejl_novih)
+
 # 5) veličine koje više niko ne koristi
 obrisano = 0
 for w in SIZES:
@@ -114,5 +145,9 @@ for w in SIZES:
         if f[:-5] not in koriste:
             os.remove(f'{DIR}/{w}/{f}')
             obrisano += 1
+for f in os.listdir(MEJL_DIR):
+    if f[:-4] not in koriste and f not in MEJL_ZADRZI:
+        os.remove(f'{MEJL_DIR}/{f}')
+        obrisano += 1
 
 print(f'slika u upotrebi: {len(koriste)} | napravljeno novih: {napravljeno} | obrisano starih veličina: {obrisano}')

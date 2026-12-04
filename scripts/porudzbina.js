@@ -169,13 +169,24 @@
       "-" + two(Math.floor(Math.random() * 100));
   }
 
+  /* mala JPG sličica za mejl (images/proizvodi/mejl/<ime>.jpg, pravi je _alati/slike_proizvoda.py);
+     artikal bez slike dobija sivu ikonicu, da kolone u mejlu budu poravnate */
+  function mailImg(p, it) {
+    var img = SP.productImage(p, it.s, it.c);
+    var m = /^images\/proizvodi\/800\/([A-Za-z0-9_.-]+)\.webp$/.exec(img || "");
+    return "/images/proizvodi/mejl/" + (m ? m[1] : "bez-slike") + ".jpg";
+  }
+
   /* tekst porudžbine za radnju (polje „porudzbina“ mejla): broj, pa za svaki artikal
-     količina ispred naziva („2 × …“), ispod izabrano pakovanje/granulacija i boja; bez cena (želja korisnice) */
+     količina ispred naziva („2 × …“), red „Slika: …“ (program na serveru od njega pravi sličicu),
+     ispod izabrano pakovanje/granulacija i boja; bez cena (želja korisnice) */
   function orderText(list, no) {
     var lines = ["Kreirana je porudžbina", "br. " + no];
     list.forEach(function (it) {
       var p = SP.byId[it.id];
+      var img = mailImg(p, it);
       lines.push("", it.q + " × " + p.name + " (" + SP.brandLabel(p.brand) + ")");
+      lines.push("Slika: " + img);
       if (it.sz) lines.push(SP.optOf(p)[0] + ": " + it.sz);
       if (it.cn) lines.push("Boja: " + it.cn);
     });
@@ -184,6 +195,9 @@
 
   /* rezerva kad slanje preko sajta ne uspe: kupcu se otvara njegov e-mail sa spiskom i podacima */
   function mailtoHref(text, f) {
+    text = text.split("\n").filter(function (l) {
+      return l.indexOf("Slika: ") !== 0;
+    }).join("\n");
     var lines = ["PORUDŽBINA SA SAJTA", "", text, "", "KUPAC", "Ime i prezime: " + f.ime, "Telefon: " + f.telefon];
     if (f.email) lines.push("E-mail: " + f.email);
     if (f.firma) lines.push("Firma / servis: " + f.firma);
