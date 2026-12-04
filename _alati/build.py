@@ -2,8 +2,8 @@
 import sys, os, re
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS_V = "20261123f"
-JS_V = "20261203g"
+CSS_V = "20261204a"
+JS_V = "20261204a"
 
 def svg(paths, size=18, sw="1.8", cls=""):
     c = f' class="{cls}"' if cls else ""
@@ -31,6 +31,7 @@ P = {
     "box": '<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/>',
     "tag": '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
     "info": '<circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/>',
+    "cart": '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 11.6a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 7H6"/>',
 }
 
 def ic(name, size=18, sw="1.8", cls=""):
@@ -116,6 +117,7 @@ def header(active):
         </nav>
         <div class="header__actions">
           <a class="icon-btn" href="proizvodi.html#pretraga" aria-label="Pretraži katalog">{ic("search", 18, "2")}</a>
+          <a class="icon-btn order-btn" href="porudzbina.html" data-order-link aria-label="Porudžbina" title="Porudžbina">{ic("cart", 20, "1.9")}<span class="order-btn__count" data-order-count hidden>0</span></a>
           <a class="btn btn--red btn--sm" href="kontakt.html">Pošalji upit</a>
           <button class="burger" type="button" aria-controls="glavni-meni" aria-expanded="false" aria-label="Otvori meni">
             <span></span><span></span>
@@ -1077,6 +1079,75 @@ kontakt_main = f"""
     </main>
 """
 
+# ======================================================================
+# PORUDŽBINA (lista proizvoda dodatih dugmetom sa kolicima; pravi je scripts/porudzbina.js)
+# ======================================================================
+porudzbina_title = "Porudžbina | Supreme &amp; Pro"
+porudzbina_meta = """    <meta name="description" content="Spisak proizvoda koje ste izabrali u katalogu. Pošaljite nam porudžbinu i pripremićemo artikle u radnji Supreme &amp; Pro, Podgorica." />
+    <meta name="robots" content="noindex, follow" />"""
+
+porudzbina_main = f"""
+    <main id="sadrzaj">
+      <section class="container order-head">
+        <h1 class="display page-title">Vaša <em>porudžbina</em></h1>
+        <p class="lead">Izaberite proizvode u katalogu i pošaljite nam spisak. Pripremićemo artikle, da ne čekate kad dođete u radnju.</p>
+      </section>
+
+      <section class="container order-layout">
+        <div class="order-empty" id="order-empty" hidden>
+          <span class="order-empty__icon">{ic("cart", 40, "1.4")}</span>
+          <h2 class="title-md">Porudžbina je prazna</h2>
+          <p class="text">U katalogu pritisnite dugme sa kolicima pored proizvoda i on će se pojaviti ovde.</p>
+          <a class="btn btn--red" id="order-empty-link" href="proizvodi.html">Pogledajte katalog{ic("arrow")}</a>
+        </div>
+
+        <div class="order-box" id="order-box">
+          <ul class="order-list" id="order-list" aria-label="Proizvodi u porudžbini"></ul>
+          <div class="order-sum" id="order-sum"></div>
+          <div class="order-actions">
+            <a class="link-arrow" href="proizvodi.html">Dodajte još proizvoda<span class="circle">{ic("arrow", 18)}</span></a>
+            <button class="order-clear" type="button" id="order-clear">Isprazni porudžbinu</button>
+          </div>
+        </div>
+
+        <!-- Napomena: forma još nije povezana sa slanjem e-maila; do tada kupcu otvara njegov e-mail sa spiskom -->
+        <form class="form-card" id="forma-porudzbina" action="" data-form="porudzbina">
+          <div class="stack" style="gap: 10px">
+            <h2 class="title-md">Pošaljite <em>porudžbinu</em></h2>
+            <p class="text">Ostavite ime i telefon, da vas možemo kontaktirati u vezi sa porudžbinom.</p>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="o-ime">Ime i prezime <span class="req">*</span></label>
+              <input class="input" id="o-ime" name="ime" type="text" required minlength="2" maxlength="60" data-guard="name" autocomplete="name" placeholder="Vaše ime" />
+            </div>
+            <div class="field">
+              <label for="o-telefon">Telefon <span class="req">*</span></label>
+              <input class="input" id="o-telefon" name="telefon" type="tel" required maxlength="16" pattern="[+]?[0-9]{{6,15}}" title="Samo cifre i znak + na početku, npr. +38267123456" data-guard="phone" inputmode="tel" autocomplete="tel" placeholder="npr. +38267123456" />
+            </div>
+            <div class="field">
+              <label for="o-email">Email adresa <span class="opt">(opciono)</span></label>
+              <input class="input" id="o-email" name="email" type="email" maxlength="100" data-guard="email" inputmode="email" autocomplete="email" placeholder="Vaša email adresa" />
+            </div>
+            <div class="field">
+              <label for="o-firma">Firma / servis <span class="opt">(opciono)</span></label>
+              <input class="input" id="o-firma" name="firma" type="text" maxlength="80" data-guard="company" autocomplete="organization" placeholder="Naziv lakirnice ili servisa" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="o-napomena">Napomena <span class="opt">(opciono)</span></label>
+            <textarea class="textarea" id="o-napomena" name="napomena" maxlength="1000" data-guard="text" rows="4" placeholder="Npr. kada dolazite po artikle"></textarea>
+          </div>
+          <textarea id="o-spisak" name="porudzbina" hidden aria-hidden="true" tabindex="-1"></textarea>
+          <div class="form-foot">
+            <span>Polja označena <span class="req">*</span> su obavezna.</span>
+            <button class="btn btn--red" type="submit">Pošalji porudžbinu{ic("arrow")}</button>
+          </div>
+        </form>
+      </section>
+    </main>
+"""
+
 PAGES = [
     ("index.html", "Auto boje i lakovi Podgorica | Supreme &amp; Pro", index_meta, ["products.js", "main.js", "home.js"], index_main),
     ("proizvodi.html", "Auto boje, lakovi i oprema za farbanje auta | Supreme &amp; Pro", catalog_meta, ["products.js", "main.js", "catalog.js"], catalog_main),
@@ -1084,6 +1155,7 @@ PAGES = [
     ("boja-po-uzorku.html", sample_title, sample_meta, ["main.js"], sample_main),
     ("o-nama.html", onama_title, onama_meta, ["products.js", "main.js"], onama_main),
     ("kontakt.html", kontakt_title, kontakt_meta, ["main.js"], kontakt_main),
+    ("porudzbina.html", porudzbina_title, porudzbina_meta, ["products.js", "main.js", "porudzbina.js"], porudzbina_main),
 ]
 
 ACTIVE = {"proizvod.html": "proizvodi.html"}
@@ -1157,7 +1229,7 @@ def bez_html(fname):
 def canonical(fname):
     return f'    <link rel="canonical" href="{SITE_URL}{bez_html(fname)}" />\n'
 
-_STRANE = r'(proizvodi|proizvod-[a-z0-9-]+|proizvod|boja-po-uzorku|o-nama|kontakt)'
+_STRANE = r'(proizvodi|proizvod-[a-z0-9-]+|proizvod|boja-po-uzorku|o-nama|kontakt|porudzbina)'
 
 def clean_links(html):
     """Linkovi i adrese na sajtu bez „.html“: href="proizvodi.html?x" -> href="proizvodi?x", index.html -> ./"""

@@ -150,7 +150,7 @@
     '<div class="qty"><button type="button" id="qty-dec" aria-label="Smanji količinu">' + ICON.minus + "</button>" +
     '<output id="qty" aria-live="polite">1</output>' +
     '<button type="button" id="qty-inc" aria-label="Povećaj količinu">' + ICON.plus + "</button></div></div>" +
-    '<a class="btn btn--red btn--block" id="pd-inquiry" href="#">Pošalji upit' + ICON.arrow + "</a>" +
+    '<button type="button" class="btn btn--red btn--block btn--cart" id="pd-add">' + SP.ICON_CART + "U porudžbinu</button>" +
     '<a class="buy__call" href="tel:+38267725776" aria-label="Pozovite nas: +382 67 725 776">' + ICON.phone + "</a></div>" +
     '<p class="buy__note">Ili nas pozovite: <a href="tel:+38267725776">+382 67 725 776</a></p>' +
     "</div>" +
@@ -180,26 +180,24 @@
     '<a class="btn btn--line" href="' + SP.inquiryUrl(p) + '">Zatraži tehnički list</a>' +
     "</div></section>";
 
-  /* traka sa cijenom i upitom na dnu ekrana (telefon) */
+  /* traka sa cijenom i dugmetom za porudžbinu na dnu ekrana (telefon) */
   document.body.insertAdjacentHTML(
     "beforeend",
     '<div class="buybar"><div class="price-block"><span class="price-label" id="bb-label"></span>' +
     '<span class="price" id="bb-price"></span></div>' +
-    '<a class="btn btn--red" id="bb-inquiry" href="#">Pošalji upit' + ICON.arrow + "</a></div>"
+    '<button type="button" class="btn btn--red btn--cart" id="bb-add">' + SP.ICON_CART + "U porudžbinu</button></div>"
   );
   document.body.classList.add("has-buybar");
 
-  /* ažuriranje cijene, slike i upita */
+  /* ažuriranje cijene i slike */
   var priceEl = document.getElementById("pd-price");
   var labelEl = document.getElementById("pd-price-label");
   var totalEl = document.getElementById("pd-total");
   var qtyEl = document.getElementById("qty");
   var imgEl = document.getElementById("pd-img");
   var sizeTag = document.getElementById("pd-size-tag");
-  var inquiry = document.getElementById("pd-inquiry");
   var bbPrice = document.getElementById("bb-price");
   var bbLabel = document.getElementById("bb-label");
-  var bbInquiry = document.getElementById("bb-inquiry");
 
   function update() {
     var v = SP.variantOf(p, state.sel, state.color);
@@ -229,9 +227,6 @@
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", on);
     });
-    var url = SP.inquiryUrl(p, v, state.qty, cName);
-    inquiry.href = url;
-    bbInquiry.href = url;
     bbPrice.textContent = SP.formatPrice(v.price);
     bbPrice.classList.toggle("is-ask", !has);
     bbLabel.textContent = label;
@@ -266,6 +261,26 @@
   });
 
   update();
+
+  /* dodavanje u porudžbinu (izabrano pakovanje, boja i količina) */
+  function addToOrder(btn) {
+    SP.order.add(p, state.sel, state.color, state.qty);
+    btn.classList.add("is-added");
+    btn.innerHTML = SP.ICON_CHECK + "Dodato";
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () {
+      btn.classList.remove("is-added");
+      btn.innerHTML = SP.ICON_CART + "U porudžbinu";
+    }, 1600);
+  }
+  ["pd-add", "bb-add"].forEach(function (bid) {
+    var b = document.getElementById(bid);
+    if (b) {
+      b.addEventListener("click", function () {
+        addToOrder(b);
+      });
+    }
+  });
 
   /* slični proizvodi */
   var others = SP.products.filter(function (x) { return x.id !== p.id; });

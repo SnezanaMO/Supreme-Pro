@@ -2,7 +2,7 @@
 import re, os, json, shutil, html, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1]
-pages = ['index.html', 'proizvodi.html', 'proizvod.html', 'boja-po-uzorku.html', 'o-nama.html', 'kontakt.html']
+pages = ['index.html', 'proizvodi.html', 'proizvod.html', 'boja-po-uzorku.html', 'o-nama.html', 'kontakt.html', 'porudzbina.html']
 os.makedirs(os.path.join(OUT, 'img'), exist_ok=True)
 os.makedirs(os.path.join(OUT, 'scripts'), exist_ok=True)
 os.makedirs(os.path.join(OUT, 'styles'), exist_ok=True)
@@ -42,7 +42,7 @@ for r in sorted(refs):
 
 prod2 = re.sub(r'"img": "([^"]+)"', lambda m: '"img": "' + mapping.get(m.group(1), m.group(1)) + '"', prod)
 open(os.path.join(OUT, 'scripts/products.js'), 'w', encoding='utf-8').write(prod2)
-for f in ['main.js', 'home.js', 'catalog.js', 'product.js']:
+for f in ['main.js', 'home.js', 'catalog.js', 'product.js', 'porudzbina.js']:
     shutil.copyfile(os.path.join(ROOT, 'scripts', f), os.path.join(OUT, 'scripts', f))
 # pregled: adrese sa .html (nema .htaccess), a posebnih strana proizvoda nema, pa kartice vode na proizvod.html?id=
 mj = open(os.path.join(OUT, 'scripts/main.js'), encoding='utf-8').read()
@@ -61,7 +61,7 @@ for p in pages:
     t = re.sub(r'<source [^>]*/>', '', t)  # u pregledu se koristi original (manje verzije su samo na sajtu)
     t = re.sub(r' (?:srcset|sizes)="[^"]*"', '', t)  # slike proizvoda: u pregledu samo jedna veličina
     t = re.sub(r'((?:href|action)=")\./(["#?])', r'\1index.html\2', t)  # linkovi bez .html -> sa .html
-    t = re.sub(r'((?:href|action)=")(proizvodi|proizvod|boja-po-uzorku|o-nama|kontakt)([?#"])', r'\1\2.html\3', t)
+    t = re.sub(r'((?:href|action)=")(proizvodi|proizvod|boja-po-uzorku|o-nama|kontakt|porudzbina)([?#"])', r'\1\2.html\3', t)
     if p == 'index.html':
         t = re.sub(r'<title>[^<]*</title>', '<title>Supreme &amp; Pro</title>', t, count=1)
         t = re.sub(r'^<!DOCTYPE html>\s*<html[^>]*>\s*<head>\s*', '', t)

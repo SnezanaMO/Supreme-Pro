@@ -535,6 +535,33 @@ legend {
   border-color: var(--ink);
 }
 
+/* kolica u zaglavlju: broj artikala u porudžbini */
+.order-btn {
+  position: relative;
+}
+
+.order-btn__count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--pill);
+  background: var(--red);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.order-btn__count[hidden] {
+  display: none;
+}
+
 .burger {
   display: none;
   position: relative;
@@ -1516,24 +1543,27 @@ a.brand-name:hover {
   color: var(--ink-2);
 }
 
-.btn-upit {
+.btn-cart {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 14px;
+  justify-content: center;
+  width: 52px;
+  height: 40px;
   border-radius: var(--pill);
   background: var(--red-50);
   color: var(--red);
-  font-size: 13.5px;
-  font-weight: 600;
   transition: background-color 0.2s, color 0.2s;
 }
 
-.btn-upit:hover {
+.btn-cart:hover {
   background: var(--red);
   color: #fff;
+}
+
+.btn-cart.is-added {
+  background: #e6f4ea;
+  color: #1e7a3c;
 }
 
 .no-image {
@@ -1601,8 +1631,8 @@ a.brand-name:hover {
   border-left: 1px solid var(--line);
 }
 
-.grid.is-list .btn-upit {
-  justify-content: center;
+.grid.is-list .btn-cart {
+  width: 100%;
 }
 
 /* =========================================================
@@ -3664,6 +3694,387 @@ a.contact-card:hover .contact-card__go {
   transform: none;
 }
 
+/* =========================================================
+   PORUDŽBINA (dugme sa kolicima, obaveštenje, strana porudžbine)
+   ========================================================= */
+.btn--cart {
+  gap: 10px;
+}
+
+.btn--cart.is-added {
+  background: #1e7a3c;
+  box-shadow: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(460px, calc(100% - 24px));
+  padding: 12px 12px 12px 14px;
+  border-radius: var(--r);
+  background: var(--ink);
+  color: #fff;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.25s, transform 0.25s var(--ease), visibility 0s 0.25s;
+}
+
+.toast.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+}
+
+.toast__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #1e7a3c;
+}
+
+.toast__txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+
+.toast__txt span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.toast__link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--pill);
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.toast__link:hover {
+  background: var(--red-50);
+  color: var(--red);
+}
+
+.order-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-block: clamp(28px, 4vw, 52px) clamp(20px, 3vw, 36px);
+}
+
+.order-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: clamp(20px, 3vw, 40px);
+  padding-bottom: clamp(72px, 9vw, 128px);
+}
+
+.order-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(36px, 6vw, 72px) 20px;
+  border-radius: var(--r-xl);
+  background: var(--soft);
+  text-align: center;
+}
+
+.order-empty[hidden],
+.order-box[hidden],
+.order-layout .form-card[hidden] {
+  display: none;
+}
+
+.order-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--red);
+}
+
+.order-empty .text {
+  max-width: 420px;
+}
+
+.order-box {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.order-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.oline {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.oline:first-child {
+  padding-top: 0;
+}
+
+.oline__img {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 14px;
+  background: var(--stage);
+  overflow: hidden;
+}
+
+.oline__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+
+.oline__img .no-image {
+  gap: 4px;
+  font-size: 8.5px;
+}
+
+.oline__img .no-image svg {
+  width: 26px;
+  height: 26px;
+}
+
+.oline__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.oline__name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.oline__name:hover {
+  color: var(--red);
+}
+
+.oline__meta,
+.oline__unit {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.oline__side {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.qty--sm {
+  height: 40px;
+}
+
+.qty--sm button {
+  width: 34px;
+}
+
+.qty--sm button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.qty--sm output {
+  min-width: 26px;
+}
+
+.oline__total {
+  min-width: 86px;
+  text-align: right;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.oline__total.is-ask {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.oline__del {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--muted);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.oline__del:hover {
+  background: var(--red-50);
+  color: var(--red);
+}
+
+.order-sum {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: var(--r);
+  background: var(--soft);
+}
+
+.order-sum__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.order-sum__row strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.order-sum__row--big strong {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.order-sum__note {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.order-clear {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.order-clear:hover {
+  color: var(--red);
+}
+
+.form-note--order {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.form-note--order .btn {
+  color: #fff;
+  white-space: normal;
+  text-align: center;
+  height: auto;
+  min-height: 48px;
+  padding-block: 10px;
+}
+
+.form-note__small {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 1023px) {
+  .order-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 759px) {
+  .has-buybar .toast {
+    bottom: 84px;
+  }
+
+  .oline {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px 12px;
+    align-items: start;
+  }
+
+  .oline__img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .oline__side {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .oline__total {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .oline__name {
+    font-size: 15px;
+  }
+
+  .toast__link {
+    padding: 0 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -4209,8 +4620,8 @@ a.contact-card:hover .contact-card__go {
     font-size: 19px;
   }
 
-  .grid:not(.grid--rail) .btn-upit {
-    justify-content: center;
+  .grid:not(.grid--rail) .btn-cart {
+    width: 100%;
     height: 38px;
   }
 
@@ -4400,7 +4811,7 @@ a.contact-card:hover .contact-card__go {
 }
 
 @media (max-width: 400px) {
-  .buy__row .btn svg {
+  .buy__row .btn svg.i-arrow {
     display: none;
   }
 
@@ -4410,5 +4821,33 @@ a.contact-card:hover .contact-card__go {
 
   .grid:not(.grid--4):not(.is-list) {
     gap: 10px;
+  }
+}
+
+/* najuži telefoni: dugme „U porudžbinu“ bez slike kolica, da tekst stane */
+@media (max-width: 360px) {
+  .buy__row .btn--cart svg {
+    display: none;
+  }
+
+  .buybar .btn {
+    height: 46px;
+    padding: 0 16px;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  /* zaglavlje: pretraga, kolica i meni staju pored logoa */
+  .brand img {
+    width: 132px;
+  }
+
+  .header__actions {
+    gap: 8px;
+  }
+
+  .header__actions .icon-btn {
+    width: 40px;
+    height: 40px;
   }
 }
