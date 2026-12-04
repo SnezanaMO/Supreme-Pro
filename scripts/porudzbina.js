@@ -11,7 +11,9 @@
   var sumEl = document.getElementById("order-sum");
   var boxEl = document.getElementById("order-box");
   var form = document.getElementById("forma-porudzbina");
-  if (!listEl || !form) return;
+  var doneEl = document.getElementById("order-done");
+  if (!listEl || !form || !doneEl) return;
+  var done = false; /* porudžbina upravo poslata: umesto prazne liste poruka „Porudžbina je poslata“ */
 
   var ICON_X =
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -78,7 +80,9 @@
   function render() {
     var list = SP.order.get();
     var empty = list.length === 0;
-    emptyEl.hidden = !empty;
+    if (!empty) done = false;
+    doneEl.hidden = !(done && empty);
+    emptyEl.hidden = !empty || done;
     boxEl.hidden = empty;
     form.hidden = empty;
     if (empty) {
@@ -155,9 +159,9 @@
     if (e.persisted) render();
   });
 
-  /* tekst porudžbine (ide u e-mail radnji) */
-  function orderText(list, f) {
-    var lines = ["PORUDŽBINA SA SAJTA", ""];
+  /* tekst porudžbine: spisak artikala i ukupno (ide u polje „porudzbina“ mejla radnji) */
+  function orderText(list) {
+    var lines = [];
     list.forEach(function (it, i) {
       var p = SP.byId[it.id];
       var v = SP.variantOf(p, it.s, it.c);
@@ -176,15 +180,42 @@
     lines.push("");
     if (t.sum > 0) lines.push("Ukupno" + (t.ask ? " za artikle sa cijenom" : "") + ": " + SP.formatPrice(t.sum));
     if (t.ask) lines.push("Artikli bez cijene na sajtu: " + t.ask);
-    lines.push("", "KUPAC", "Ime i prezime: " + f.ime, "Telefon: " + f.telefon);
+    return lines.join("\n");
+  }
+
+  /* rezerva kad slanje preko sajta ne uspe: kupcu se otvara njegov e-mail sa spiskom i podacima */
+  function mailtoHref(text, f) {
+    var lines = ["PORUDŽBINA SA SAJTA", "", text, "", "KUPAC", "Ime i prezime: " + f.ime, "Telefon: " + f.telefon];
     if (f.email) lines.push("E-mail: " + f.email);
     if (f.firma) lines.push("Firma / servis: " + f.firma);
     if (f.napomena) lines.push("", "Napomena:", f.napomena);
-    return lines.join("\r\n");
+    return (
+      "mailto:" + MAIL +
+      "?subject=" + encodeURIComponent("Porudžbina sa sajta: " + f.ime) +
+      "&body=" + encodeURIComponent(lines.join("\n").replace(/\n/g, "\r\n"))
+    );
+  }
+
+  function showFail(mailto) {
+    var note = form.querySelector(".form-note");
+    if (!note) {
+      note = document.createElement("div");
+      note.className = "form-note form-note--order";
+      note.setAttribute("role", "status");
+      form.querySelector(".form-foot").insertAdjacentElement("beforebegin", note);
+    }
+    note.innerHTML =
+      "<p>Slanje porudžbine preko sajta trenutno nije uspjelo. " +
+      "Pošaljite nam je e-mailom: otvoriće se vaš e-mail sa već upisanim spiskom, samo pritisnite „Pošalji“.</p>" +
+      '<a class="btn btn--red" id="order-mail" href="' + esc(mailto) + '">' + ICON_MAIL + "Pošalji e-mailom</a>" +
+      '<p class="form-note__small">Ili nas pozovite: <a href="tel:+38267725776">+382 67 725 776</a></p>';
+    note.hidden = false;
+    note.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (form.getAttribute("aria-busy") === "true") return; /* dupli klik dok traje slanje */
     form.querySelectorAll("[data-guard]").forEach(function (el) {
       el.value = SP.clean(el.getAttribute("data-guard"), el.value.trim(), el.maxLength > 0 ? el.maxLength : 0);
     });
@@ -202,29 +233,27 @@
       return el ? el.value.trim() : "";
     };
     var f = { ime: val("o-ime"), telefon: val("o-telefon"), email: val("o-email"), firma: val("o-firma"), napomena: val("o-napomena") };
-    var text = orderText(list, f);
-    /* skriveno polje sa celim spiskom: za slanje preko servera kad bude povezano */
-    document.getElementById("o-spisak").value = text;
+    var text = orderText(list);
+    document.getElementById("o-spisak").value = text; /* skriveno polje „porudzbina“ */
+    var old = form.querySelector(".form-note");
+    if (old) old.hidden = true;
 
-    /* Slanje preko sajta još nije povezano: kupcu se otvara njegov e-mail sa već upisanom porudžbinom. */
-    var mailto =
-      "mailto:" + MAIL +
-      "?subject=" + encodeURIComponent("Porudžbina sa sajta: " + f.ime) +
-      "&body=" + encodeURIComponent(text);
-    var note = form.querySelector(".form-note");
-    if (!note) {
-      note = document.createElement("div");
-      note.className = "form-note form-note--order";
-      note.setAttribute("role", "status");
-      form.querySelector(".form-foot").insertAdjacentElement("beforebegin", note);
-    }
-    note.innerHTML =
-      "<p><strong>Hvala!</strong> Slanje porudžbine direktno preko sajta trenutno nije dostupno. " +
-      "Pošaljite nam je e-mailom: otvoriće se vaš e-mail sa već upisanim spiskom, samo pritisnite „Pošalji“.</p>" +
-      '<a class="btn btn--red" id="order-mail" href="' + esc(mailto) + '">' + ICON_MAIL + "Pošalji e-mailom</a>" +
-      '<p class="form-note__small">Ili nas pozovite: <a href="tel:+38267725776">+382 67 725 776</a></p>';
-    note.hidden = false;
-    note.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    SP.formBusy(form, true);
+    SP.sendForm(form).then(
+      function () {
+        SP.formBusy(form, false);
+        form.reset();
+        done = true;
+        SP.order.set([]);
+        render();
+        doneEl.focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      },
+      function () {
+        SP.formBusy(form, false);
+        showFail(mailtoHref(text, f));
+      }
+    );
   });
 
   render();

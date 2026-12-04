@@ -446,6 +446,96 @@
     return max > 0 ? out.slice(0, max) : out;
   }
 
+  /* ---------- slanje formi na server ----------
+     Forma šalje JSON na /posalji; nginx ga prosleđuje servisu forma-mail na serveru,
+     a on šalje mejl radnji (info@supremeandpro.me). Odgovor {"ok": true} znači da je poslato.
+     "vreme" = koliko je stranica otvorena (server odbija formu poslatu brže od 3 sekunde),
+     "website" = skriveno polje (popunjavaju ga samo botovi). */
+  var POSALJI_URL = "/posalji";
+  var openedAt = Date.now();
+
+  function choiceLabel(input) {
+    var l = input.closest("label");
+    var t = l ? l.textContent.replace(/\s+/g, " ").trim() : "";
+    return t || input.value;
+  }
+
+  function formData(form) {
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.disabled || el.type === "submit" || el.type === "button") return;
+      if (el.type === "radio" || el.type === "checkbox") {
+        /* u mejl ide tekst izbora (npr. „Maloprodaja“), više štikliranih odvojeno zarezom */
+        var cur = data[el.name] || "";
+        if (el.checked) cur = cur ? cur + ", " + choiceLabel(el) : choiceLabel(el);
+        data[el.name] = cur;
+        return;
+      }
+      data[el.name] = String(el.value == null ? "" : el.value).trim();
+    });
+    data.vreme = String(Date.now() - openedAt);
+    return data;
+  }
+
+  function sendForm(form) {
+    if (typeof window.fetch !== "function" || typeof window.Promise !== "function") {
+      return { then: function (ok, fail) { fail(new Error("stari pregledač")); } };
+    }
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData(form)),
+      credentials: "same-origin"
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(POSALJI_URL, opts)
+      .then(function (res) {
+        return res.json().then(function (answer) {
+          if (!res.ok || !answer || answer.ok !== true) throw new Error("odbijeno " + res.status);
+          return true;
+        });
+      })
+      .then(
+        function (v) {
+          clearTimeout(timer);
+          return v;
+        },
+        function (err) {
+          clearTimeout(timer);
+          throw err;
+        }
+      );
+  }
+
+  /* dugme za slanje: zaključano dok traje slanje (zaštita od duplog slanja) */
+  function formBusy(form, on) {
+    var btn = form.querySelector('[type="submit"]');
+    if (on) {
+      form.setAttribute("aria-busy", "true");
+      if (btn) {
+        btn._html = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = "Slanje…";
+      }
+    } else {
+      form.removeAttribute("aria-busy");
+      if (btn) {
+        if (btn._html) btn.innerHTML = btn._html;
+        btn.disabled = false;
+      }
+    }
+  }
+
+  /* povratak dugmetom nazad (strana iz keša): forme ponovo otključane */
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    document.querySelectorAll("form[aria-busy]").forEach(function (f) {
+      formBusy(f, false);
+    });
+  });
+
   window.SP = {
     products: products,
     byId: byId,
@@ -477,7 +567,9 @@
     ICON_CART: ICON_CART,
     ICON_CHECK: ICON_CHECK,
     order: { get: orderGet, set: orderSet, add: orderAdd },
-    toast: toast
+    toast: toast,
+    sendForm: sendForm,
+    formBusy: formBusy
   };
 
   /* broj u zaglavlju odmah, i kad se lista promeni u drugoj kartici pregledača */
@@ -628,10 +720,24 @@
     });
   });
 
-  /* forme za upit: podaci ne idu u adresu strane; poruka posetiocu umesto slanja */
+  /* forme za upit (Kontakt, Boja po uzorku): slanje na server, pa poruka posetiocu */
+  function formNote(form, ok, html) {
+    var note = form.querySelector(".form-note");
+    if (!note) {
+      note = document.createElement("p");
+      note.setAttribute("role", "status");
+      form.querySelector(".form-foot").insertAdjacentElement("beforebegin", note);
+    }
+    note.className = "form-note" + (ok ? " form-note--ok" : "");
+    note.innerHTML = html;
+    note.hidden = false;
+    return note;
+  }
+
   document.querySelectorAll('form[data-form="upit"]').forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (form.getAttribute("aria-busy") === "true") return; /* dupli klik dok traje slanje */
       form.querySelectorAll("[data-guard]").forEach(function (el) {
         el.value = clean(el.getAttribute("data-guard"), el.value.trim(), el.maxLength > 0 ? el.maxLength : 0);
       });
@@ -639,18 +745,26 @@
         form.reportValidity();
         return;
       }
-      var note = form.querySelector(".form-note");
-      if (!note) {
-        note = document.createElement("p");
-        note.className = "form-note";
-        note.setAttribute("role", "status");
-        note.innerHTML =
-          "Hvala! Slanje poruka preko sajta trenutno nije dostupno. Pozovite nas na " +
-          '<a href="tel:+38267725776">+382 67 725 776</a> ili pišite na ' +
-          '<a href="mailto:info@supremeandpro.me">info@supremeandpro.me</a>.';
-        form.querySelector(".form-foot").insertAdjacentElement("beforebegin", note);
-      }
-      note.hidden = false;
+      var old = form.querySelector(".form-note");
+      if (old) old.hidden = true;
+      formBusy(form, true);
+      sendForm(form).then(
+        function () {
+          formBusy(form, false);
+          form.reset();
+          formNote(form, true, "<strong>Hvala!</strong> Vaša poruka je poslata.");
+        },
+        function () {
+          formBusy(form, false);
+          formNote(
+            form,
+            false,
+            "Slanje poruke trenutno nije uspjelo. Pozovite nas na " +
+              '<a href="tel:+38267725776">+382 67 725 776</a> ili pišite na ' +
+              '<a href="mailto:info@supremeandpro.me">info@supremeandpro.me</a>.'
+          );
+        }
+      );
     });
   });
 

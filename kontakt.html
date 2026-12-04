@@ -49,6 +49,8 @@
 
     <link rel="canonical" href="https://snezanamo.github.io/Supreme-Pro/kontakt" />
 
+    <link rel="canonical" href="https://snezanamo.github.io/Supreme-Pro/kontakt" />
+
     <meta
       name="description"
       content="Kontakt Supreme &amp; Pro, Dalmatinska 186, Tološi, Podgorica. Tel: +382 67 725 776, info@supremeandpro.me. Radno vrijeme Pon – Sub 08:00 – 16:00."
@@ -78,8 +80,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles/main.css?v=20261204b" />
-    <script src="scripts/main.js?v=20261204b" defer></script>
+    <link rel="stylesheet" href="styles/main.css?v=20261204c" />
+    <script src="scripts/main.js?v=20261204c" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -223,8 +225,11 @@
 
       <section class="section">
         <div class="container contact-layout">
-          <!-- Napomena: forma još nije povezana sa slanjem e-maila (isto kao i na staroj verziji sajta) -->
-          <form class="form-card" id="forma" action="" data-form="upit">
+          <!-- Forma šalje na /posalji: nginx prosleđuje servisu forma-mail, on šalje mejl radnji -->
+          <form class="form-card" id="forma" action="/posalji" method="post" data-form="upit">
+            <!-- servis forma-mail na serveru: naziv forme u mejlu i skriveno polje protiv botova -->
+            <input type="hidden" name="forma" value="Kontakt forma" />
+            <div class="hp" aria-hidden="true"><label for="website">Ne popunjavajte ovo polje</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
             <div class="stack" style="gap: 10px">
               <h2 class="title-md">Kontakt forma</h2>
               <p class="text">Ukoliko želite detalje o proizvodima, maloprodajnim cijenama ili uslovima veleprodajne saradnje, možete nas kontaktirati i putem forme.</p>

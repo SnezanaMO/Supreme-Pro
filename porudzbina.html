@@ -22,10 +22,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles/main.css?v=20261204b" />
-    <script src="scripts/products.js?v=20261204b" defer></script>
-    <script src="scripts/main.js?v=20261204b" defer></script>
-    <script src="scripts/porudzbina.js?v=20261204b" defer></script>
+    <link rel="stylesheet" href="styles/main.css?v=20261204c" />
+    <script src="scripts/products.js?v=20261204c" defer></script>
+    <script src="scripts/main.js?v=20261204c" defer></script>
+    <script src="scripts/porudzbina.js?v=20261204c" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
@@ -84,6 +84,13 @@
           <a class="btn btn--red" id="order-empty-link" href="proizvodi">Pogledajte katalog<svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         </div>
 
+        <div class="order-empty order-done" id="order-done" hidden tabindex="-1">
+          <span class="order-empty__icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+          <h2 class="title-md">Porudžbina je poslata</h2>
+          <p class="text">Hvala! Pripremićemo artikle, da ne biste čekali kad dođete u radnju.</p>
+          <a class="btn btn--red" href="proizvodi">Nazad na katalog<svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        </div>
+
         <div class="order-box" id="order-box">
           <ul class="order-list" id="order-list" aria-label="Proizvodi u porudžbini"></ul>
           <div class="order-sum" id="order-sum"></div>
@@ -93,8 +100,11 @@
           </div>
         </div>
 
-        <!-- Napomena: forma još nije povezana sa slanjem e-maila; do tada kupcu otvara njegov e-mail sa spiskom -->
-        <form class="form-card" id="forma-porudzbina" action="" data-form="porudzbina">
+        <!-- Forma šalje na /posalji (servis forma-mail); ako slanje ne uspe, kupcu se nudi e-mail sa spiskom -->
+        <form class="form-card" id="forma-porudzbina" action="/posalji" method="post" data-form="porudzbina">
+          <!-- servis forma-mail na serveru: naziv forme u mejlu i skriveno polje protiv botova -->
+          <input type="hidden" name="forma" value="Porudžbina" />
+          <div class="hp" aria-hidden="true"><label for="website">Ne popunjavajte ovo polje</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
           <div class="stack" style="gap: 10px">
             <h2 class="title-md">Pošaljite <em>porudžbinu</em></h2>
             <p class="text">Ostavite ime i telefon, da vas možemo kontaktirati u vezi sa porudžbinom.</p>

@@ -2,8 +2,8 @@
 import sys, os, re
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS_V = "20261204b"
-JS_V = "20261204b"
+CSS_V = "20261204c"
+JS_V = "20261204c"
 
 def svg(paths, size=18, sw="1.8", cls=""):
     c = f' class="{cls}"' if cls else ""
@@ -783,7 +783,10 @@ sample_main = f"""
           </div>
 
           <!-- Napomena: forma još nije povezana sa slanjem e-maila (isto kao i na staroj verziji sajta) -->
-          <form class="form-card" id="forma-boja" action="" data-form="upit">
+          <form class="form-card" id="forma-boja" action="/posalji" method="post" data-form="upit">
+            <!-- servis forma-mail na serveru: naziv forme u mejlu i skriveno polje protiv botova -->
+            <input type="hidden" name="forma" value="Boja po uzorku" />
+            <div class="hp" aria-hidden="true"><label for="website">Ne popunjavajte ovo polje</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
             <h3 class="form-step"><span>1</span>Podaci o vozilu</h3>
             <div class="form-grid">
               <div class="field">
@@ -1017,8 +1020,11 @@ kontakt_main = f"""
 
       <section class="section">
         <div class="container contact-layout">
-          <!-- Napomena: forma još nije povezana sa slanjem e-maila (isto kao i na staroj verziji sajta) -->
-          <form class="form-card" id="forma" action="" data-form="upit">
+          <!-- Forma šalje na /posalji: nginx prosleđuje servisu forma-mail, on šalje mejl radnji -->
+          <form class="form-card" id="forma" action="/posalji" method="post" data-form="upit">
+            <!-- servis forma-mail na serveru: naziv forme u mejlu i skriveno polje protiv botova -->
+            <input type="hidden" name="forma" value="Kontakt forma" />
+            <div class="hp" aria-hidden="true"><label for="website">Ne popunjavajte ovo polje</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
             <div class="stack" style="gap: 10px">
               <h2 class="title-md">Kontakt forma</h2>
               <p class="text">Ukoliko želite detalje o proizvodima, maloprodajnim cenama ili uslovima veleprodajne saradnje, možete nas kontaktirati i putem forme.</p>
@@ -1101,6 +1107,13 @@ porudzbina_main = f"""
           <a class="btn btn--red" id="order-empty-link" href="proizvodi.html">Pogledajte katalog{ic("arrow")}</a>
         </div>
 
+        <div class="order-empty order-done" id="order-done" hidden tabindex="-1">
+          <span class="order-empty__icon">{ic("check", 40, "1.8")}</span>
+          <h2 class="title-md">Porudžbina je poslata</h2>
+          <p class="text">Hvala! Pripremićemo artikle, da ne biste čekali kad dođete u radnju.</p>
+          <a class="btn btn--red" href="proizvodi.html">Nazad na katalog{ic("arrow")}</a>
+        </div>
+
         <div class="order-box" id="order-box">
           <ul class="order-list" id="order-list" aria-label="Proizvodi u porudžbini"></ul>
           <div class="order-sum" id="order-sum"></div>
@@ -1110,8 +1123,11 @@ porudzbina_main = f"""
           </div>
         </div>
 
-        <!-- Napomena: forma još nije povezana sa slanjem e-maila; do tada kupcu otvara njegov e-mail sa spiskom -->
-        <form class="form-card" id="forma-porudzbina" action="" data-form="porudzbina">
+        <!-- Forma šalje na /posalji (servis forma-mail); ako slanje ne uspe, kupcu se nudi e-mail sa spiskom -->
+        <form class="form-card" id="forma-porudzbina" action="/posalji" method="post" data-form="porudzbina">
+          <!-- servis forma-mail na serveru: naziv forme u mejlu i skriveno polje protiv botova -->
+          <input type="hidden" name="forma" value="Porudžbina" />
+          <div class="hp" aria-hidden="true"><label for="website">Ne popunjavajte ovo polje</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
           <div class="stack" style="gap: 10px">
             <h2 class="title-md">Pošaljite <em>porudžbinu</em></h2>
             <p class="text">Ostavite ime i telefon, da vas možemo kontaktirati u vezi sa porudžbinom.</p>
