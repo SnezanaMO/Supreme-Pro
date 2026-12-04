@@ -1110,6 +1110,8 @@ SHARE_URL = "https://snezanamo.github.io/Supreme-Pro/"
 def share_urls(html):
     for prop in ("og:url", "og:image"):
         html = html.replace(f'<meta property="{prop}" content="{SITE_URL}', f'<meta property="{prop}" content="{SHARE_URL}')
+    # Viber prati i kanonsku adresu: dok je ona supremeandpro.me, slika se ne prikazuje
+    html = html.replace(f'<link rel="canonical" href="{SITE_URL}', f'<link rel="canonical" href="{SHARE_URL}')
     return html
 
 def og(html):
